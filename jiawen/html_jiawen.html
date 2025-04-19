@@ -4,193 +4,121 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Anybody Can Cook</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <style>
     body {
-      font-family: 'Segoe UI', sans-serif;
+      font-family: 'Poppins', sans-serif;
       background-color: #0d0d0d;
       color: #fff;
       margin: 0;
       padding: 0;
     }
 
+    /* NavBar Glass Effect */
     .navbar {
-      background-color: transparent;
-      padding: 0.75rem 1.5rem;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
     }
-
     .nav-link {
-      color: #ccc;
+      color: #ccc !important;
       font-weight: 500;
-      font-size: 1rem;
-      position: relative;
-      text-decoration: none;
-      transition: color 0.2s ease;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: #fa7d4a !important;
     }
 
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -6px;
-      width: 0%;
-      height: 2px;
-      background-color: #fa7d4a;
-      transition: width 0.3s ease;
-    }
-
-    .nav-link.active::after,
-    .nav-link:hover::after {
-      width: 100%;
-    }
-
-    .nav-link.active,
-    .nav-link:hover {
-      color: #fa7d4a;
-    }
-
-    .nav-link:focus {
-      outline: none;
-      box-shadow: none;
-    }
-
-    .header {
-      background: linear-gradient(to right, #1a1a1a, #333);
-      padding: 4rem 1rem 3rem;
-      text-align: center;
-    }
-
-    .header h1 {
-      font-size: 3rem;
-      font-weight: 700;
-      background: linear-gradient(to right, #ff7e5f, #feb47b);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 1rem;
-    }
-
-    .header p {
-      font-size: 1.2rem;
-      color: #aaa;
-      margin-bottom: 0;
-    }
-
-    .search-section {
-      padding: 2rem 1rem;
-      text-align: center;
-    }
-
-    .search-bar {
-      max-width: 620px;
-      margin: 0 auto;
+    /* Hero Section */
+    .hero {
+      background: url('https://source.unsplash.com/1600x900/?food') center/cover no-repeat;
+      height: 420px;
       display: flex;
-      gap: 10px;
-    }
-
-    .search-bar input {
-      flex: 1;
-      padding: 0.7rem 1rem;
-      border-radius: 10px;
-      border: 1.8px solid #555;
-      background-color: transparent;
-      color: #fff;
-      font-size: 1rem;
-    }
-
-    .search-bar input::placeholder {
-      color: #888;
-    }
-
-    .search-bar button {
-      padding: 0.7rem 1.3rem;
-      background-color: #fa7d4a;
-      border: none;
-      border-radius: 10px;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
       color: white;
-      font-weight: 500;
-      font-size: 0.95rem;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+    }
+    .hero input {
+      max-width: 400px;
+      margin: 1rem auto;
     }
 
-    .recipe-section {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 1rem 1rem 3rem;
+    /* Buttons */
+    .btn {
+      border-radius: 25px;
+      transition: all 0.2s ease;
+    }
+    .btn:hover {
+      transform: scale(1.05);
     }
 
-    .recipe-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 2rem;
-      flex-wrap: wrap;
+    .btn-search {
+      background-color: #0d6efd;
+      color: white;
     }
 
-    .recipe-header h2 {
-      font-size: 1.7rem;
-      font-weight: 600;
-      color: #fff;
+    .btn-luck {
+      background-color: #ffc107;
+      color: #111;
+    }
+    .btn-luck:hover {
+      transform: rotate(2deg) scale(1.05);
+      filter: brightness(1.15);
     }
 
-    .recipe-header button {
-      background-color: #ffe18f;
-      border: none;
-      border-radius: 8px;
-      padding: 0.5rem 1rem;
-      font-size: 0.95rem;
-      cursor: pointer;
-      font-weight: 500;
-    }
-
-    .card-grid {
+    /* Card Layout */
+    .recipe-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
     }
 
     .card {
+      background-color: #1a1a1a;
       border: none;
-      border-radius: 15px;
       overflow: hidden;
-      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
-      background: #1a1a1a;
-      transition: transform 0.2s ease;
       position: relative;
+      transition: transform 0.2s ease;
     }
 
     .card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
     }
 
     .card img {
       width: 100%;
-      height: 160px;
+      height: 180px;
       object-fit: cover;
     }
 
-    .card-body {
-      padding: 1rem;
+    .card::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 50%;
+      background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+      pointer-events: none;
     }
 
     .card-title {
-      font-size: 1.1rem;
-      font-weight: bold;
+      text-align: center;
+      margin-top: 0.5rem;
+      font-size: 1rem;
       color: #fff;
-      text-align: center;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.7);
     }
 
 
-    .footer {
-      text-align: center;
-      padding: 2rem;
-      font-size: 0.95rem;
-      color: #888;
-      background-color: #0d0d0d;
-    }
-
+    /* Skeleton Placeholder */
     .skeleton-card {
+      height: 280px;
       background: #1a1a1a;
       border-radius: 15px;
-      height: 260px;
       animation: pulse 1.2s infinite ease-in-out;
     }
 
@@ -200,85 +128,61 @@
       100% { background-color: #2a2a2a; }
     }
 
+    /* Responsive */
     @media (max-width: 576px) {
-      .search-bar {
-        flex-direction: column;
-      }
-
-      .recipe-header {
-        flex-direction: column;
-        gap: 1rem;
-        align-items: flex-start;
+      .btn {
+        width: 100%;
+        margin-bottom: 10px;
       }
     }
   </style>
 </head>
 <body>
-<!-- Navigation -->
+
+<!-- Navbar -->
 <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
-  <div class="container d-flex justify-content-between align-items-center">
-    <a class="navbar-brand fw-bold" href="#">🧸 Your Cooking Friends</a>
-    <div class="d-flex gap-4">
-      <a href="#" class="nav-link active" onclick="setActive(this); loadAllRecipes()">Home</a>
-      <a href="#" class="nav-link" onclick="setActive(this); loadVegetarianRecipes()">Vegetarian</a>
-      <a href="#" class="nav-link" onclick="setActive(this); loadMeatRecipes()">Meat Lovers</a>
-      <a href="#" class="nav-link" onclick="setActive(this); randomRecipe()">Surprise Me</a>
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="#" onclick="loadAllRecipes()">🔍 Anybody Can Cook</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#" onclick="setActive(this); loadAllRecipes()">Home</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Categories</a>
+          <ul class="dropdown-menu dropdown-menu-dark">
+            <li><a class="dropdown-item" href="#" onclick="loadCategoryRecipes('Meat Lover')">Meat Lover</a></li>
+            <li><a class="dropdown-item" href="#" onclick="loadCategoryRecipes('Vegan')">Vegan</a></li>
+            <li><a class="dropdown-item" href="#" onclick="loadCategoryRecipes('Sweet Tooth')">Sweet Tooth</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="setActive(this); loadAreas()">Cuisines</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="setActive(this); loadIngredients()">Ingredients</a></li>
+      </ul>
     </div>
   </div>
 </nav>
 
 <!-- Hero -->
-<div class="header">
-  <h1>Find Your Recipe in One Click!</h1>
-  <p>Explore tasty recipes curated just for you 🍲</p>
-</div>
-
-<!-- Search -->
-<div class="search-section">
-  <div class="search-bar">
-    <input type="text" id="searchInput" placeholder="Search pasta, tofu, curry..." />
-    <button onclick="searchRecipe()">🔍 Search</button>
+<header class="hero">
+  <h1>Find Your Favorite Recipe</h1>
+  <input id="searchInput" class="form-control mx-auto" placeholder="Search by ingredient or name...">
+  <div>
+    <button class="btn btn-search mt-2" onclick="searchRecipe()">🔍 Search</button>
+    <button class="btn btn-luck mt-2" onclick="randomRecipe()">🎲 Try Your Luck</button>
   </div>
+</header>
+
+<!-- Recipe Cards -->
+<div class="container">
+  <div class="recipe-grid" id="recipeList"></div>
 </div>
 
-<!-- Featured Recipes -->
-<div class="recipe-section">
-  <div class="recipe-header">
-    <h2>Featured Recipes</h2>
-    <button onclick="randomRecipe()">🎲 Try Your Luck</button>
-  </div>
-  <div class="card-grid" id="recipeList"></div>
-</div>
-
-<!-- Footer -->
-<div class="footer">
-  © 2025 Your Cooking Friends. Crafted with 🔥 and 🍽️
-</div>
-
-<!-- Modal for recipe details -->
-<div class="modal fade" id="recipeModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-lg modal-dialog-centered">
-    <div class="modal-content bg-dark text-white">
-      <div class="modal-header border-0">
-        <h5 class="modal-title" id="modalTitle"></h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-        <img id="modalImg" class="img-fluid rounded mb-3" alt="Meal image">
-        <p id="modalInstructions"></p>
-        <ul id="modalIngredients" class="list-unstyled ms-3"></ul>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-<!-- Scripts -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
   function setActive(link) {
-    const links = document.querySelectorAll('.nav-link');
-    links.forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
     link.classList.add('active');
   }
 
@@ -292,116 +196,520 @@
 
   function displayRecipes(meals) {
     const container = document.getElementById("recipeList");
-    container.innerHTML = "";
-    if (!meals) {
-      container.innerHTML = "<p>No recipes found.</p>";
-      return;
-    }
-    meals.forEach(meal => {
-      container.innerHTML += `
-      <div class="card" onclick="showRecipeDetails('${meal.idMeal}')">
-        <img src="${meal.strMealThumb}" alt="${meal.strMeal}">
+    container.innerHTML = meals?.length ? meals.map(meal => `
+      <div class="card">
+        <img src="${meal.strMealThumb}" class="card-img-top" alt="${meal.strMeal}">
         <div class="card-body">
-          <div class="card-title">${meal.strMeal}</div>
+          <h5 class="card-title">${meal.strMeal}</h5>
+          <a class="btn btn-outline-info" href="https://www.themealdb.com/meal/${meal.idMeal}" target="_blank">View Recipe</a>
         </div>
-      </div>`;
-    });
+      </div>
+    `).join('') : "<p class='text-center w-100'>No recipes found.</p>";
   }
 
-
-  function showRecipeDetails(mealId) {
-    fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${mealId}`)
-            .then(res => res.json())
-            .then(data => {
-              const meal = data.meals[0];
-              document.getElementById('modalTitle').innerText = meal.strMeal;
-              document.getElementById('modalImg').src = meal.strMealThumb;
-              document.getElementById('modalInstructions').innerText = meal.strInstructions;
-
-              const ingredientsList = document.getElementById('modalIngredients');
-              ingredientsList.innerHTML = '';
-              for (let i = 1; i <= 20; i++) {
-                const ing = meal[`strIngredient${i}`];
-                const meas = meal[`strMeasure${i}`];
-                if (ing && ing.trim()) {
-                  const li = document.createElement('li');
-                  li.textContent = `🍽️ ${ing} - ${meas}`;
-                  ingredientsList.appendChild(li);
-                }
-              }
-
-              const modal = new bootstrap.Modal(document.getElementById('recipeModal'));
-              modal.show();
-            });
-  }
-
-  function toggleFavorite(event, id, title, img) {
-    event.stopPropagation();
-    const favorites = JSON.parse(localStorage.getItem("favorites") || "[]");
-    const index = favorites.findIndex(item => item.id === id);
-    if (index === -1) {
-      favorites.push({ id, title, img });
-    } else {
-      favorites.splice(index, 1);
-    }
-    localStorage.setItem("favorites", JSON.stringify(favorites));
-    updateFavoriteIcons();
-  }
-
-  function updateFavoriteIcons() {
-    const favorites = JSON.parse(localStorage.getItem("favorites") || "[]");
-    document.querySelectorAll(".fav-btn").forEach(btn => {
-      const mealId = btn.getAttribute("onclick").match(/'(.+?)'/)[1];
-      const isFavorite = favorites.some(item => item.id === mealId);
-      btn.classList.toggle("active", isFavorite);
-    });
-  }
-
-  function searchRecipe() {
-    const query = document.getElementById('searchInput').value;
-    showSkeletonCards();
-    fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${query}`)
-            .then(res => res.json())
-            .then(data => displayRecipes(data.meals));
+  function displayListAsButtons(list, key, loaderFn) {
+    const container = document.getElementById("recipeList");
+    container.innerHTML = list.map(item => `
+      <div class="card text-center">
+        <div class="card-body">
+          <h5 class="card-title">${item[key]}</h5>
+          <button class="btn btn-outline-info" onclick="${loaderFn}('${item[key]}')">View Recipes</button>
+        </div>
+      </div>
+    `).join('');
   }
 
   function loadAllRecipes() {
     showSkeletonCards();
     fetch("https://www.themealdb.com/api/json/v1/1/search.php?s=")
-            .then(res => res.json())
-            .then(data => displayRecipes(data.meals));
+            .then(res => res.json()).then(data => displayRecipes(data.meals));
   }
 
-  function loadVegetarianRecipes() {
+  function searchRecipe() {
+    const q = document.getElementById("searchInput").value;
+    if (!q.trim()) return;
     showSkeletonCards();
-    fetch("https://www.themealdb.com/api/json/v1/1/filter.php?c=Vegetarian")
-            .then(res => res.json())
-            .then(data => displayRecipes(data.meals));
-  }
-
-  function loadMeatRecipes() {
-    showSkeletonCards();
-    const meatCategories = ["Beef", "Chicken", "Lamb", "Pork"];
-    let allMeatMeals = [];
-    Promise.all(meatCategories.map(category =>
-            fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?c=${category}`).then(res => res.json())
-    )).then(results => {
-      results.forEach(result => {
-        if (result.meals) allMeatMeals = allMeatMeals.concat(result.meals);
-      });
-      displayRecipes(allMeatMeals);
-    });
+    fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${q}`)
+            .then(res => res.json()).then(data => displayRecipes(data.meals));
   }
 
   function randomRecipe() {
     showSkeletonCards();
     fetch("https://www.themealdb.com/api/json/v1/1/random.php")
-            .then(response => response.json())
-            .then(data => displayRecipes([data.meals[0]]));
+            .then(res => res.json()).then(data => displayRecipes([data.meals[0]]));
   }
 
-  // Auto load all on page load
+  function loadCategoryRecipes(category) {
+    if (category === 'Meat Lover') {
+      loadMeatLoverRecipes();
+    } else if (category === 'Vegan') {
+      loadVeganRecipes();
+    } else if (category === 'Sweet Tooth') {
+      showSkeletonCards();
+      fetch("https://www.themealdb.com/api/json/v1/1/filter.php?c=Dessert")
+              .then(res => res.json()).then(data => displayRecipes(data.meals));
+    }
+  }
+
+  function loadMeatLoverRecipes() {
+    const meats = ['beef', 'chicken', 'pork', 'lamb', 'fish'];
+    let all = [];
+    showSkeletonCards();
+    Promise.all(meats.map(m =>
+            fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?i=${m}`)
+                    .then(res => res.json()).then(d => { all = all.concat(d.meals || []) })
+    )).then(() => displayRecipes(all));
+  }
+
+  function loadVeganRecipes() {
+    showSkeletonCards();
+    Promise.all([
+      fetch("https://www.themealdb.com/api/json/v1/1/filter.php?c=Vegan").then(res => res.json()),
+      fetch("https://www.themealdb.com/api/json/v1/1/filter.php?c=Vegetarian").then(res => res.json())
+    ]).then(([vegan, veg]) => {
+      const all = (vegan.meals || []).concat(veg.meals || []);
+      displayRecipes(all);
+    });
+  }
+
+  function loadAreas() {
+    showSkeletonCards();
+    fetch("https://www.themealdb.com/api/json/v1/1/list.php?a=list")
+            .then(res => res.json())
+            .then(data => displayListAsButtons(data.meals, "strArea", "loadAreaRecipes"));
+  }
+
+  function loadIngredients() {
+    showSkeletonCards();
+    fetch("https://www.themealdb.com/api/json/v1/1/list.php?i=list")
+            .then(res => res.json())
+            .then(data => displayListAsButtons(data.meals, "strIngredient", "loadIngredientRecipes"));
+  }
+
+  function loadAreaRecipes(area) {
+    showSkeletonCards();
+    fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?a=${area}`)
+            .then(res => res.json()).then(data => displayRecipes(data.meals));
+  }
+
+  function loadIngredientRecipes(ing) {
+    showSkeletonCards();
+    fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?i=${ing}`)
+            .then(res => res.json()).then(data => displayRecipes(data.meals));
+  }
+
+  // Auto load all recipes on page load
   loadAllRecipes();
 </script>
 </body>
 </html>
+
+
+
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--  <meta charset="UTF-8" />-->
+<!--  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>-->
+<!--  <title>Anybody Can Cook</title>-->
+<!--  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>-->
+<!--  <style>-->
+<!--    body {-->
+<!--      font-family: 'Segoe UI', sans-serif;-->
+<!--      background-color: #0d0d0d;-->
+<!--      color: #fff;-->
+<!--      margin: 0;-->
+<!--      padding: 0;-->
+<!--    }-->
+
+<!--    .navbar {-->
+<!--      background-color: transparent;-->
+<!--      padding: 0.75rem 1.5rem;-->
+<!--    }-->
+
+<!--    .nav-link {-->
+<!--      color: #ccc;-->
+<!--      font-weight: 500;-->
+<!--      font-size: 1rem;-->
+<!--      position: relative;-->
+<!--      text-decoration: none;-->
+<!--      transition: color 0.2s ease;-->
+<!--    }-->
+
+<!--    .nav-link::after {-->
+<!--      content: '';-->
+<!--      position: absolute;-->
+<!--      left: 0;-->
+<!--      bottom: -6px;-->
+<!--      width: 0%;-->
+<!--      height: 2px;-->
+<!--      background-color: #fa7d4a;-->
+<!--      transition: width 0.3s ease;-->
+<!--    }-->
+
+<!--    .nav-link.active::after,-->
+<!--    .nav-link:hover::after {-->
+<!--      width: 100%;-->
+<!--    }-->
+
+<!--    .nav-link.active,-->
+<!--    .nav-link:hover {-->
+<!--      color: #fa7d4a;-->
+<!--    }-->
+
+<!--    .nav-link:focus {-->
+<!--      outline: none;-->
+<!--      box-shadow: none;-->
+<!--    }-->
+
+<!--    .header {-->
+<!--      background: linear-gradient(to right, #1a1a1a, #333);-->
+<!--      padding: 4rem 1rem 3rem;-->
+<!--      text-align: center;-->
+<!--    }-->
+
+<!--    .header h1 {-->
+<!--      font-size: 3rem;-->
+<!--      font-weight: 700;-->
+<!--      background: linear-gradient(to right, #ff7e5f, #feb47b);-->
+<!--      -webkit-background-clip: text;-->
+<!--      -webkit-text-fill-color: transparent;-->
+<!--      margin-bottom: 1rem;-->
+<!--    }-->
+
+<!--    .header p {-->
+<!--      font-size: 1.2rem;-->
+<!--      color: #aaa;-->
+<!--      margin-bottom: 0;-->
+<!--    }-->
+
+<!--    .search-section {-->
+<!--      padding: 2rem 1rem;-->
+<!--      text-align: center;-->
+<!--    }-->
+
+<!--    .search-bar {-->
+<!--      max-width: 620px;-->
+<!--      margin: 0 auto;-->
+<!--      display: flex;-->
+<!--      gap: 10px;-->
+<!--    }-->
+
+<!--    .search-bar input {-->
+<!--      flex: 1;-->
+<!--      padding: 0.7rem 1rem;-->
+<!--      border-radius: 10px;-->
+<!--      border: 1.8px solid #555;-->
+<!--      background-color: transparent;-->
+<!--      color: #fff;-->
+<!--      font-size: 1rem;-->
+<!--    }-->
+
+<!--    .search-bar input::placeholder {-->
+<!--      color: #888;-->
+<!--    }-->
+
+<!--    .search-bar button {-->
+<!--      padding: 0.7rem 1.3rem;-->
+<!--      background-color: #fa7d4a;-->
+<!--      border: none;-->
+<!--      border-radius: 10px;-->
+<!--      color: white;-->
+<!--      font-weight: 500;-->
+<!--      font-size: 0.95rem;-->
+<!--    }-->
+
+<!--    .recipe-section {-->
+<!--      max-width: 1000px;-->
+<!--      margin: 0 auto;-->
+<!--      padding: 1rem 1rem 3rem;-->
+<!--    }-->
+
+<!--    .recipe-header {-->
+<!--      display: flex;-->
+<!--      justify-content: space-between;-->
+<!--      align-items: center;-->
+<!--      margin-bottom: 2rem;-->
+<!--      flex-wrap: wrap;-->
+<!--    }-->
+
+<!--    .recipe-header h2 {-->
+<!--      font-size: 1.7rem;-->
+<!--      font-weight: 600;-->
+<!--      color: #fff;-->
+<!--    }-->
+
+<!--    .recipe-header button {-->
+<!--      background-color: #ffe18f;-->
+<!--      border: none;-->
+<!--      border-radius: 8px;-->
+<!--      padding: 0.5rem 1rem;-->
+<!--      font-size: 0.95rem;-->
+<!--      cursor: pointer;-->
+<!--      font-weight: 500;-->
+<!--    }-->
+
+<!--    .card-grid {-->
+<!--      display: grid;-->
+<!--      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));-->
+<!--      gap: 1.5rem;-->
+<!--    }-->
+
+<!--    .card {-->
+<!--      border: none;-->
+<!--      border-radius: 15px;-->
+<!--      overflow: hidden;-->
+<!--      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);-->
+<!--      background: #1a1a1a;-->
+<!--      transition: transform 0.2s ease;-->
+<!--      position: relative;-->
+<!--    }-->
+
+<!--    .card:hover {-->
+<!--      transform: translateY(-3px);-->
+<!--    }-->
+
+<!--    .card img {-->
+<!--      width: 100%;-->
+<!--      height: 160px;-->
+<!--      object-fit: cover;-->
+<!--    }-->
+
+<!--    .card-body {-->
+<!--      padding: 1rem;-->
+<!--    }-->
+
+<!--    .card-title {-->
+<!--      font-size: 1.1rem;-->
+<!--      font-weight: bold;-->
+<!--      color: #fff;-->
+<!--      text-align: center;-->
+<!--    }-->
+
+
+<!--    .footer {-->
+<!--      text-align: center;-->
+<!--      padding: 2rem;-->
+<!--      font-size: 0.95rem;-->
+<!--      color: #888;-->
+<!--      background-color: #0d0d0d;-->
+<!--    }-->
+
+<!--    .skeleton-card {-->
+<!--      background: #1a1a1a;-->
+<!--      border-radius: 15px;-->
+<!--      height: 260px;-->
+<!--      animation: pulse 1.2s infinite ease-in-out;-->
+<!--    }-->
+
+<!--    @keyframes pulse {-->
+<!--      0% { background-color: #2a2a2a; }-->
+<!--      50% { background-color: #333; }-->
+<!--      100% { background-color: #2a2a2a; }-->
+<!--    }-->
+
+<!--    @media (max-width: 576px) {-->
+<!--      .search-bar {-->
+<!--        flex-direction: column;-->
+<!--      }-->
+
+<!--      .recipe-header {-->
+<!--        flex-direction: column;-->
+<!--        gap: 1rem;-->
+<!--        align-items: flex-start;-->
+<!--      }-->
+<!--    }-->
+<!--  </style>-->
+<!--</head>-->
+<!--<body>-->
+<!--&lt;!&ndash; Navigation &ndash;&gt;-->
+<!--<nav class="navbar navbar-expand-lg navbar-dark sticky-top">-->
+<!--  <div class="container d-flex justify-content-between align-items-center">-->
+<!--    <a class="navbar-brand fw-bold" href="#">🧸 Your Cooking Friends</a>-->
+<!--    <div class="d-flex gap-4">-->
+<!--      <a href="#" class="nav-link active" onclick="setActive(this); loadAllRecipes()">Home</a>-->
+<!--      <a href="#" class="nav-link" onclick="setActive(this); loadVegetarianRecipes()">Vegetarian</a>-->
+<!--      <a href="#" class="nav-link" onclick="setActive(this); loadMeatRecipes()">Meat Lovers</a>-->
+<!--      <a href="#" class="nav-link" onclick="setActive(this); randomRecipe()">Surprise Me</a>-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</nav>-->
+
+<!--&lt;!&ndash; Hero &ndash;&gt;-->
+<!--<div class="header">-->
+<!--  <h1>Find Your Recipe in One Click!</h1>-->
+<!--  <p>Explore tasty recipes curated just for you 🍲</p>-->
+<!--</div>-->
+
+<!--&lt;!&ndash; Search &ndash;&gt;-->
+<!--<div class="search-section">-->
+<!--  <div class="search-bar">-->
+<!--    <input type="text" id="searchInput" placeholder="Search pasta, tofu, curry..." />-->
+<!--    <button onclick="searchRecipe()">🔍 Search</button>-->
+<!--  </div>-->
+<!--</div>-->
+
+<!--&lt;!&ndash; Featured Recipes &ndash;&gt;-->
+<!--<div class="recipe-section">-->
+<!--  <div class="recipe-header">-->
+<!--    <h2>Featured Recipes</h2>-->
+<!--    <button onclick="randomRecipe()">🎲 Try Your Luck</button>-->
+<!--  </div>-->
+<!--  <div class="card-grid" id="recipeList"></div>-->
+<!--</div>-->
+
+<!--&lt;!&ndash; Footer &ndash;&gt;-->
+<!--<div class="footer">-->
+<!--  © 2025 Your Cooking Friends. Crafted with 🔥 and 🍽️-->
+<!--</div>-->
+
+<!--&lt;!&ndash; Modal for recipe details &ndash;&gt;-->
+<!--<div class="modal fade" id="recipeModal" tabindex="-1" aria-hidden="true">-->
+<!--  <div class="modal-dialog modal-lg modal-dialog-centered">-->
+<!--    <div class="modal-content bg-dark text-white">-->
+<!--      <div class="modal-header border-0">-->
+<!--        <h5 class="modal-title" id="modalTitle"></h5>-->
+<!--        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>-->
+<!--      </div>-->
+<!--      <div class="modal-body">-->
+<!--        <img id="modalImg" class="img-fluid rounded mb-3" alt="Meal image">-->
+<!--        <p id="modalInstructions"></p>-->
+<!--        <ul id="modalIngredients" class="list-unstyled ms-3"></ul>-->
+<!--      </div>-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</div>-->
+
+
+<!--&lt;!&ndash; Scripts &ndash;&gt;-->
+<!--<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>-->
+<!--<script>-->
+<!--  function setActive(link) {-->
+<!--    const links = document.querySelectorAll('.nav-link');-->
+<!--    links.forEach(el => el.classList.remove('active'));-->
+<!--    link.classList.add('active');-->
+<!--  }-->
+
+<!--  function showSkeletonCards(count = 6) {-->
+<!--    const container = document.getElementById("recipeList");-->
+<!--    container.innerHTML = "";-->
+<!--    for (let i = 0; i < count; i++) {-->
+<!--      container.innerHTML += `<div class="skeleton-card"></div>`;-->
+<!--    }-->
+<!--  }-->
+
+<!--  function displayRecipes(meals) {-->
+<!--    const container = document.getElementById("recipeList");-->
+<!--    container.innerHTML = "";-->
+<!--    if (!meals) {-->
+<!--      container.innerHTML = "<p>No recipes found.</p>";-->
+<!--      return;-->
+<!--    }-->
+<!--    meals.forEach(meal => {-->
+<!--      container.innerHTML += `-->
+<!--      <div class="card" onclick="showRecipeDetails('${meal.idMeal}')">-->
+<!--        <img src="${meal.strMealThumb}" alt="${meal.strMeal}">-->
+<!--        <div class="card-body">-->
+<!--          <div class="card-title">${meal.strMeal}</div>-->
+<!--        </div>-->
+<!--      </div>`;-->
+<!--    });-->
+<!--  }-->
+
+
+<!--  function showRecipeDetails(mealId) {-->
+<!--    fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${mealId}`)-->
+<!--            .then(res => res.json())-->
+<!--            .then(data => {-->
+<!--              const meal = data.meals[0];-->
+<!--              document.getElementById('modalTitle').innerText = meal.strMeal;-->
+<!--              document.getElementById('modalImg').src = meal.strMealThumb;-->
+<!--              document.getElementById('modalInstructions').innerText = meal.strInstructions;-->
+
+<!--              const ingredientsList = document.getElementById('modalIngredients');-->
+<!--              ingredientsList.innerHTML = '';-->
+<!--              for (let i = 1; i <= 20; i++) {-->
+<!--                const ing = meal[`strIngredient${i}`];-->
+<!--                const meas = meal[`strMeasure${i}`];-->
+<!--                if (ing && ing.trim()) {-->
+<!--                  const li = document.createElement('li');-->
+<!--                  li.textContent = `🍽️ ${ing} - ${meas}`;-->
+<!--                  ingredientsList.appendChild(li);-->
+<!--                }-->
+<!--              }-->
+
+<!--              const modal = new bootstrap.Modal(document.getElementById('recipeModal'));-->
+<!--              modal.show();-->
+<!--            });-->
+<!--  }-->
+
+<!--  function toggleFavorite(event, id, title, img) {-->
+<!--    event.stopPropagation();-->
+<!--    const favorites = JSON.parse(localStorage.getItem("favorites") || "[]");-->
+<!--    const index = favorites.findIndex(item => item.id === id);-->
+<!--    if (index === -1) {-->
+<!--      favorites.push({ id, title, img });-->
+<!--    } else {-->
+<!--      favorites.splice(index, 1);-->
+<!--    }-->
+<!--    localStorage.setItem("favorites", JSON.stringify(favorites));-->
+<!--    updateFavoriteIcons();-->
+<!--  }-->
+
+<!--  function updateFavoriteIcons() {-->
+<!--    const favorites = JSON.parse(localStorage.getItem("favorites") || "[]");-->
+<!--    document.querySelectorAll(".fav-btn").forEach(btn => {-->
+<!--      const mealId = btn.getAttribute("onclick").match(/'(.+?)'/)[1];-->
+<!--      const isFavorite = favorites.some(item => item.id === mealId);-->
+<!--      btn.classList.toggle("active", isFavorite);-->
+<!--    });-->
+<!--  }-->
+
+<!--  function searchRecipe() {-->
+<!--    const query = document.getElementById('searchInput').value;-->
+<!--    showSkeletonCards();-->
+<!--    fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${query}`)-->
+<!--            .then(res => res.json())-->
+<!--            .then(data => displayRecipes(data.meals));-->
+<!--  }-->
+
+<!--  function loadAllRecipes() {-->
+<!--    showSkeletonCards();-->
+<!--    fetch("https://www.themealdb.com/api/json/v1/1/search.php?s=")-->
+<!--            .then(res => res.json())-->
+<!--            .then(data => displayRecipes(data.meals));-->
+<!--  }-->
+
+<!--  function loadVegetarianRecipes() {-->
+<!--    showSkeletonCards();-->
+<!--    fetch("https://www.themealdb.com/api/json/v1/1/filter.php?c=Vegetarian")-->
+<!--            .then(res => res.json())-->
+<!--            .then(data => displayRecipes(data.meals));-->
+<!--  }-->
+
+<!--  function loadMeatRecipes() {-->
+<!--    showSkeletonCards();-->
+<!--    const meatCategories = ["Beef", "Chicken", "Lamb", "Pork"];-->
+<!--    let allMeatMeals = [];-->
+<!--    Promise.all(meatCategories.map(category =>-->
+<!--            fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?c=${category}`).then(res => res.json())-->
+<!--    )).then(results => {-->
+<!--      results.forEach(result => {-->
+<!--        if (result.meals) allMeatMeals = allMeatMeals.concat(result.meals);-->
+<!--      });-->
+<!--      displayRecipes(allMeatMeals);-->
+<!--    });-->
+<!--  }-->
+
+<!--  function randomRecipe() {-->
+<!--    showSkeletonCards();-->
+<!--    fetch("https://www.themealdb.com/api/json/v1/1/random.php")-->
+<!--            .then(response => response.json())-->
+<!--            .then(data => displayRecipes([data.meals[0]]));-->
+<!--  }-->
+
+<!--  // Auto load all on page load-->
+<!--  loadAllRecipes();-->
+<!--</script>-->
+<!--</body>-->
+<!--</html>-->
