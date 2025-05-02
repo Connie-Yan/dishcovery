@@ -6,7 +6,6 @@ body {
     padding: 0;
 }
 
-/* NavBar Glass Effect */
 .navbar {
     background: rgba(0, 0, 0, 0.55);
     backdrop-filter: blur(8px);
@@ -19,7 +18,6 @@ body {
     color: #fa7d4a !important;
 }
 
-/* Hero Section */
 .hero {
     background: url('https://source.unsplash.com/1600x900/?food') center/cover no-repeat;
     height: 420px;
@@ -82,8 +80,8 @@ body {
 
 .card img {
     width: 100%;
-    height: 220px;        /* ✅ 强制固定高度，不再等待加载 */
-    object-fit: cover;    /* ✅ 图像裁剪但不变形 */
+    height: 220px;
+    object-fit: cover;
     border-top-left-radius: 12px;
     border-top-right-radius: 12px;
 }

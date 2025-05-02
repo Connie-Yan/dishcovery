@@ -131,3 +131,4 @@ function loadIngredientRecipes(ingredient) {
 
 // Auto load recipes
 document.addEventListener('DOMContentLoaded', loadAllRecipes);
+
