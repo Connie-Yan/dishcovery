@@ -5,28 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cooking Community</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="community.css">
     <script src="community.js" defer></script>
 </head>
 <body>
 
-<a href="../index_final.html" class="btn btn-outline-secondary mb-4">
-    ← Back to Main Page
-</a>
 
-<div class="container my-5">
-    <h1 class="text-center mb-4">🍳 Cooking Community</h1>
 
-    <!-- 1. Quote Section -->
-    <section class="mb-5">
-        <h3>🥄 Daily Cooking Quote</h3>
-        <div id="quoteBlock" class="p-3 bg-light rounded mb-2">Loading...</div>
-        <button onclick="loadQuote()" class="btn btn-outline-primary">New Quote</button>
-    </section>
+<!-- 1. Typewriter Hero Section -->
+<div class="hero">
+    <div class="overlay"></div>
+    <div class="back-button">
+        <a href="../index_final.html">
+            <span class="back-full">Back to Main Page >>></span>
+            <span class="back-short">Back</span></a>
+    </div>
+    <div class="site-title">Cook Community</div>
+    <div class="hero-content">
+        <h1 id="typewriter" class="typewriter"></h1>
+        <button class="hero-button">let's cook</button>
+    </div>
+</div>
+
 
     <!-- 2. Comment Section -->
     <section class="mb-5">
-        <h3>💬 Share Your Cooking Thoughts</h3>
+        <h3>Share Your Cooking Thoughts</h3>
         <form id="commentForm">
             <input type="text" id="commentName" class="form-control mb-2" placeholder="Your name" required>
             <textarea id="commentText" class="form-control mb-2" placeholder="Share your thoughts..." required></textarea>
@@ -37,7 +42,7 @@
 
     <!-- 3. Recipe Submission -->
     <section class="mb-5">
-        <h3>📖 Submit Your Recipe</h3>
+        <h3>Submit Your Recipe</h3>
         <form id="recipeForm">
             <input type="text" id="recipeName" class="form-control mb-2" placeholder="Recipe name" required>
             <textarea id="recipeInstructions" class="form-control mb-2" placeholder="How do you make it?" required></textarea>
@@ -46,8 +51,5 @@
         <div id="recipeBoard" class="mt-4"></div>
     </section>
 </div>
-
-<script src="script.js"></script>
 </body>
 </html>
-
