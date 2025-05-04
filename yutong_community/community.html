@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,47 +10,90 @@
     <link rel="stylesheet" href="community.css">
     <script src="community.js" defer></script>
 </head>
+
+<!-- Recipe Submission Modal -->
+<div class="modal fade" id="recipeModal" tabindex="-1" aria-labelledby="recipeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form id="recipeForm">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="recipeModalLabel">Submit Your Recipe</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="recipeTitle" class="form-label">Recipe Title</label>
+                        <input type="text" class="form-control" id="recipeTitle" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="recipeDescription" class="form-label">Description</label>
+                        <textarea class="form-control" id="recipeDescription" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="recipeImages" class="form-label">Upload Images</label>
+                        <input type="file" class="form-control" id="recipeImages" accept="image/*" multiple>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Submit Recipe</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
 <body>
-
-
 
 <!-- 1. Typewriter Hero Section -->
 <div class="hero">
     <div class="overlay"></div>
+    <div class="site-title">Cooking Community</div>
     <div class="back-button">
         <a href="../index_final.html">
             <span class="back-full">Back to Main Page >>></span>
-            <span class="back-short">Back</span></a>
+            <span class="back-short">Back >></span></a>
     </div>
-    <div class="site-title">Cook Community</div>
+
     <div class="hero-content">
-        <h1 id="typewriter" class="typewriter"></h1>
-        <button class="hero-button">let's cook</button>
+        <h1>Welcome to our community</h1>
+        <h2 id="typewriter" class="typewriter"></h2>
+
+
+        <div class="container py-5">
+            <a href="#discussion" class="hero-button">Join the Community Discussion</a>
+            <a href="#recipe" class="hero-button" data-bs-toggle="modal" data-bs-target="#recipeModal">Share My Recipe</a>
+            <a href="#challenge" class="hero-button">Check out the Weekly Cooking Challenge</a>
+
+
+        </div>
     </div>
 </div>
 
 
-    <!-- 2. Comment Section -->
-    <section class="mb-5">
-        <h3>Share Your Cooking Thoughts</h3>
-        <form id="commentForm">
-            <input type="text" id="commentName" class="form-control mb-2" placeholder="Your name" required>
-            <textarea id="commentText" class="form-control mb-2" placeholder="Share your thoughts..." required></textarea>
-            <button class="btn btn-success">Post Comment</button>
-        </form>
-        <div id="commentBoard" class="mt-4"></div>
-    </section>
+<section id="discussion" class="section-area">
+    <h2>Let’s Talk Food!</h2>
+    <p>Ask questions, share tips, or just chat with fellow cooking enthusiasts around the world.</p>
+</section>
 
-    <!-- 3. Recipe Submission -->
-    <section class="mb-5">
-        <h3>Submit Your Recipe</h3>
-        <form id="recipeForm">
-            <input type="text" id="recipeName" class="form-control mb-2" placeholder="Recipe name" required>
-            <textarea id="recipeInstructions" class="form-control mb-2" placeholder="How do you make it?" required></textarea>
-            <button class="btn btn-warning">Share Recipe</button>
-        </form>
-        <div id="recipeBoard" class="mt-4"></div>
-    </section>
-</div>
+<section id="recipe" class="section-area">
+    <h2>Your Recipe, Your Story</h2>
+    <p>Got a dish you love? Share it with our community and inspire someone’s next meal.</p>
+</section>
+
+<section id="challenge" class="section-area">
+    <h2>This Week’s Challenge: Ready, Set, Cook!</h2>
+    <p>Join our weekly themed challenge and show off your culinary creativity—everyone’s welcome, no pressure!</p>
+</section>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
+
+
+
 </html>

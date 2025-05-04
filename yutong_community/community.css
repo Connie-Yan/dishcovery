@@ -10,14 +10,14 @@ body, html {
 }
 
 .hero {
-    background: url('cookingcommunity.jpg') no-repeat center center/cover;
+    background: url('cook.jpg') no-repeat center center/cover;
     height: 100vh;
     position: relative;
     color: white;
 }
 
 .overlay {
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: rgba(0, 0, 0, 0.5);
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
     z-index: 1;
@@ -118,6 +118,15 @@ body, html {
     background-color: #f1f1f1;
 }
 
+.card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: #6c0a0a;
+}
+.card-text {
+    font-size: 1rem;
+    color: #333;
+}
 
 @media (max-width: 576px) {
     .back-button .back-full {
