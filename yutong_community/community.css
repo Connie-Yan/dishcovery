@@ -1,28 +1,25 @@
+
 * {
     box-sizing: border-box;
 }
-
 body, html {
     margin: 0;
     padding: 0;
     height: 100vh;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Playfair Display', sans-serif;
 }
-
 .hero {
     background: url('cook.jpg') no-repeat center center/cover;
-    height: 100vh;
+    min-height: 100vh;
     position: relative;
     color: white;
 }
-
 .overlay {
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: rgba(0, 0, 0, 0.6);
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
     z-index: 1;
 }
-
 .hero-content {
     position: relative;
     z-index: 2;
@@ -33,31 +30,33 @@ body, html {
     align-items: center;
     text-align: center;
     padding: 0 1rem;
-    gap: 1.5rem;
+    gap: 1rem;
+    animation: fadeIn 1.2s ease-out;
+    padding-top: clamp(6rem, 15vh, 10rem);
 }
-
+.welcome-sentence {
+    margin-top: clamp(8rem, 18vh, 14rem);
+}
 .back-button {
     position: absolute;
     top: 30px;
     right: 20px;
     z-index: 10;
 }
-
 .back-button a {
     background-color: rgba(255, 255, 255, 0.15);
     color: white;
     font-size: 1.2rem;
-    padding: 0.4rem 1rem;
+    padding: 0.2rem 1rem;
     border: none;
     border-radius: 999px;
-    font-family: 'Poppins', sans-serif;
+
     font-weight: 500;
     text-decoration: none;
     display: inline-block;
     backdrop-filter: blur(3px);
     transition: background 0.3s ease;
 }
-
 .back-button a:hover {
     background-color: rgba(255, 255, 255, 0.25);
     color: white;
@@ -65,11 +64,16 @@ body, html {
 .back-button .back-short {
     display: none;
 }
-
-
+.button-group{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+    text-decoration: none;
+}
 .site-title {
     position: absolute;
-    font-size: 4rem;
+    font-size: clamp(2rem, 5vw, 4rem);
     background-color: rgba(0, 0, 0, 0);
     font-family: 'Great Vibes', cursive;
     left: 30px;
@@ -79,10 +83,13 @@ body, html {
     letter-spacing: 1px;
     z-index: 3;
 }
-
+.welcome-sentence{
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
 .typewriter {
     font-size: clamp(1.3rem, 5vw, 2.2rem);
-    font-family: 'Quicksand', sans-serif;
     overflow: hidden;
     border-right: 2px solid white;
     backdrop-filter: blur(2px);
@@ -92,16 +99,17 @@ body, html {
     max-width: 90vw;
     animation: typing 4s steps(30, end) forwards, blink 0.75s step-end infinite;
 }
-
 @keyframes typing {
     from { width: 0 }
     to { width: 90vw }
 }
-
 @keyframes blink {
     50% { border-color: transparent }
 }
-
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
 .hero-button {
     margin-top: 2rem;
     padding: 0.75rem 2rem;
@@ -112,12 +120,12 @@ body, html {
     color: black;
     font-weight: bold;
     transition: background 0.3s ease;
+    text-decoration: none;
 }
-
 .hero-button:hover {
-    background-color: #f1f1f1;
+    background-color: #f4f4f4;
+    transform: translateY(-2px);
 }
-
 .card-title {
     font-family: 'Playfair Display', serif;
     font-size: 1.5rem;
@@ -128,6 +136,13 @@ body, html {
     color: #333;
 }
 
+@media (min-width: 768px) {
+    .hero-button {
+        font-size: 1.4rem;
+        padding: 1.2rem 2.5rem;
+        max-width: 450px;
+    }
+}
 @media (max-width: 576px) {
     .back-button .back-full {
         display: none;
@@ -140,6 +155,14 @@ body, html {
         border-radius: 800px;
     }
 
+    .container, .section {
+        padding: 1rem;
+    }
+
+    .overlay {
+        max-width: 100%;
+        height: auto;
+    }
 
     .typewriter {
         font-size: 1rem;
@@ -159,4 +182,71 @@ body, html {
         font-size: 1.5rem;
     }
 
+}
+
+#universe {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background-color: #fff7f0;
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+}
+
+/* 🌟 外部容器（可加 margin） */
+.canvas-wrapper {
+    width: 100%;
+    max-width: 600px;
+    height: 300px;
+    margin: 2rem auto;
+    position: relative;
+}
+
+/* 💬 评论弹窗 Modal */
+#modal {
+    position: fixed;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 500px;
+    background-color: #2f2f2f;
+    color: black;
+    border-radius: 10px;
+    padding: 20px;
+    z-index: 1000;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Modal 隐藏状态 */
+.hidden {
+    display: none;
+}
+
+/* Modal 输入框样式 */
+#new-comment {
+    width: 100%;
+    padding: 8px;
+    border: none;
+    border-radius: 6px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    background-color: #fff;
+    color: #333;
+}
+
+/* Modal 按钮样式 */
+#modal button {
+    background-color: #f8a488;
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    margin-right: 8px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+#modal button:hover {
+    background-color: #f3755c;
 }

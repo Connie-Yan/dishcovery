@@ -7,9 +7,14 @@
     <title>Cooking Community</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="community.css">
     <script src="community.js" defer></script>
 </head>
+
+
+<body>
 
 <!-- Recipe Submission Modal -->
 <div class="modal fade" id="recipeModal" tabindex="-1" aria-labelledby="recipeModalLabel" aria-hidden="true">
@@ -44,11 +49,9 @@
         </div>
     </div>
 </div>
+<button id="loadMoreBtn" class="btn btn-outline-primary mt-3">Load More Recipes</button>
 
-
-<body>
-
-<!-- 1. Typewriter Hero Section -->
+<!-- Hero Section -->
 <div class="hero">
     <div class="overlay"></div>
     <div class="site-title">Cooking Community</div>
@@ -58,42 +61,67 @@
             <span class="back-short">Back >></span></a>
     </div>
 
-    <div class="hero-content">
-        <h1>Welcome to our community</h1>
+    <div class="hero-content container text-center">
+        <h1 class="welcome-sentence">Welcome to our community</h1>
         <h2 id="typewriter" class="typewriter"></h2>
-
-
-        <div class="container py-5">
+        <div class="container py-5 button-group">
             <a href="#discussion" class="hero-button">Join the Community Discussion</a>
             <a href="#recipe" class="hero-button" data-bs-toggle="modal" data-bs-target="#recipeModal">Share My Recipe</a>
-            <a href="#challenge" class="hero-button">Check out the Weekly Cooking Challenge</a>
-
+            <a href="#events" class="hero-button">Weekly Events</a>
+            <a href="#challenge" class="hero-button">Weekly Cooking Challenge</a>
+            <p class="scroll-down text-white mt-4">↓ Explore more below</p>
 
         </div>
     </div>
 </div>
 
-
-<section id="discussion" class="section-area">
-    <h2>Let’s Talk Food!</h2>
+<!--community discussion section-->
+<section id="discussion" class="my-5 text-center">
+    <h3>Join the Community Discussion</h3>
     <p>Ask questions, share tips, or just chat with fellow cooking enthusiasts around the world.</p>
+    <p>Click on a bubble to see what others are cooking and leave your comment!</p>
+
+    <div style="position: relative; width: 100%; max-width: 600px; height: 300px; margin: 0 auto;">
+        <canvas id="universe" width="600" height="300" style="border: 1px solid #ccc; border-radius: 10px;"></canvas>
+        <button id="addPostBtn" class="btn btn-success mt-3">➕ Add My Own Post</button>
+        <div id="modal" class="hidden" style="position: fixed; top: 20%; left: 50%; transform: translateX(-50%); background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.2); z-index: 1000;">
+            <h3 id="post-title"></h3>
+            <p id="post-body"></p>
+            <div id="comments" style="margin-top: 10px;"></div>
+            <input type="text" id="new-comment" placeholder="Write a comment..." style="width: 100%; margin-top: 10px;" />
+            <button onclick="addComment()" style="margin-top: 5px;">Post Comment</button>
+            <button onclick="closeModal()" style="margin-top: 5px; margin-left: 10px;">Close</button>
+        </div>
+
+    </div>
 </section>
 
-<section id="recipe" class="section-area">
-    <h2>Your Recipe, Your Story</h2>
-    <p>Got a dish you love? Share it with our community and inspire someone’s next meal.</p>
+
+<!--recipe sharing section-->
+<section id="recipe" class="feature-section">
+    <div class="image-side">
+        <img src="recipe.jpg" alt="Sharing recipes" />
+    </div>
+    <div class="text-side animate-up">
+        <h4>Your <span class="highlighted">Recipe</span>, Your Story</h4>
+        <p>Got a dish you love? Share it with our community and inspire someone’s next meal.</p>
+    </div>
 </section>
 
-<section id="challenge" class="section-area">
-    <h2>This Week’s Challenge: Ready, Set, Cook!</h2>
-    <p>Join our weekly themed challenge and show off your culinary creativity—everyone’s welcome, no pressure!</p>
+<!--weekly challenge section-->
+<section id="challenge" class="feature-section">
+    <div class="image-side">
+        <img src="challenge.jpg" alt="Weekly cooking challenge" />
+    </div>
+    <div class="text-side animate-up">
+        <h5>This Week’s Challenge: <span class="highlighted">Ready, Set, Cook!</span></h5>
+        <p>Join our weekly themed challenge and show off your culinary creativity—everyone’s welcome, no pressure!</p>
+    </div>
 </section>
 
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
-
-
 
 
 </html>
