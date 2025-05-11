@@ -1,6 +1,6 @@
 console.log("🌟 JS loaded")
 
-document.addEventListener("DOMContentLoaded", function () {
+
     // === 1. Typewriter Effect ===
     const text = "Join our cozy kitchen corner. Your next delicious memory starts here.";
     const target = document.getElementById("typewriter");
@@ -78,68 +78,121 @@ document.addEventListener("DOMContentLoaded", function () {
     const posts = [
         {
             id: 1,
-            title: "Pancakes",
-            body: "Fluffy pancakes with maple syrup!",
+            title: "Best way to store fresh herbs?",
+            body: "Mine always wilt after two days. Anyone have a trick for keeping them crisp longer?",
             comments: []
         },
         {
             id: 2,
-            title: "Sushi 🍣",
-            body: "Homemade vegan sushi rolls",
+            title: "Go-to lazy dinner ideas?",
+            body: "What’s your quick 'I don't want to cook but I have to eat' meal?",
             comments: []
         },
         {
             id: 3,
-            title: "Tiramisu",
-            body: "My go-to Italian dessert",
+            title: "Spice swap tips?",
+            body: "I’m out of cumin—any good alternatives for a chili recipe?",
+            comments: []
+        },
+        {
+            id: 4,
+            title: "Weird food combo you secretly love?",
+            body: "I put peanut butter on pickles. Judge me or join me 😂",
+            comments: []
+        },
+        {
+            id: 5,
+            title: "Help with pancake texture!",
+            body: "Mine are always too dense. How do you get them light and fluffy?",
+            comments: []
+        },
+        {
+            id: 6,
+            title: "Kitchen gadgets you can’t live without?",
+            body: "Mine’s a garlic press. Curious what your MVPs are!",
+            comments: []
+        },
+        {
+            id: 7,
+            title: "My Worst Cooking Fail Ever",
+            body: "Last weekend I tried to make a romantic pasta dinner for my partner… and somehow ended up setting the garlic bread on fire. Like, actual flames. The smoke alarm went off, the kitchen smelled like toast for hours, and we ended up ordering pizza in our PJs. Honestly though, it turned into a really fun night. Have you ever completely messed up a recipe but still laughed about it later?",
+            comments: []
+        },
+        {
+            id: 8,
+            title: "The Recipe My Grandma Never Wrote Down",
+            body: "Growing up, my grandma used to make this amazing lentil stew every winter. She never measured anything—just threw in 'a pinch of this' and 'a splash of that'. When she passed away, none of us had the recipe, but we all remembered the taste. Last year, I spent weeks experimenting, trying to recreate it from memory and scent. I think I finally got close, and every time I make it now, it feels like a hug from her. Do you have any dishes that hold special memories?",
             comments: []
         }
     ];
+    const logoImg = new Image();
+    logoImg.src = 'dish.png';
+
+    posts.forEach(post => {
+        post.x = Math.random() * 400 + 50;
+        post.y = Math.random() * 200 + 50;
+    });
+
+
+    const canvas = document.getElementById("universe");
+    const ctx = canvas.getContext("2d");
+    const dpr = window.devicePixelRatio || 1;
+    const styleHeight = +getComputedStyle(canvas).getPropertyValue("height").slice(0, -2);
+    const styleWidth = +getComputedStyle(canvas).getPropertyValue("width").slice(0, -2);
+    canvas.width = styleWidth * dpr;
+    canvas.height = styleHeight * dpr;
+    ctx.scale(dpr, dpr);
+
 
     function drawUniverse() {
         const canvas = document.getElementById("universe");
         const ctx = canvas.getContext("2d");
-
-        // ✅ 手动设置尺寸（防止 canvas 默认宽高为 0）
-        canvas.width = 600;
-        canvas.height = 300;
-
-        const width = canvas.width;
-        const height = canvas.height;
-
-        // ✅ 清空画布
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        posts.forEach((post) => {
-            const x = Math.random() * width;
-            const y = Math.random() * height;
-            post.x = x;
-            post.y = y;
+        posts.forEach(post => {
+            post.scrollX = 0;
+            post.x += Math.sin(Date.now() / 600 + post.id) * 0.3;
+            post.y += Math.cos(Date.now() / 700 + post.id) * 0.3;
+            post.x = Math.max(10, Math.min(post.x, canvas.width - 130));
+            post.y = Math.max(10, Math.min(post.y, canvas.height - 30));
 
-            // Emoji bubble
-            ctx.font = "24px serif";
-            ctx.fillText("🍲", x - 10, y + 10);
-
-            // Label
-            ctx.fillStyle = "black";
+            ctx.drawImage(logoImg, post.x, post.y, 30, 30);
+            ctx.fillStyle = "#fff9e6";
+            ctx.fillRect(post.x + 35, post.y, 120, 30);
+            ctx.fillStyle = "#000";
             ctx.font = "12px sans-serif";
-            ctx.fillText(post.title, x - 20, y - 15);
+            ctx.fillText(post.title.slice(0, 20), post.x + 38, post.y + 18);
         });
 
-        canvas.addEventListener("click", (e) => {
-            const rect = canvas.getBoundingClientRect();
-            const clickX = e.clientX - rect.left;
-            const clickY = e.clientY - rect.top;
-
-            posts.forEach(post => {
-                const dist = Math.hypot(clickX - post.x, clickY - post.y);
-                if (dist < 20) {
-                    openModal(post);
-                }
-            });
-        });
+        requestAnimationFrame(drawUniverse);
     }
 
+    if (logoImg.complete) {
+        drawUniverse();
+    } else {
+        logoImg.onload = () => {
+            drawUniverse();
+        };
+    }
+
+    document.getElementById("universe").addEventListener("click", (e) => {
+        const rect = e.target.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const clickY = e.clientY - rect.top;
+
+        posts.forEach(post => {
+            if (
+                clickX >= post.x &&
+                clickX <= post.x + 30 &&
+                clickY >= post.y &&
+                clickY <= post.y + 30
+            ) {
+                openModal(post);
+            }
+        });
+    });
+
+    // ✅ 显示模态框并渲染评论
     function openModal(post) {
         document.getElementById("modal").classList.remove("hidden");
         document.getElementById("post-title").textContent = post.title;
@@ -148,31 +201,32 @@ document.addEventListener("DOMContentLoaded", function () {
         window.currentPost = post;
     }
 
+
     function renderComments(post) {
-        const container = document.getElementById("comments");
-        container.innerHTML = "";
+            const container = document.getElementById("comments");
+            container.innerHTML = "";
 
-        if (post.comments.length === 0) {
-            container.innerHTML = "<p class='text-muted'>No comments yet. Be the first to share your thoughts!</p>";
-            return;
+            if (post.comments.length === 0) {
+                container.innerHTML = "<p class='text-muted'>(No comments yet. Be the first to share your thoughts!)</p>";
+                return;
+            }
+
+            post.comments.forEach((comment, idx) => {
+                const div = document.createElement("div");
+                div.classList.add("mb-2");
+                div.innerHTML = `
+                <p><strong>${comment.author}</strong>: ${comment.text}</p>
+                ${comment.author === "From me" ? `<button class="btn btn-sm btn-outline-danger" onclick="deleteComment(${idx})">Delete</button>` : ""}
+            `;
+                container.appendChild(div);
+            });
         }
-
-        post.comments.forEach((comment, idx) => {
-            const div = document.createElement("div");
-            div.classList.add("mb-2");
-            div.innerHTML = `
-      <p>🗨️ <strong>${comment.author}</strong>: ${comment.text}</p>
-      ${comment.author === "me" ? `<button class="btn btn-sm btn-outline-danger" onclick="deleteComment(${idx})">Delete</button>` : ""}
-    `;
-            container.appendChild(div);
-        });
-    }
 
     window.addComment = function () {
         const input = document.getElementById("new-comment");
         const text = input.value.trim();
         if (text !== "") {
-            window.currentPost.comments.push({ text, author: "me" }); // 👈 用对象记录
+            window.currentPost.comments.push({ text, author: "From me" });
             renderComments(window.currentPost);
             input.value = "";
         }
@@ -186,20 +240,40 @@ document.addEventListener("DOMContentLoaded", function () {
         window.currentPost.comments.splice(index, 1);
         renderComments(window.currentPost);
     };
+
     document.getElementById("addPostBtn").addEventListener("click", function () {
         const title = prompt("Enter your post title:");
         const body = prompt("Enter your post content:");
-
         if (title && body) {
             posts.push({
                 id: posts.length + 1,
                 title,
                 body,
-                comments: []
+                comments: [],
+                x: Math.random() * 400 + 50,
+                y: Math.random() * 200 + 50
             });
-            drawUniverse();
         }
     });
 
-    drawUniverse();
-});
+
+function handleCanvasTap(e) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    const clickX = clientX - rect.left;
+    const clickY = clientY - rect.top;
+
+    posts.forEach(post => {
+        if (
+            clickX >= post.x &&
+            clickX <= post.x + 150 && // 放宽范围
+            clickY >= post.y &&
+            clickY <= post.y + 40
+        ) {
+            openModal(post);
+        }
+    });
+}
+    canvas.addEventListener("click", handleCanvasTap);
+    canvas.addEventListener("touchstart", handleCanvasTap);
