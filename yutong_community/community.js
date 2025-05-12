@@ -123,7 +123,50 @@ const posts = [
         title: "The Recipe My Grandma Never Wrote Down",
         body: "Growing up, my grandma used to make this amazing lentil stew every winter. She never measured anything—just threw in 'a pinch of this' and 'a splash of that'. When she passed away, none of us had the recipe, but we all remembered the taste. Last year, I spent weeks experimenting, trying to recreate it from memory and scent. I think I finally got close, and every time I make it now, it feels like a hug from her. Do you have any dishes that hold special memories?",
         comments: []
+    },
+    {
+        id: 9,
+        title: "Do leftovers ever taste *better*?",
+        body: "I swear my lasagna is twice as good the next day. Is it just me or do some foods actually improve overnight?",
+        comments: []
+    },
+    {
+        id: 10,
+        title: "Anyone else talk to their food?",
+        body: "Caught myself whispering 'you got this' to a soufflé. Please tell me I’m not alone in this.",
+        comments: []
+    },
+    {
+        id: 11,
+        title: "Favorite rainy day comfort food?",
+        body: "Today’s weather screams for soup. What’s your go-to cozy meal when it’s pouring outside?",
+        comments: []
+    },
+    {
+        id: 12,
+        title: "What's your 'I could eat this every day' meal?",
+        body: "Mine's fried rice with whatever's left in the fridge. Never fails. What’s yours?",
+        comments: []
+    },
+    {
+        id: 13,
+        title: "What’s your guilty pleasure snack?",
+        body: "I once ate an entire jar of marshmallow fluff with a spoon. Regrets? None. Your turn.",
+        comments: []
+    },
+    {
+        id: 14,
+        title: "Weirdest thing you’ve ever cooked (and actually liked)?",
+        body: "One time I pan-fried watermelon slices. Shockingly delicious. Anyone else tried something totally odd that worked?",
+        comments: []
+    },
+    {
+        id: 15,
+        title: "Food that instantly reminds you of home?",
+        body: "For me, it’s the smell of rice steaming and fish sauce frying. Instant teleport to my childhood kitchen.",
+        comments: []
     }
+
 ];
 
 // Initialize canvas and context once

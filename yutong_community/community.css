@@ -197,8 +197,8 @@ body, html {
 /* 🌟 外部容器（可加 margin） */
 .canvas-wrapper {
     width: 100%;
-    max-width: 600px;
-    height: 300px;
+    max-width: 1800px;
+    height: 900px;
     margin: 2rem auto;
     position: relative;
 }
