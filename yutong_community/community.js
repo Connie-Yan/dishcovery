@@ -1,61 +1,61 @@
 console.log("🌟 JS loaded")
 
 
-    // === 1. Typewriter Effect ===
-    const text = "Join our cozy kitchen corner. Your next delicious memory starts here.";
-    const target = document.getElementById("typewriter");
-    let i = 0;
-    const speed = 50;
+// === 1. Typewriter Effect ===
+const text = "Join our cozy kitchen corner. Your next delicious memory starts here.";
+const target = document.getElementById("typewriter");
+let i = 0;
+const speed = 50;
 
-    function typeWriter() {
-        if (i < text.length) {
-            target.textContent += text.charAt(i);
-            i++;
-            setTimeout(typeWriter, speed);
-        }
+function typeWriter() {
+    if (i < text.length) {
+        target.textContent += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, speed);
     }
-    typeWriter();
+}
+typeWriter();
 
-    // === 2. Recipe Gallery Logic ===
-    const form = document.getElementById('recipeForm');
-    const addRecipeBtn = document.getElementById('addRecipeBtn');
-    const gallery = document.getElementById('recipeGallery');
-    const loadMoreBtn = document.getElementById('loadMoreBtn');
-    let allRecipes = [];
-    let currentIndex = 0;
-    const BATCH_SIZE = 3;
+// === 2. Recipe Gallery Logic ===
+const form = document.getElementById('recipeForm');
+const addRecipeBtn = document.getElementById('addRecipeBtn');
+const gallery = document.getElementById('recipeGallery');
+const loadMoreBtn = document.getElementById('loadMoreBtn');
+let allRecipes = [];
+let currentIndex = 0;
+const BATCH_SIZE = 3;
 
-    if (addRecipeBtn && form) {
-        addRecipeBtn.addEventListener('click', () => {
-            form.style.display = form.style.display === 'none' ? 'block' : 'none';
-        });
-    }
-
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const title = document.getElementById('recipeTitle').value.trim();
-        const desc = document.getElementById('recipeDescription').value.trim();
-        const files = document.getElementById('recipeImages').files;
-        const imgs = [];
-
-        for (let i = 0; i < Math.min(2, files.length); i++) {
-            imgs.push(URL.createObjectURL(files[i]));
-        }
-
-        allRecipes.unshift({ title, desc, imgs });
-        form.reset();
-        form.style.display = 'none';
-        currentIndex = 0;
-        renderRecipes();
+if (addRecipeBtn && form) {
+    addRecipeBtn.addEventListener('click', () => {
+        form.style.display = form.style.display === 'none' ? 'block' : 'none';
     });
+}
 
-    function renderRecipes() {
-        gallery.innerHTML = '';
-        const shown = allRecipes.slice(0, currentIndex + BATCH_SIZE);
-        shown.forEach(r => {
-            const card = document.createElement('div');
-            card.className = 'col';
-            card.innerHTML = `
+form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const title = document.getElementById('recipeTitle').value.trim();
+    const desc = document.getElementById('recipeDescription').value.trim();
+    const files = document.getElementById('recipeImages').files;
+    const imgs = [];
+
+    for (let i = 0; i < Math.min(2, files.length); i++) {
+        imgs.push(URL.createObjectURL(files[i]));
+    }
+
+    allRecipes.unshift({ title, desc, imgs });
+    form.reset();
+    form.style.display = 'none';
+    currentIndex = 0;
+    renderRecipes();
+});
+
+function renderRecipes() {
+    gallery.innerHTML = '';
+    const shown = allRecipes.slice(0, currentIndex + BATCH_SIZE);
+    shown.forEach(r => {
+        const card = document.createElement('div');
+        card.className = 'col';
+        card.innerHTML = `
                 <div class="card h-100">
                     <div class="card-img-top d-flex">
                         ${r.imgs.map(img => `<img src="${img}" class="img-fluid w-50">`).join('')}
@@ -66,196 +66,149 @@ console.log("🌟 JS loaded")
                     </div>
                 </div>
             `;
-            gallery.appendChild(card);
-        });
-        currentIndex = shown.length;
-        loadMoreBtn.style.display = currentIndex < allRecipes.length ? 'block' : 'none';
+        gallery.appendChild(card);
+    });
+    currentIndex = shown.length;
+    loadMoreBtn.style.display = currentIndex < allRecipes.length ? 'block' : 'none';
+}
+
+loadMoreBtn.addEventListener('click', renderRecipes);
+
+// === 3. Comments Section ===
+const posts = [
+    {
+        id: 1,
+        title: "Best way to store fresh herbs?",
+        body: "Mine always wilt after two days. Anyone have a trick for keeping them crisp longer?",
+        comments: []
+    },
+    {
+        id: 2,
+        title: "Go-to lazy dinner ideas?",
+        body: "What's your quick 'I don't want to cook but I have to eat' meal?",
+        comments: []
+    },
+    {
+        id: 3,
+        title: "Spice swap tips?",
+        body: "I'm out of cumin—any good alternatives for a chili recipe?",
+        comments: []
+    },
+    {
+        id: 4,
+        title: "Weird food combo you secretly love?",
+        body: "I put peanut butter on pickles. Judge me or join me 😂",
+        comments: []
+    },
+    {
+        id: 5,
+        title: "Help with pancake texture!",
+        body: "Mine are always too dense. How do you get them light and fluffy?",
+        comments: []
+    },
+    {
+        id: 6,
+        title: "Kitchen gadgets you can't live without?",
+        body: "Mine's a garlic press. Curious what your MVPs are!",
+        comments: []
+    },
+    {
+        id: 7,
+        title: "My Worst Cooking Fail Ever",
+        body: "Last weekend I tried to make a romantic pasta dinner for my partner… and somehow ended up setting the garlic bread on fire. Like, actual flames. The smoke alarm went off, the kitchen smelled like toast for hours, and we ended up ordering pizza in our PJs. Honestly though, it turned into a really fun night. Have you ever completely messed up a recipe but still laughed about it later?",
+        comments: []
+    },
+    {
+        id: 8,
+        title: "The Recipe My Grandma Never Wrote Down",
+        body: "Growing up, my grandma used to make this amazing lentil stew every winter. She never measured anything—just threw in 'a pinch of this' and 'a splash of that'. When she passed away, none of us had the recipe, but we all remembered the taste. Last year, I spent weeks experimenting, trying to recreate it from memory and scent. I think I finally got close, and every time I make it now, it feels like a hug from her. Do you have any dishes that hold special memories?",
+        comments: []
     }
+];
 
-    loadMoreBtn.addEventListener('click', renderRecipes);
+// Initialize canvas and context once
+const canvas = document.getElementById("universe");
+const ctx = canvas.getContext("2d");
 
-    // === 3. Comments Section ===
-    const posts = [
-        {
-            id: 1,
-            title: "Best way to store fresh herbs?",
-            body: "Mine always wilt after two days. Anyone have a trick for keeping them crisp longer?",
-            comments: []
-        },
-        {
-            id: 2,
-            title: "Go-to lazy dinner ideas?",
-            body: "What’s your quick 'I don't want to cook but I have to eat' meal?",
-            comments: []
-        },
-        {
-            id: 3,
-            title: "Spice swap tips?",
-            body: "I’m out of cumin—any good alternatives for a chili recipe?",
-            comments: []
-        },
-        {
-            id: 4,
-            title: "Weird food combo you secretly love?",
-            body: "I put peanut butter on pickles. Judge me or join me 😂",
-            comments: []
-        },
-        {
-            id: 5,
-            title: "Help with pancake texture!",
-            body: "Mine are always too dense. How do you get them light and fluffy?",
-            comments: []
-        },
-        {
-            id: 6,
-            title: "Kitchen gadgets you can’t live without?",
-            body: "Mine’s a garlic press. Curious what your MVPs are!",
-            comments: []
-        },
-        {
-            id: 7,
-            title: "My Worst Cooking Fail Ever",
-            body: "Last weekend I tried to make a romantic pasta dinner for my partner… and somehow ended up setting the garlic bread on fire. Like, actual flames. The smoke alarm went off, the kitchen smelled like toast for hours, and we ended up ordering pizza in our PJs. Honestly though, it turned into a really fun night. Have you ever completely messed up a recipe but still laughed about it later?",
-            comments: []
-        },
-        {
-            id: 8,
-            title: "The Recipe My Grandma Never Wrote Down",
-            body: "Growing up, my grandma used to make this amazing lentil stew every winter. She never measured anything—just threw in 'a pinch of this' and 'a splash of that'. When she passed away, none of us had the recipe, but we all remembered the taste. Last year, I spent weeks experimenting, trying to recreate it from memory and scent. I think I finally got close, and every time I make it now, it feels like a hug from her. Do you have any dishes that hold special memories?",
-            comments: []
-        }
-    ];
-    const logoImg = new Image();
-    logoImg.src = 'dish.png';
+function resizeCanvas() {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.scale(dpr, dpr);
+}
+
+const logoImg = new Image();
+logoImg.src = 'dish.png';
+
+function generateNonOverlappingPositions(posts, width, height) {
+    const placed = [];
+    const radius = 100;
 
     posts.forEach(post => {
-        post.x = Math.random() * 400 + 50;
-        post.y = Math.random() * 200 + 50;
-    });
+        let attempts = 0;
+        let placedOK = false;
 
+        while (attempts < 100 && !placedOK) {
+            const x = Math.random() * (width - 200);
+            const y = Math.random() * (height - 60);
+            const overlaps = placed.some(p => {
+                const dx = p.x - x;
+                const dy = p.y - y;
+                return Math.sqrt(dx * dx + dy * dy) < radius;
+            });
 
-    const canvas = document.getElementById("universe");
-    const ctx = canvas.getContext("2d");
-    const dpr = window.devicePixelRatio || 1;
-    const styleHeight = +getComputedStyle(canvas).getPropertyValue("height").slice(0, -2);
-    const styleWidth = +getComputedStyle(canvas).getPropertyValue("width").slice(0, -2);
-    canvas.width = styleWidth * dpr;
-    canvas.height = styleHeight * dpr;
-    ctx.scale(dpr, dpr);
+            if (!overlaps) {
+                post.x = x;
+                post.y = y;
+                post.scrollX = 0;
+                placed.push(post);
+                placedOK = true;
+            }
 
+            attempts++;
+        }
 
-    function drawUniverse() {
-        const canvas = document.getElementById("universe");
-        const ctx = canvas.getContext("2d");
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        posts.forEach(post => {
+        if (!placedOK) {
+            post.x = Math.random() * (width - 200);
+            post.y = Math.random() * (height - 60);
             post.scrollX = 0;
-            post.x += Math.sin(Date.now() / 600 + post.id) * 0.3;
-            post.y += Math.cos(Date.now() / 700 + post.id) * 0.3;
-            post.x = Math.max(10, Math.min(post.x, canvas.width - 130));
-            post.y = Math.max(10, Math.min(post.y, canvas.height - 30));
-
-            ctx.drawImage(logoImg, post.x, post.y, 30, 30);
-            ctx.fillStyle = "#fff9e6";
-            ctx.fillRect(post.x + 35, post.y, 120, 30);
-            ctx.fillStyle = "#000";
-            ctx.font = "12px sans-serif";
-            ctx.fillText(post.title.slice(0, 20), post.x + 38, post.y + 18);
-        });
-
-        requestAnimationFrame(drawUniverse);
-    }
-
-    if (logoImg.complete) {
-        drawUniverse();
-    } else {
-        logoImg.onload = () => {
-            drawUniverse();
-        };
-    }
-
-    document.getElementById("universe").addEventListener("click", (e) => {
-        const rect = e.target.getBoundingClientRect();
-        const clickX = e.clientX - rect.left;
-        const clickY = e.clientY - rect.top;
-
-        posts.forEach(post => {
-            if (
-                clickX >= post.x &&
-                clickX <= post.x + 30 &&
-                clickY >= post.y &&
-                clickY <= post.y + 30
-            ) {
-                openModal(post);
-            }
-        });
-    });
-
-    // ✅ 显示模态框并渲染评论
-    function openModal(post) {
-        document.getElementById("modal").classList.remove("hidden");
-        document.getElementById("post-title").textContent = post.title;
-        document.getElementById("post-body").textContent = post.body;
-        renderComments(post);
-        window.currentPost = post;
-    }
-
-
-    function renderComments(post) {
-            const container = document.getElementById("comments");
-            container.innerHTML = "";
-
-            if (post.comments.length === 0) {
-                container.innerHTML = "<p class='text-muted'>(No comments yet. Be the first to share your thoughts!)</p>";
-                return;
-            }
-
-            post.comments.forEach((comment, idx) => {
-                const div = document.createElement("div");
-                div.classList.add("mb-2");
-                div.innerHTML = `
-                <p><strong>${comment.author}</strong>: ${comment.text}</p>
-                ${comment.author === "From me" ? `<button class="btn btn-sm btn-outline-danger" onclick="deleteComment(${idx})">Delete</button>` : ""}
-            `;
-                container.appendChild(div);
-            });
-        }
-
-    window.addComment = function () {
-        const input = document.getElementById("new-comment");
-        const text = input.value.trim();
-        if (text !== "") {
-            window.currentPost.comments.push({ text, author: "From me" });
-            renderComments(window.currentPost);
-            input.value = "";
-        }
-    };
-
-    window.closeModal = function () {
-        document.getElementById("modal").classList.add("hidden");
-    };
-
-    window.deleteComment = function (index) {
-        window.currentPost.comments.splice(index, 1);
-        renderComments(window.currentPost);
-    };
-
-    document.getElementById("addPostBtn").addEventListener("click", function () {
-        const title = prompt("Enter your post title:");
-        const body = prompt("Enter your post content:");
-        if (title && body) {
-            posts.push({
-                id: posts.length + 1,
-                title,
-                body,
-                comments: [],
-                x: Math.random() * 400 + 50,
-                y: Math.random() * 200 + 50
-            });
         }
     });
+}
 
+// Initial setup
+resizeCanvas();
+generateNonOverlappingPositions(posts, canvas.width / (window.devicePixelRatio || 1), canvas.height / (window.devicePixelRatio || 1));
+window.addEventListener("resize", () => {
+    resizeCanvas();
+    generateNonOverlappingPositions(posts, canvas.width / (window.devicePixelRatio || 1), canvas.height / (window.devicePixelRatio || 1));
+});
+
+function drawUniverse() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    posts.forEach(post => {
+        post.x += Math.sin(Date.now() / 600 + post.id) * 0.1;
+        post.y += Math.cos(Date.now() / 700 + post.id) * 0.1;
+        post.x = Math.max(10, Math.min(post.x, canvas.width - 130));
+        post.y = Math.max(10, Math.min(post.y, canvas.height - 30));
+
+        ctx.drawImage(logoImg, post.x, post.y, 30, 30);
+        ctx.font = "12px sans-serif";
+        const textWidth = ctx.measureText(post.title).width;
+        const bgWidth = Math.max(120, textWidth + 10);
+
+        ctx.fillStyle = "#fff9e6";
+        ctx.fillRect(post.x + 35, post.y, bgWidth, 30);
+
+        ctx.fillStyle = "#000";
+        ctx.fillText(post.title, post.x + 38, post.y + 18);
+    });
+
+    requestAnimationFrame(drawUniverse);
+}
 
 function handleCanvasTap(e) {
     const rect = canvas.getBoundingClientRect();
@@ -275,5 +228,81 @@ function handleCanvasTap(e) {
         }
     });
 }
-    canvas.addEventListener("click", handleCanvasTap);
-    canvas.addEventListener("touchstart", handleCanvasTap);
+
+function renderComments(post) {
+    const container = document.getElementById("comments");
+    container.innerHTML = "";
+
+    if (post.comments.length === 0) {
+        container.innerHTML = "<p class='text-muted'>(No comments yet. Be the first to share your thoughts!)</p>";
+        return;
+    }
+
+    post.comments.forEach((comment, idx) => {
+        const div = document.createElement("div");
+        div.classList.add("mb-2");
+        div.innerHTML = `
+            <p><strong>${comment.author}</strong>: ${comment.text}</p>
+            ${comment.author === "From me" ? `<button class="btn btn-sm btn-outline-danger" onclick="deleteComment(${idx})">Delete</button>` : ""}
+        `;
+        container.appendChild(div);
+    });
+}
+
+// Event Listeners
+canvas.addEventListener("click", handleCanvasTap);
+canvas.addEventListener("touchstart", handleCanvasTap);
+
+document.getElementById("addPostBtn").addEventListener("click", function () {
+    const title = prompt("Enter your post title:");
+    const body = prompt("Enter your post content:");
+    if (title && body) {
+        const newPost = {
+            id: posts.length + 1,
+            title,
+            body,
+            comments: [],
+            x: 0,
+            y: 0,
+            scrollX: 0
+        };
+        posts.push(newPost);
+        generateNonOverlappingPositions([newPost], canvas.width / (window.devicePixelRatio || 1), canvas.height / (window.devicePixelRatio || 1));
+    }
+});
+
+// Start animation when image is loaded
+if (logoImg.complete) {
+    drawUniverse();
+} else {
+    logoImg.onload = drawUniverse;
+}
+
+// Modal functions
+function openModal(post) {
+    document.getElementById("modal").classList.remove("hidden");
+    document.getElementById("post-title").textContent = post.title;
+    document.getElementById("post-body").textContent = post.body;
+    renderComments(post);
+    window.currentPost = post;
+}
+
+window.addComment = function () {
+    const input = document.getElementById("new-comment");
+    const text = input.value.trim();
+    if (text !== "") {
+        window.currentPost.comments.push({ text, author: "From me" });
+        renderComments(window.currentPost);
+        input.value = "";
+    }
+};
+
+window.closeModal = function () {
+    document.getElementById("modal").classList.add("hidden");
+};
+
+window.deleteComment = function (index) {
+    window.currentPost.comments.splice(index, 1);
+    renderComments(window.currentPost);
+};
+
