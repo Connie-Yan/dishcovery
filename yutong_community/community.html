@@ -68,6 +68,7 @@
         <div class="container py-5 button-group">
             <a href="#discussion" class="hero-button">Join the Community Discussion</a>
             <a href="#recipe" class="hero-button" data-bs-toggle="modal" data-bs-target="#recipeModal">Share My Recipe</a>
+            <a href="#challenges" class="hero-button">Weekly Cooking Challenge</a>
             <a href="#events" class="hero-button">Weekly Events</a>
             <p class="scroll-down text-white mt-4">↓ Explore more below</p>
 
@@ -111,12 +112,54 @@
 </section>
 
 <!--weekly challenge section-->
-<section id="challenge" class="feature-section">
-    <div class="image-side">
-    </div>
-    <div class="text-side animate-up">
-        <h5>This Week's Challenge: <span class="highlighted">Ready, Set, Cook!</span></h5>
-        <p>Join our weekly themed challenge and show off your culinary creativity—everyone's welcome, no pressure!</p>
+<section id="challenges" class="challenge-section">
+    <div class="challenge-intro">
+        <h2 class="challenge-title">Introducing</h2>
+        <div class="challenge-content">
+            <div class="challenge-text">
+                <h3>Weekly Cooking Challenge</h3>
+                <p class="challenge-description">Push your culinary creativity to new heights with our weekly ingredient-based cooking challenges. Transform limited ingredients into extraordinary dishes!</p>
+                
+                <p class="challenge-subtitle">Join our challenge if you:</p>
+                <ul class="challenge-list">
+                    <li>Love the thrill of creating dishes with limited ingredients</li>
+                    <li>Want to improve your creative cooking skills</li>
+                    <li>Enjoy learning new ways to use common ingredients</li>
+                    <li>Like competing in friendly cooking competitions</li>
+                    <li>Want to share your unique recipe interpretations</li>
+                </ul>
+            </div>
+            <div class="challenge-image">
+                <img src="https://images.unsplash.com/photo-1556911261-6bd341186b2f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Cooking Challenge Ingredients">
+            </div>
+        </div>
+        <div class="current-challenge">
+            <h4>This Week's Challenge: <span class="highlight">3-Ingredient Pasta Innovation</span></h4>
+            <div class="challenge-details">
+                <div class="ingredients-box">
+                    <h5>Your Ingredients:</h5>
+                    <ul class="ingredient-list">
+                        <li>Pasta of your choice</li>
+                        <li>Cherry tomatoes</li>
+                        <li>Fresh basil</li>
+                        <li>Plus basic pantry items (olive oil, salt, pepper)</li>
+                    </ul>
+                </div>
+                <div class="challenge-rules">
+                    <h5>Challenge Rules:</h5>
+                    <ul>
+                        <li>Create a unique pasta dish using ONLY the listed ingredients</li>
+                        <li>Get creative with preparation methods</li>
+                        <li>Submit a photo and recipe by Sunday</li>
+                        <li>Community voting starts Monday!</li>
+                    </ul>
+                </div>
+                <p class="prize-info">🏆 Winner gets featured on our homepage and receives a premium cookware set!</p>
+            </div>
+            <button class="accept-challenge-btn" onclick="toggleChallengeStatus(this)">
+                <span class="btn-text">Accept Challenge</span>
+            </button>
+        </div>
     </div>
 </section>
 
@@ -133,9 +176,24 @@
                 </div>
                 <div class="event-content">
                     <h3>Italian Pasta Making Workshop</h3>
-                    <p>Join Chef Maria for a hands-on workshop learning the art of making authentic Italian pasta from scratch.</p>
-                    <a href="#" class="read-more">READ MORE »</a>
-                    <div class="event-date">DECEMBER 15, 2023</div>
+                    <p class="event-description">Join Chef Maria for a hands-on workshop learning the art of making authentic Italian pasta from scratch.</p>
+                    <div class="expanded-content">
+                        <p>In this 3-hour workshop, you'll learn:</p>
+                        <ul>
+                            <li>Different types of pasta dough</li>
+                            <li>Hand-rolling techniques</li>
+                            <li>Traditional sauce pairings</li>
+                            <li>Tips for perfect pasta every time</li>
+                        </ul>
+                        <p>All materials and ingredients will be provided. Each participant will take home their handmade pasta and a recipe booklet.</p>
+                        <div class="event-details">
+                            <p><strong>Time:</strong> 14:00 - 17:00</p>
+                            <p><strong>Location:</strong> Community Kitchen Studio</p>
+                            <p><strong>Price:</strong> €45 per person</p>
+                        </div>
+                    </div>
+                    <button class="read-more">READ MORE »</button>
+                    <div class="event-date">MAY 15, 2025</div>
                 </div>
             </div>
 
@@ -147,9 +205,24 @@
                 </div>
                 <div class="event-content">
                     <h3>Wine & Cheese Pairing Evening</h3>
-                    <p>Experience an elegant evening of carefully curated wine and cheese pairings with our sommelier.</p>
-                    <a href="#" class="read-more">READ MORE »</a>
-                    <div class="event-date">DECEMBER 18, 2023</div>
+                    <p class="event-description">Experience an elegant evening of carefully curated wine and cheese pairings with our sommelier.</p>
+                    <div class="expanded-content">
+                        <p>Join us for an exclusive tasting experience featuring:</p>
+                        <ul>
+                            <li>5 premium wines from different regions</li>
+                            <li>Artisanal cheese selection</li>
+                            <li>Expert guidance from our sommelier</li>
+                            <li>Tasting notes and pairing guide</li>
+                        </ul>
+                        <p>Perfect for both wine enthusiasts and curious beginners!</p>
+                        <div class="event-details">
+                            <p><strong>Time:</strong> 19:00 - 21:30</p>
+                            <p><strong>Location:</strong> Wine Cellar Room</p>
+                            <p><strong>Price:</strong> €55 per person</p>
+                        </div>
+                    </div>
+                    <button class="read-more">READ MORE »</button>
+                    <div class="event-date">MAY 18, 2025</div>
                 </div>
             </div>
 
@@ -161,9 +234,53 @@
                 </div>
                 <div class="event-content">
                     <h3>Holiday Community Feast</h3>
-                    <p>Bring your favorite holiday dish to share at our monthly community dinner. Everyone is welcome!</p>
-                    <a href="#" class="read-more">READ MORE »</a>
-                    <div class="event-date">DECEMBER 20, 2023</div>
+                    <p class="event-description">Bring your favorite holiday dish to share at our monthly community dinner. Everyone is welcome!</p>
+                    <div class="expanded-content">
+                        <p>Join us for a festive evening of sharing and celebration:</p>
+                        <ul>
+                            <li>Share your favorite holiday recipes</li>
+                            <li>Meet fellow food enthusiasts</li>
+                            <li>Live music and entertainment</li>
+                            <li>Recipe exchange and cooking tips</li>
+                        </ul>
+                        <p>This is a potluck-style event. Please bring a dish that serves 6-8 people.</p>
+                        <div class="event-details">
+                            <p><strong>Time:</strong> 18:00 - 22:00</p>
+                            <p><strong>Location:</strong> Community Hall</p>
+                            <p><strong>Price:</strong> Free (bring a dish to share)</p>
+                        </div>
+                    </div>
+                    <button class="read-more">READ MORE »</button>
+                    <div class="event-date">MAY 20, 2025</div>
+                </div>
+            </div>
+
+            <!-- Asian Cuisine Masterclass -->
+            <div class="event-card">
+                <div class="event-image">
+                    <img src="https://images.unsplash.com/photo-1512003867696-6d5ce6835040?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Asian Cuisine Workshop">
+                    <span class="event-tag">MASTERCLASS</span>
+                </div>
+                <div class="event-content">
+                    <h3>Asian Cuisine Masterclass</h3>
+                    <p class="event-description">Discover the secrets of authentic Asian cooking in this hands-on masterclass led by Chef Lin.</p>
+                    <div class="expanded-content">
+                        <p>In this intensive masterclass, you'll explore:</p>
+                        <ul>
+                            <li>Essential Asian cooking techniques</li>
+                            <li>Traditional ingredients and their uses</li>
+                            <li>Knife skills and wok handling</li>
+                            <li>Three signature dishes preparation</li>
+                        </ul>
+                        <p>Take home a professional knife set and a collection of premium Asian spices to continue your culinary journey.</p>
+                        <div class="event-details">
+                            <p><strong>Time:</strong> 13:00 - 17:00</p>
+                            <p><strong>Location:</strong> Asian Culinary Institute</p>
+                            <p><strong>Price:</strong> €75 (includes knife set and spice collection)</p>
+                        </div>
+                    </div>
+                    <button class="read-more">READ MORE »</button>
+                    <div class="event-date">MAY 21, 2025</div>
                 </div>
             </div>
         </div>

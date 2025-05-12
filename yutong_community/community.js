@@ -133,37 +133,37 @@ const posts = [
     {
         id: 10,
         title: "Anyone else talk to their food?",
-        body: "Caught myself whispering 'you got this' to a soufflé. Please tell me I’m not alone in this.",
+        body: "Caught myself whispering 'you got this' to a soufflé. Please tell me I'm not alone in this.",
         comments: []
     },
     {
         id: 11,
         title: "Favorite rainy day comfort food?",
-        body: "Today’s weather screams for soup. What’s your go-to cozy meal when it’s pouring outside?",
+        body: "Today's weather screams for soup. What's your go-to cozy meal when it's pouring outside?",
         comments: []
     },
     {
         id: 12,
         title: "What's your 'I could eat this every day' meal?",
-        body: "Mine's fried rice with whatever's left in the fridge. Never fails. What’s yours?",
+        body: "Mine's fried rice with whatever's left in the fridge. Never fails. What's yours?",
         comments: []
     },
     {
         id: 13,
-        title: "What’s your guilty pleasure snack?",
+        title: "What's your guilty pleasure snack?",
         body: "I once ate an entire jar of marshmallow fluff with a spoon. Regrets? None. Your turn.",
         comments: []
     },
     {
         id: 14,
-        title: "Weirdest thing you’ve ever cooked (and actually liked)?",
+        title: "Weirdest thing you've ever cooked (and actually liked)?",
         body: "One time I pan-fried watermelon slices. Shockingly delicious. Anyone else tried something totally odd that worked?",
         comments: []
     },
     {
         id: 15,
         title: "Food that instantly reminds you of home?",
-        body: "For me, it’s the smell of rice steaming and fish sauce frying. Instant teleport to my childhood kitchen.",
+        body: "For me, it's the smell of rice steaming and fish sauce frying. Instant teleport to my childhood kitchen.",
         comments: []
     }
 
@@ -374,4 +374,112 @@ window.deleteComment = function (index) {
     window.currentPost.comments.splice(index, 1);
     renderComments(window.currentPost);
 };
+
+// Event card expansion functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const readMoreButtons = document.querySelectorAll('.read-more');
+    
+    readMoreButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const card = this.closest('.event-card');
+            const isExpanded = card.classList.contains('expanded');
+            
+            // Close all other expanded cards
+            document.querySelectorAll('.event-card.expanded').forEach(expandedCard => {
+                if (expandedCard !== card) {
+                    expandedCard.classList.remove('expanded');
+                    const btn = expandedCard.querySelector('.read-more');
+                    btn.textContent = 'READ MORE »';
+                }
+            });
+            
+            // Toggle current card
+            card.classList.toggle('expanded');
+            this.textContent = isExpanded ? 'READ MORE »' : 'BACK';
+            
+            // Smooth scroll to card if it's not fully visible
+            if (!isExpanded) {
+                const cardRect = card.getBoundingClientRect();
+                const isFullyVisible = (cardRect.top >= 0) && (cardRect.bottom <= window.innerHeight);
+                
+                if (!isFullyVisible) {
+                    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        });
+    });
+});
+
+// Challenge button functionality
+window.toggleChallengeStatus = function(button) {
+    button.classList.add('accepted');
+    const btnText = button.querySelector('.btn-text') || button;
+    btnText.textContent = 'Challenge Accepted!';
+    
+    // Show a confirmation message
+    const toast = document.createElement('div');
+    toast.className = 'challenge-toast';
+    toast.innerHTML = `
+        <div class="toast-content">
+            <span class="toast-icon">🎉</span>
+            <span class="toast-message">You're in! Check your email for challenge details.</span>
+        </div>
+    `;
+    document.body.appendChild(toast);
+    
+    // Remove toast after 3 seconds
+    setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+    }, 3000);
+
+    // Store the challenge status
+    localStorage.setItem('challengeStatus', 'accepted');
+};
+
+// Check if challenge was previously accepted
+document.addEventListener('DOMContentLoaded', function() {
+    const challengeStatus = localStorage.getItem('challengeStatus');
+    const challengeButton = document.querySelector('.join-challenge-btn');
+    
+    if (challengeStatus === 'accepted' && challengeButton) {
+        challengeButton.classList.add('accepted');
+        challengeButton.querySelector('.btn-text').textContent = 'Challenge Accepted!';
+    }
+});
+
+// Add toast styles
+const style = document.createElement('style');
+style.textContent = `
+    .challenge-toast {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(46, 204, 113, 0.95);
+        color: white;
+        padding: 15px 25px;
+        border-radius: 50px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+        transition: opacity 0.3s ease;
+        font-family: 'Quicksand', sans-serif;
+    }
+    
+    .toast-content {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .toast-icon {
+        font-size: 1.2rem;
+    }
+    
+    .toast-message {
+        font-size: 1rem;
+        font-weight: 500;
+    }
+`;
+document.head.appendChild(style);
 
