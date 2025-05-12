@@ -199,12 +199,16 @@ function isOverlapping(p1, p2) {
     );
 }
 
+function getBaseFontSize() {
+    return window.innerWidth < 600 ? 10 : 18;
+}
 function getPostWidth(post) {
     const textCanvas = document.createElement("canvas");
     const textCtx = textCanvas.getContext("2d");
-    textCtx.font = "12px sans-serif";
+    const fontSize = getBaseFontSize();
+    textCtx.font = `${fontSize}px sans-serif`;
     const textWidth = textCtx.measureText(post.title).width;
-    return 35 + Math.max(120, textWidth + 10); // logo + 长框文字宽度
+    return 35 + Math.max(120, textWidth + 10); // logo + 文本框宽度
 }
 
 function generateNonOverlappingPositions(posts, width, height) {
@@ -251,20 +255,23 @@ window.addEventListener("resize", () => {
 function drawUniverse() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+    const fontSize = getBaseFontSize();
+    ctx.font = `${fontSize}px sans-serif`;
+
     posts.forEach(post => {
         post.x += Math.sin(Date.now() / 600 + post.id) * 0.15;
         post.y += Math.cos(Date.now() / 700 + post.id) * 0.15;
-        post.x = Math.max(10, Math.min(post.x, canvas.width - 130));
-        post.y = Math.max(10, Math.min(post.y, canvas.height - 30));
+
+        const bgWidth = getPostWidth(post) - 35; // 减去 logo 部分宽度
+
+        // 边界限制也要同步
+        const dpr = window.devicePixelRatio || 1;
+        post.x = Math.max(10, Math.min(post.x, (canvas.width / dpr) - bgWidth - 35));
+        post.y = Math.max(10, Math.min(post.y, (canvas.height / dpr) - 30));
 
         ctx.drawImage(logoImg, post.x, post.y, 30, 30);
-        ctx.font = "16px sans-serif";
-        const textWidth = ctx.measureText(post.title).width;
-        const bgWidth = Math.max(120, textWidth + 10);
-
         ctx.fillStyle = "#fff9e6";
         ctx.fillRect(post.x + 35, post.y, bgWidth, 30);
-
         ctx.fillStyle = "#000";
         ctx.fillText(post.title, post.x + 38, post.y + 18);
     });

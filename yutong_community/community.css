@@ -143,7 +143,7 @@ body, html {
         max-width: 450px;
     }
 }
-@media (max-width: 576px) {
+@media (max-width: 768px) {
     .back-button .back-full {
         display: none;
     }
@@ -185,7 +185,7 @@ body, html {
 }
 
 .community-section {
-    margin: 3rem 0;
+    margin: 1rem 0;
     text-align: center;
     background-color: #fffaf0;
     padding: 2rem 1rem;
@@ -194,17 +194,27 @@ body, html {
 }
 
 .discussion-intro h3 {
-    font-size: 2rem;
+    font-size: 3rem;
     color: #d2691e; /* warm orange */
     margin-bottom: 1rem;
 }
 
 .discussion-intro p {
-    font-size: 1.1rem;
+    font-size: 1.5rem;
     color: #444;
-    max-width: 700px;
     margin: 0.5rem auto;
     line-height: 1.6;
+}
+
+@media (max-width: 767px) {
+    .discussion-intro h3 {
+        font-size: 1.5rem;
+    }
+
+    .discussion-intro p {
+        font-size: 0.8rem;
+        line-height: 1.5;
+    }
 }
 
 #universe {
@@ -226,7 +236,6 @@ body, html {
     position: relative;
 }
 
-/* 💬 评论弹窗 Modal */
 #modal {
     position: fixed;
     top: 15%;
