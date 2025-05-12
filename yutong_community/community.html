@@ -22,7 +22,7 @@
         <div class="modal-content">
             <form id="recipeForm">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="recipeModalLabel">Submit Your Recipe</h5>
+                    <h5 class="modal-title" id="recipeModalLabel">Share Your Recipe</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
 
@@ -33,20 +33,24 @@
                     </div>
                     <div class="mb-3">
                         <label for="recipeDescription" class="form-label">Description</label>
-                        <textarea class="form-control" id="recipeDescription" required></textarea>
+                        <textarea class="form-control" id="recipeDescription" rows="3" required></textarea>
                     </div>
                     <div class="mb-3">
-                        <label for="recipeImages" class="form-label">Upload Images</label>
-                        <input type="file" class="form-control" id="recipeImages" accept="image/*" multiple>
+                        <label for="recipeInstructions" class="form-label">Cooking Instructions</label>
+                        <textarea class="form-control" id="recipeInstructions" rows="5" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="recipeImages" class="form-label">Upload Images (Max 2 images)</label>
+                        <input type="file" class="form-control" id="recipeImages" accept="image/*" multiple required>
+                        <small class="text-muted">Select up to 2 images to showcase your dish</small>
                     </div>
                 </div>
 
                 <div class="modal-footer">
-                    <button type="submit" class="btn btn-primary">Submit Recipe</button>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Share Recipe</button>
                 </div>
             </form>
-            <button id="loadMoreBtn" class="btn btn-outline-primary mt-3">Load More Recipes</button>
         </div>
     </div>
 </div>
@@ -102,12 +106,20 @@
 
 
 <!--recipe sharing section-->
-<section id="recipe" class="feature-section">
-    <div class="image-side">
+<section id="recipe" class="recipe-section">
+    <div class="section-header text-center">
+        <h2>Share Your Recipe</h2>
+        <p class="lead">Submit your own creations and inspire others to cook! Got a dish you love? Share it with our community and inspire someone's next meal.</p>
+        <button class="btn btn-primary share-recipe-btn" data-bs-toggle="modal" data-bs-target="#recipeModal">
+            Share My Recipe
+        </button>
     </div>
-    <div class="text-side animate-up">
-        <h4>Your <span class="highlighted">Recipe</span>, Your Story</h4>
-        <p>Got a dish you love? Share it with our community and inspire someone's next meal.</p>
+
+    <div class="recipe-gallery container mt-5" id="recipeGallery">
+        <!-- Recipe cards will be dynamically added here -->
+    </div>
+    <div class="text-center mt-4">
+        <button id="loadMoreBtn" class="btn btn-outline-primary" style="display: none;">Load More Recipes</button>
     </div>
 </section>
 

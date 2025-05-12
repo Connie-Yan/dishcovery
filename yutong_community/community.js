@@ -17,62 +17,208 @@ function typeWriter() {
 typeWriter();
 
 // === 2. Recipe Gallery Logic ===
-const form = document.getElementById('recipeForm');
-const addRecipeBtn = document.getElementById('addRecipeBtn');
-const gallery = document.getElementById('recipeGallery');
+const recipeForm = document.getElementById('recipeForm');
+const recipeGallery = document.getElementById('recipeGallery');
 const loadMoreBtn = document.getElementById('loadMoreBtn');
 let allRecipes = [];
 let currentIndex = 0;
 const BATCH_SIZE = 3;
 
-if (addRecipeBtn && form) {
-    addRecipeBtn.addEventListener('click', () => {
-        form.style.display = form.style.display === 'none' ? 'block' : 'none';
+// Load initial recipes from localStorage or set default empty array
+function loadSavedRecipes() {
+    const savedRecipes = localStorage.getItem('communityRecipes');
+    if (savedRecipes) {
+        allRecipes = JSON.parse(savedRecipes);
+    } else {
+        // Default recipes when no saved recipes exist
+        allRecipes = [
+            {
+                id: 1,
+                title: "Classic Homemade Pizza",
+                description: "A delicious homemade pizza with a crispy crust, fresh tomato sauce, and melted mozzarella. Perfect for family dinner or entertaining friends!",
+                instructions: "1. Make the dough\n2. Prepare toppings\n3. Bake at 450°F",
+                images: [
+                    "https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80",
+                    "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80"
+                ],
+                date: "2024-03-15",
+                author: "Chef Maria"
+            },
+            {
+                id: 2,
+                title: "Japanese Ramen Bowl",
+                description: "Rich and flavorful ramen with tender chashu pork, soft-boiled egg, and fresh vegetables. A comforting bowl of happiness!",
+                instructions: "1. Prepare broth\n2. Cook noodles\n3. Arrange toppings",
+                images: [
+                    "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80"
+                ],
+                date: "2024-03-14",
+                author: "Chef Tanaka"
+            },
+            {
+                id: 3,
+                title: "Mediterranean Salad",
+                description: "Fresh and healthy Mediterranean salad with crisp vegetables, feta cheese, and homemade vinaigrette. Perfect for a light lunch!",
+                instructions: "1. Chop vegetables\n2. Mix dressing\n3. Combine and serve",
+                images: [
+                    "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80",
+                    "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80"
+                ],
+                date: "2024-03-13",
+                author: "Chef Elena"
+            },
+            {
+                id: 4,
+                title: "Chocolate Lava Cake",
+                description: "Decadent chocolate lava cake with a gooey center. Serve warm with vanilla ice cream for the perfect dessert!",
+                instructions: "1. Mix batter\n2. Fill ramekins\n3. Bake until edges are set",
+                images: [
+                    "https://images.unsplash.com/photo-1563805042-7684c019e1cb?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80"
+                ],
+                date: "2024-03-12",
+                author: "Chef Pierre"
+            },
+            {
+                id: 5,
+                title: "Thai Green Curry",
+                description: "Aromatic and spicy Thai green curry with coconut milk, tender chicken, and fresh vegetables. A taste of Thailand at home!",
+                instructions: "1. Make curry paste\n2. Cook chicken\n3. Simmer with coconut milk",
+                images: [
+                    "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80",
+                    "https://images.unsplash.com/photo-1534939561126-855b8675edd7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1050&q=80"
+                ],
+                date: "2024-03-11",
+                author: "Chef Siri"
+            }
+        ];
+        localStorage.setItem('communityRecipes', JSON.stringify(allRecipes));
+    }
+    renderRecipes();
+}
+
+// Handle recipe form submission
+recipeForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const title = document.getElementById('recipeTitle').value.trim();
+    const description = document.getElementById('recipeDescription').value.trim();
+    const instructions = document.getElementById('recipeInstructions').value.trim();
+    const imageFiles = document.getElementById('recipeImages').files;
+    
+    // Validate image count
+    if (imageFiles.length > 2) {
+        alert('Please select a maximum of 2 images.');
+        return;
+    }
+
+    // Convert images to base64
+    const images = [];
+    for (let i = 0; i < imageFiles.length; i++) {
+        const base64 = await convertToBase64(imageFiles[i]);
+        images.push(base64);
+    }
+
+    // Create new recipe object
+    const newRecipe = {
+        id: Date.now(),
+        title,
+        description,
+        instructions,
+        images,
+        date: new Date().toLocaleDateString(),
+        author: 'Community Member' // You can add user authentication later
+    };
+
+    // Add to recipes array and save to localStorage
+    allRecipes.unshift(newRecipe);
+    localStorage.setItem('communityRecipes', JSON.stringify(allRecipes));
+    
+    // Reset form and close modal
+    recipeForm.reset();
+    bootstrap.Modal.getInstance(document.getElementById('recipeModal')).hide();
+    
+    // Re-render recipes
+    currentIndex = 0;
+    renderRecipes();
+
+    // Show success message
+    showToast('Recipe shared successfully!');
+});
+
+// Convert file to base64
+function convertToBase64(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = error => reject(error);
     });
 }
 
-form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const title = document.getElementById('recipeTitle').value.trim();
-    const desc = document.getElementById('recipeDescription').value.trim();
-    const files = document.getElementById('recipeImages').files;
-    const imgs = [];
-
-    for (let i = 0; i < Math.min(2, files.length); i++) {
-        imgs.push(URL.createObjectURL(files[i]));
+// Render recipes in the gallery
+function renderRecipes() {
+    if (allRecipes.length === 0) {
+        recipeGallery.innerHTML = '<p class="text-center text-muted">No recipes shared yet. Be the first to share!</p>';
+        loadMoreBtn.style.display = 'none';
+        return;
     }
 
-    allRecipes.unshift({ title, desc, imgs });
-    form.reset();
-    form.style.display = 'none';
-    currentIndex = 0;
+    const recipesToShow = allRecipes.slice(0, currentIndex + BATCH_SIZE);
+    
+    recipeGallery.innerHTML = recipesToShow.map(recipe => `
+        <div class="recipe-card">
+            <div class="recipe-images ${recipe.images.length === 1 ? 'single-image' : ''}">
+                ${recipe.images.map(img => `<img src="${img}" alt="${recipe.title}">`).join('')}
+            </div>
+            <div class="recipe-content">
+                <h3 class="recipe-title">${recipe.title}</h3>
+                <p class="recipe-description">${recipe.description}</p>
+                <div class="recipe-meta">
+                    <span>By ${recipe.author}</span>
+                    <span>${recipe.date}</span>
+                </div>
+            </div>
+        </div>
+    `).join('');
+
+    // Show/hide load more button
+    loadMoreBtn.style.display = currentIndex + BATCH_SIZE < allRecipes.length ? 'block' : 'none';
+}
+
+// Load more recipes
+loadMoreBtn.addEventListener('click', () => {
+    currentIndex += BATCH_SIZE;
     renderRecipes();
 });
 
-function renderRecipes() {
-    gallery.innerHTML = '';
-    const shown = allRecipes.slice(0, currentIndex + BATCH_SIZE);
-    shown.forEach(r => {
-        const card = document.createElement('div');
-        card.className = 'col';
-        card.innerHTML = `
-                <div class="card h-100">
-                    <div class="card-img-top d-flex">
-                        ${r.imgs.map(img => `<img src="${img}" class="img-fluid w-50">`).join('')}
-                    </div>
-                    <div class="card-body">
-                        <h5 class="card-title">${r.title}</h5>
-                        <p class="card-text">${r.desc}</p>
-                    </div>
-                </div>
-            `;
-        gallery.appendChild(card);
+// Show toast message
+function showToast(message) {
+    const toastContainer = document.createElement('div');
+    toastContainer.className = 'toast-container position-fixed bottom-0 end-0 p-3';
+    toastContainer.innerHTML = `
+        <div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <strong class="me-auto">Success</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body">
+                ${message}
+            </div>
+        </div>
+    `;
+    document.body.appendChild(toastContainer);
+    
+    const toast = new bootstrap.Toast(toastContainer.querySelector('.toast'));
+    toast.show();
+    
+    // Remove toast container after it's hidden
+    toastContainer.addEventListener('hidden.bs.toast', () => {
+        document.body.removeChild(toastContainer);
     });
-    currentIndex = shown.length;
-    loadMoreBtn.style.display = currentIndex < allRecipes.length ? 'block' : 'none';
 }
 
-loadMoreBtn.addEventListener('click', renderRecipes);
+// Initialize recipe gallery
+document.addEventListener('DOMContentLoaded', loadSavedRecipes);
 
 // === 3. Comments Section ===
 const posts = [
