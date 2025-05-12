@@ -185,9 +185,30 @@ function resizeCanvas() {
 const logoImg = new Image();
 logoImg.src = 'dish.png';
 
+
+function isOverlapping(p1, p2) {
+    const width1 = getPostWidth(p1);
+    const width2 = getPostWidth(p2);
+    const height = 40; // 每个泡泡的高度近似值
+
+    return !(
+        p1.x + width1 < p2.x || // p1 在 p2 左边
+        p1.x > p2.x + width2 || // p1 在 p2 右边
+        p1.y + height < p2.y || // p1 在 p2 上面
+        p1.y > p2.y + height    // p1 在 p2 下面
+    );
+}
+
+function getPostWidth(post) {
+    const textCanvas = document.createElement("canvas");
+    const textCtx = textCanvas.getContext("2d");
+    textCtx.font = "12px sans-serif";
+    const textWidth = textCtx.measureText(post.title).width;
+    return 35 + Math.max(120, textWidth + 10); // logo + 长框文字宽度
+}
+
 function generateNonOverlappingPositions(posts, width, height) {
     const placed = [];
-    const radius = 100;
 
     posts.forEach(post => {
         let attempts = 0;
@@ -196,15 +217,11 @@ function generateNonOverlappingPositions(posts, width, height) {
         while (attempts < 100 && !placedOK) {
             const x = Math.random() * (width - 200);
             const y = Math.random() * (height - 60);
-            const overlaps = placed.some(p => {
-                const dx = p.x - x;
-                const dy = p.y - y;
-                return Math.sqrt(dx * dx + dy * dy) < radius;
-            });
+            post.x = x;
+            post.y = y;
 
+            const overlaps = placed.some(p => isOverlapping(p, post));
             if (!overlaps) {
-                post.x = x;
-                post.y = y;
                 post.scrollX = 0;
                 placed.push(post);
                 placedOK = true;
@@ -214,9 +231,11 @@ function generateNonOverlappingPositions(posts, width, height) {
         }
 
         if (!placedOK) {
+            // fallback
             post.x = Math.random() * (width - 200);
             post.y = Math.random() * (height - 60);
             post.scrollX = 0;
+            placed.push(post);
         }
     });
 }
@@ -233,13 +252,13 @@ function drawUniverse() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     posts.forEach(post => {
-        post.x += Math.sin(Date.now() / 600 + post.id) * 0.1;
-        post.y += Math.cos(Date.now() / 700 + post.id) * 0.1;
+        post.x += Math.sin(Date.now() / 600 + post.id) * 0.15;
+        post.y += Math.cos(Date.now() / 700 + post.id) * 0.15;
         post.x = Math.max(10, Math.min(post.x, canvas.width - 130));
         post.y = Math.max(10, Math.min(post.y, canvas.height - 30));
 
         ctx.drawImage(logoImg, post.x, post.y, 30, 30);
-        ctx.font = "12px sans-serif";
+        ctx.font = "16px sans-serif";
         const textWidth = ctx.measureText(post.title).width;
         const bgWidth = Math.max(120, textWidth + 10);
 
