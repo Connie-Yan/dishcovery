@@ -4,13 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cooking Community</title>
+    <title>Dishcovery</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="community.css">
     <script src="community.js" defer></script>
+    <script src="nav.js" defer></script>
 </head>
 
 
@@ -59,20 +60,25 @@
 <!-- Hero Section -->
 <div class="hero">
     <div class="overlay"></div>
-    <div class="site-title">Cooking Community</div>
-    <div class="back-button">
-        <a href="../kangni/index_final.html">
-            <span class="back-full">Back to Main Page >>></span>
-            <span class="back-short">Back >></span></a>
-    </div>
+    <div class="site-title">Dishcovery</div>
+    <nav class="main-nav">
+        <div class="nav-links">
+            <a href="../yutong_community/community.html" class="nav-link">Homepage</a>
+            <a href="../kangni/index_final.html" class="nav-link">Discover Our Recipes</a>
+            <a href="../kangni" class="nav-link">About Us</a>
+        </div>
+        <button class="mobile-menu-btn">
+            <span class="menu-icon"></span>
+        </button>
+    </nav>
 
     <div class="hero-content container text-center">
-        <h1 class="welcome-sentence">Welcome to our community</h1>
+        <h1 class="welcome-sentence">Welcome to Dishcovery</h1>
         <h2 id="typewriter" class="typewriter"></h2>
         <div class="container py-5 button-group">
-            <a href="#discussion" class="hero-button">Join the Community Discussion</a>
+            <a href="#discussion" class="hero-button">Join the Discussion</a>
             <a href="#recipe" class="hero-button" data-bs-toggle="modal" data-bs-target="#recipeModal">Share My Recipe</a>
-            <a href="#challenges" class="hero-button">Weekly Cooking Challenge</a>
+            <a href="#challenges" class="hero-button">Weekly Challenge</a>
             <a href="#events" class="hero-button">Weekly Events</a>
             <p class="scroll-down text-white mt-4">↓ Explore more below</p>
 
@@ -178,7 +184,10 @@
 <!--weekly events section-->
 <section id="events" class="weekly-events-section">
     <div class="container">
-        <h2 class="section-title">Weekly Events</h2>
+        <div class="events-header">
+            <h2 class="section-title">Weekly Events</h2>
+            <p class="events-description">This week's events are designed for KU Leuven students to come together to explore new flavors, share their cultures, and make lasting memories.</p>
+        </div>
         <div class="events-grid">
             <!-- Cooking Workshop Event -->
             <div class="event-card">
@@ -188,9 +197,9 @@
                 </div>
                 <div class="event-content">
                     <h3>Italian Pasta Making Workshop</h3>
-                    <p class="event-description">Join Chef Maria for a hands-on workshop learning the art of making authentic Italian pasta from scratch.</p>
+                    <p class="event-description">Join us for a cozy and hands-on Italian pasta-making workshop, specially organized for KU Leuven students! Under the guidance of our Chef, you'll learn to make fresh pasta from scratch.</p>
                     <div class="expanded-content">
-                        <p>In this 3-hour workshop, you'll learn:</p>
+                        <p>In this 3-hour workshop, you'll discover:</p>
                         <ul>
                             <li>Different types of pasta dough</li>
                             <li>Hand-rolling techniques</li>
@@ -200,8 +209,8 @@
                         <p>All materials and ingredients will be provided. Each participant will take home their handmade pasta and a recipe booklet.</p>
                         <div class="event-details">
                             <p><strong>Time:</strong> 14:00 - 17:00</p>
-                            <p><strong>Location:</strong> Community Kitchen Studio</p>
-                            <p><strong>Price:</strong> €45 per person</p>
+                            <p><strong>Location:</strong> Alma 1</p>
+                            <p><strong>Price:</strong> €15 (KU Leuven students only)</p>
                         </div>
                     </div>
                     <button class="read-more">READ MORE »</button>
@@ -216,21 +225,21 @@
                     <span class="event-tag">TASTING</span>
                 </div>
                 <div class="event-content">
-                    <h3>Wine & Cheese Pairing Evening</h3>
-                    <p class="event-description">Experience an elegant evening of carefully curated wine and cheese pairings with our sommelier.</p>
+                    <h3>Wine & Cheese Evening</h3>
+                    <p class="event-description">Treat yourself to a relaxing and educational evening with fine wines and carefully selected cheeses. Our guest sommelier will walk you through the basics of wine and cheese pairing. Perfect for beginners and connoisseurs alike!</p>
                     <div class="expanded-content">
-                        <p>Join us for an exclusive tasting experience featuring:</p>
+                        <p>The evening includes:</p>
                         <ul>
                             <li>5 premium wines from different regions</li>
                             <li>Artisanal cheese selection</li>
-                            <li>Expert guidance from our sommelier</li>
-                            <li>Tasting notes and pairing guide</li>
+                            <li>Tasting notes & expert pairing tips</li>
+                            <li>Great atmosphere with fellow students</li>
                         </ul>
                         <p>Perfect for both wine enthusiasts and curious beginners!</p>
                         <div class="event-details">
                             <p><strong>Time:</strong> 19:00 - 21:30</p>
-                            <p><strong>Location:</strong> Wine Cellar Room</p>
-                            <p><strong>Price:</strong> €55 per person</p>
+                            <p><strong>Location:</strong> Alma 3</p>
+                            <p><strong>Price:</strong> €10 per person(registration required in advance)</p>
                         </div>
                     </div>
                     <button class="read-more">READ MORE »</button>
@@ -258,7 +267,7 @@
                         <p>This is a potluck-style event. Please bring a dish that serves 6-8 people.</p>
                         <div class="event-details">
                             <p><strong>Time:</strong> 18:00 - 22:00</p>
-                            <p><strong>Location:</strong> Community Hall</p>
+                            <p><strong>Location:</strong> Pangaea</p>
                             <p><strong>Price:</strong> Free (bring a dish to share)</p>
                         </div>
                     </div>
@@ -279,16 +288,16 @@
                     <div class="expanded-content">
                         <p>In this intensive masterclass, you'll explore:</p>
                         <ul>
-                            <li>Essential Asian cooking techniques</li>
-                            <li>Traditional ingredients and their uses</li>
-                            <li>Knife skills and wok handling</li>
-                            <li>Three signature dishes preparation</li>
+                            <li>Knife handling & wok techniques</li>
+                            <li>Core ingredients in Asian kitchens</li>
+                            <li>How to cook 3 classic dishes</li>
+                            <li>Tips for cooking on a student budget</li>
                         </ul>
                         <p>Take home a professional knife set and a collection of premium Asian spices to continue your culinary journey.</p>
                         <div class="event-details">
                             <p><strong>Time:</strong> 13:00 - 17:00</p>
-                            <p><strong>Location:</strong> Asian Culinary Institute</p>
-                            <p><strong>Price:</strong> €75 (includes knife set and spice collection)</p>
+                            <p><strong>Location:</strong> Alma2</p>
+                            <p><strong>Price:</strong>  €20 (includes spice kit)</p>
                         </div>
                     </div>
                     <button class="read-more">READ MORE »</button>

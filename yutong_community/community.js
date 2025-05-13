@@ -2,7 +2,7 @@ console.log("🌟 JS loaded")
 
 
 // === 1. Typewriter Effect ===
-const text = "Join our cozy kitchen corner. Your next delicious memory starts here.";
+const text = "Join our cozy kitchen corner where every dish is a new adventure!\n";
 const target = document.getElementById("typewriter");
 let i = 0;
 const speed = 50;
