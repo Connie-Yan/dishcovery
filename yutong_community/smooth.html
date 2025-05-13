@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dishcovery</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="community.css">
+    <style>
+        /* 统一背景色和优雅过渡 */
+        .community-wrapper,
+        .recipe-section,
+        .challenge-section,
+        .weekly-events-section {
+            background-color: #fffaf0; /* 统一浅米色背景 */
+        }
+
+        /* 移除现有的渐变背景，保持一致的纯色 */
+        .community-wrapper {
+            background: #fffaf0; /* 替换之前的渐变 */
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 优雅的弧形过渡 */
+        .transition-container {
+            position: relative;
+            height: 80px;
+            margin-top: -80px;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .transition-arc {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 160px;
+            background: #fffaf0; /* 与统一背景色匹配 */
+            border-radius: 50% 50% 0 0;
+            transform: scaleX(1.5);
+        }
+
+        /* 原有的样式 */
+        .section-divider {
+            height: 60px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 100" preserveAspectRatio="none"><path fill="%23ffffff" d="M0,0 C300,100 600,100 1440,0 L1440,100 L0,100 Z" /></svg>') no-repeat;
+            background-size: cover;
+            position: relative;
+            margin-top: -20px;
+            z-index: 1;
+        }
+
+        .community-section {
+            text-align: center;
+            padding: 4rem 2rem 2rem;
+            position: relative;
+            z-index: 2;
+            margin-top: 0;
+            background: transparent;
+        }
+
+        .discussion-visual {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            padding: 20px;
+            margin: 0 auto;
+            max-width: 1500px;
+            position: relative;
+        }
+
+        .canvas-container {
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #eee;
+            background-color: white;
+        }
+
+        #addPostBtn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin-top: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        #addPostBtn:hover {
+            background-color: #3e8e41;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 装饰元素 */
+        .decoration-bubble {
+            position: absolute;
+            border-radius: 50%;
+            background-color: rgba(210, 105, 30, 0.1);
+            z-index: 1;
+        }
+
+        .bubble-1 {
+            width: 150px;
+            height: 150px;
+            top: 10%;
+            left: 5%;
+        }
+
+        .bubble-2 {
+            width: 100px;
+            height: 100px;
+            top: 30%;
+            right: 8%;
+        }
+
+        .bubble-3 {
+            width: 80px;
+            height: 80px;
+            bottom: 15%;
+            left: 15%;
+        }
+    </style>
+    <script src="community.js" defer></script>
+    <script src="nav.js" defer></script>
+</head>
+
+
+<body>
+
+<!-- Recipe Submission Modal -->
+<div class="modal fade" id="recipeModal" tabindex="-1" aria-labelledby="recipeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form id="recipeForm">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="recipeModalLabel">Share Your Recipe</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="recipeTitle" class="form-label">Recipe Title</label>
+                        <input type="text" class="form-control" id="recipeTitle" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="recipeDescription" class="form-label">Description</label>
+                        <textarea class="form-control" id="recipeDescription" rows="3" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="recipeInstructions" class="form-label">Cooking Instructions</label>
+                        <textarea class="form-control" id="recipeInstructions" rows="5" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="recipeImages" class="form-label">Upload Images (Max 2 images)</label>
+                        <input type="file" class="form-control" id="recipeImages" accept="image/*" multiple required>
+                        <small class="text-muted">Select up to 2 images to showcase your dish</small>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Share Recipe</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<!-- Hero Section -->
+<div class="hero">
+    <div class="overlay"></div>
+    <div class="site-title">Dishcovery</div>
+    <nav class="main-nav">
+        <div class="nav-links">
+            <a href="../yutong_community/community.html" class="nav-link">Homepage</a>
+            <a href="../kangni/index_final.html" class="nav-link">Discover Our Recipes</a>
+            <a href="../kangni" class="nav-link">About Us</a>
+        </div>
+        <button class="mobile-menu-btn">
+            <span class="menu-icon"></span>
+        </button>
+    </nav>
+
+    <div class="hero-content container text-center">
+        <h1 class="welcome-sentence">Welcome to Dishcovery</h1>
+        <h2 id="typewriter" class="typewriter"></h2>
+        <div class="container py-5 button-group">
+            <a href="#discussion" class="hero-button">Join the Discussion</a>
+            <a href="#recipe" class="hero-button" data-bs-toggle="modal" data-bs-target="#recipeModal">Share My Recipe</a>
+            <a href="#challenges" class="hero-button">Weekly Challenge</a>
+            <a href="#events" class="hero-button">Weekly Events</a>
+            <p class="scroll-down text-white mt-4">↓ Explore more below</p>
+        </div>
+    </div>
+</div>
+
+<!-- 添加的优雅弧形过渡 -->
+<div class="transition-container">
+    <div class="transition-arc"></div>
+</div>
+
+<!--community discussion section-->
+<div class="community-wrapper">
+    <!-- 装饰元素 -->
+    <div class="decoration-bubble bubble-1"></div>
+    <div class="decoration-bubble bubble-2"></div>
+    <div class="decoration-bubble bubble-3"></div>
+
+    <section id="discussion" class="community-section">
+        <div class="discussion-intro">
+            <h3>Join the Community Discussion</h3>
+            <p>Ask questions, share tips, or just chat with fellow cooking enthusiasts around the world.</p>
+            <p>Click on a bubble to see the questions and discussions of others — and if you want, leave your comment!</p>
+        </div>
+
+        <div class="discussion-visual">
+            <div class="canvas-container">
+                <canvas id="universe" style="width: 100%; height: 600px;"></canvas>
+            </div>
+            <button id="addPostBtn" class="btn btn-success mt-3">➕ Add My Own Post</button>
+
+            <div id="modal" class="hidden" style="position: fixed; top: 20%; left: 50%; transform: translateX(-50%); background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.2); z-index: 1000;">
+                <h3 id="post-title"></h3>
+                <p id="post-body"></p>
+                <div id="comments" style="margin-top: 10px;"></div>
+                <input type="text" id="new-comment" placeholder="Write a comment..." style="width: 100%; margin-top: 10px;" />
+                <button onclick="addComment()" style="margin-top: 5px;">Post Comment</button>
+                <button onclick="closeModal()" style="margin-top: 5px; margin-left: 10px;">Close</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+</div>
+
+<!--recipe sharing section-->
+<section id="recipe" class="recipe-section">
+    <div class="section-header text-center">
+        <h2>Share Your Recipe</h2>
+        <p class="lead">Submit your own creations and inspire others to cook! Got a dish you love? Share it with our community and inspire someone's next meal.</p>
+        <button class="btn btn-primary share-recipe-btn" data-bs-toggle="modal" data-bs-target="#recipeModal">
+            Share My Recipe
+        </button>
+    </div>
+
+    <div class="recipe-gallery container mt-5" id="recipeGallery">
+        <!-- Recipe cards will be dynamically added here -->
+    </div>
+    <div class="d-flex justify-content-center mt-4">
+        <button id="loadMoreBtn" class="btn btn-outline-primary" style="display: none;">Load More Recipes</button>
+    </div>
+</section>
+
+<!--weekly challenge section-->
+<section id="challenges" class="challenge-section">
+    <div class="challenge-intro">
+        <h2 class="challenge-title">Introducing</h2>
+        <div class="challenge-content">
+            <div class="challenge-text">
+                <h3>Weekly Cooking Challenge</h3>
+                <p class="challenge-description">Push your culinary creativity to new heights with our weekly ingredient-based cooking challenges. Transform limited ingredients into extraordinary dishes!</p>
+
+                <p class="challenge-subtitle">Join our challenge if you:</p>
+                <ul class="challenge-list">
+                    <li>Love the thrill of creating dishes with limited ingredients</li>
+                    <li>Want to improve your creative cooking skills</li>
+                    <li>Enjoy learning new ways to use common ingredients</li>
+                    <li>Like competing in friendly cooking competitions</li>
+                    <li>Want to share your unique recipe interpretations</li>
+                </ul>
+            </div>
+            <div class="challenge-image">
+                <img src="https://images.unsplash.com/photo-1556911261-6bd341186b2f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Cooking Challenge Ingredients">
+            </div>
+        </div>
+        <div class="current-challenge">
+            <h4>This Week's Challenge: <span class="highlight">3-Ingredient Pasta Innovation</span></h4>
+            <div class="challenge-details">
+                <div class="ingredients-box">
+                    <h5>Your Ingredients:</h5>
+                    <ul class="ingredient-list">
+                        <li>Pasta of your choice</li>
+                        <li>Cherry tomatoes</li>
+                        <li>Fresh basil</li>
+                        <li>Plus basic pantry items (olive oil, salt, pepper)</li>
+                    </ul>
+                </div>
+                <div class="challenge-rules">
+                    <h5>Challenge Rules:</h5>
+                    <ul>
+                        <li>Create a unique pasta dish using ONLY the listed ingredients</li>
+                        <li>Get creative with preparation methods</li>
+                        <li>Submit a photo and recipe by Sunday</li>
+                        <li>Community voting starts Monday!</li>
+                    </ul>
+                </div>
+                <p class="prize-info">🏆 Winner gets featured on our homepage and receives a premium cookware set!</p>
+            </div>
+            <button class="accept-challenge-btn" onclick="toggleChallengeStatus(this)">
+                <span class="btn-text">Accept Challenge</span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!--weekly events section-->
+<section id="events" class="weekly-events-section">
+    <div class="container">
+        <div class="events-header">
+            <h2 class="section-title">Weekly Events</h2>
+            <p class="events-description">This week's events are designed for KU Leuven students to come together to explore new flavors, share their cultures, and make lasting memories.</p>
+        </div>
+        <div class="events-grid">
+            <!-- Cooking Workshop Event -->
+            <div class="event-card">
+                <div class="event-image">
+                    <img src="https://images.unsplash.com/photo-1516824711718-9c1e683412ac?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Cooking Workshop">
+                    <span class="event-tag">WORKSHOP</span>
+                </div>
+                <div class="event-content">
+                    <h3>Italian Pasta Making Workshop</h3>
+                    <p class="event-description">Join us for a cozy and hands-on Italian pasta-making workshop, specially organized for KU Leuven students! Under the guidance of our Chef, you'll learn to make fresh pasta from scratch.</p>
+                    <div class="expanded-content">
+                        <p>In this 3-hour workshop, you'll discover:</p>
+                        <ul>
+                            <li>Different types of pasta dough</li>
+                            <li>Hand-rolling techniques</li>
+                            <li>Traditional sauce pairings</li>
+                            <li>Tips for perfect pasta every time</li>
+                        </ul>
+                        <p>All materials and ingredients will be provided. Each participant will take home their handmade pasta and a recipe booklet.</p>
+                        <div class="event-details">
+                            <p><strong>Time:</strong> 14:00 - 17:00</p>
+                            <p><strong>Location:</strong> Alma 1</p>
+                            <p><strong>Price:</strong> €15 (KU Leuven students only)</p>
+                        </div>
+                    </div>
+                    <button class="read-more">READ MORE »</button>
+                    <div class="event-date">MAY 15, 2025</div>
+                </div>
+            </div>
+
+            <!-- Tasting Event -->
+            <div class="event-card">
+                <div class="event-image">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Wine Tasting">
+                    <span class="event-tag">TASTING</span>
+                </div>
+                <div class="event-content">
+                    <h3>Wine & Cheese Evening</h3>
+                    <p class="event-description">Treat yourself to a relaxing and educational evening with fine wines and carefully selected cheeses. Our guest sommelier will walk you through the basics of wine and cheese pairing. Perfect for beginners and connoisseurs alike!</p>
+                    <div class="expanded-content">
+                        <p>The evening includes:</p>
+                        <ul>
+                            <li>5 premium wines from different regions</li>
+                            <li>Artisanal cheese selection</li>
+                            <li>Tasting notes & expert pairing tips</li>
+                            <li>Great atmosphere with fellow students</li>
+                        </ul>
+                        <p>Perfect for both wine enthusiasts and curious beginners!</p>
+                        <div class="event-details">
+                            <p><strong>Time:</strong> 19:00 - 21:30</p>
+                            <p><strong>Location:</strong> Alma 3</p>
+                            <p><strong>Price:</strong> €10 per person(registration required in advance)</p>
+                        </div>
+                    </div>
+                    <button class="read-more">READ MORE »</button>
+                    <div class="event-date">MAY 18, 2025</div>
+                </div>
+            </div>
+
+            <!-- Community Dinner -->
+            <div class="event-card">
+                <div class="event-image">
+                    <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Community Dinner">
+                    <span class="event-tag">COMMUNITY</span>
+                </div>
+                <div class="event-content">
+                    <h3>Holiday Community Feast</h3>
+                    <p class="event-description">Bring your favorite holiday dish to share at our monthly community dinner. Everyone is welcome!</p>
+                    <div class="expanded-content">
+                        <p>Join us for a festive evening of sharing and celebration:</p>
+                        <ul>
+                            <li>Share your favorite holiday recipes</li>
+                            <li>Meet fellow food enthusiasts</li>
+                            <li>Live music and entertainment</li>
+                            <li>Recipe exchange and cooking tips</li>
+                        </ul>
+                        <p>This is a potluck-style event. Please bring a dish that serves 6-8 people.</p>
+                        <div class="event-details">
+                            <p><strong>Time:</strong> 18:00 - 22:00</p>
+                            <p><strong>Location:</strong> Pangaea</p>
+                            <p><strong>Price:</strong> Free (bring a dish to share)</p>
+                        </div>
+                    </div>
+                    <button class="read-more">READ MORE »</button>
+                    <div class="event-date">MAY 20, 2025</div>
+                </div>
+            </div>
+
+            <!-- Asian Cuisine Masterclass -->
+            <div class="event-card">
+                <div class="event-image">
+                    <img src="https://images.unsplash.com/photo-1512003867696-6d5ce6835040?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Asian Cuisine Workshop">
+                    <span class="event-tag">MASTERCLASS</span>
+                </div>
+                <div class="event-content">
+                    <h3>Asian Cuisine Masterclass</h3>
+                    <p class="event-description">Discover the secrets of authentic Asian cooking in this hands-on masterclass led by Chef Lin.</p>
+                    <div class="expanded-content">
+                        <p>In this intensive masterclass, you'll explore:</p>
+                        <ul>
+                            <li>Knife handling & wok techniques</li>
+                            <li>Core ingredients in Asian kitchens</li>
+                            <li>How to cook 3 classic dishes</li>
+                            <li>Tips for cooking on a student budget</li>
+                        </ul>
+                        <p>Take home a professional knife set and a collection of premium Asian spices to continue your culinary journey.</p>
+                        <div class="event-details">
+                            <p><strong>Time:</strong> 13:00 - 17:00</p>
+                            <p><strong>Location:</strong> Alma2</p>
+                            <p><strong>Price:</strong>  €20 (includes spice kit)</p>
+                        </div>
+                    </div>
+                    <button class="read-more">READ MORE »</button>
+                    <div class="event-date">MAY 21, 2025</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
