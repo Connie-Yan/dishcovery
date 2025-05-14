@@ -77,55 +77,109 @@
         <h2 id="typewriter" class="typewriter"></h2>
         <div class="container py-5 button-group">
             <a href="#discussion" class="hero-button">Join the Discussion</a>
-            <a href="#recipe" class="hero-button" data-bs-toggle="modal" data-bs-target="#recipeModal">Share My Recipe</a>
+            <a href="#recipe" class="hero-button">Share My Recipe</a>
             <a href="#challenges" class="hero-button">Weekly Challenge</a>
             <a href="#events" class="hero-button">Weekly Events</a>
             <p class="scroll-down text-white mt-4">↓ Explore more below</p>
-
         </div>
     </div>
 </div>
 
-<!--community discussion section-->
-<section id="discussion" class="community-section">
-    <div class="discussion-intro">
-        <h3>Join the Community Discussion</h3>
-        <p>Ask questions, share tips, or just chat with fellow cooking enthusiasts around the world.</p>
-        <p>Click on a bubble to see the questions and discussions of others — and if you want, leave your comment!</p>
-    </div>
-</section>
+<!-- 添加的优雅弧形过渡 -->
+<div class="transition-container">
+    <div class="transition-arc"></div>
+</div>
 
-    <div style="position: relative; width: 100%; max-width: 1500px; height: 750px; margin: 0 auto;">
-        <canvas id="universe" style="width: 100%; height: 650px; border: 1px solid #ccc; border-radius: 10px;"></canvas>
-        <button id="addPostBtn" class="btn btn-success mt-3">➕ Add My Own Post</button>
-        <div id="modal" class="hidden" style="position: fixed; top: 20%; left: 50%; transform: translateX(-50%); background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.2); z-index: 1000;">
-            <h3 id="post-title"></h3>
-            <p id="post-body"></p>
-            <div id="comments" style="margin-top: 10px;"></div>
-            <input type="text" id="new-comment" placeholder="Write a comment..." style="width: 100%; margin-top: 10px;" />
-            <button onclick="addComment()" style="margin-top: 5px;">Post Comment</button>
-            <button onclick="closeModal()" style="margin-top: 5px; margin-left: 10px;">Close</button>
+<!--community discussion section-->
+<div class="community-wrapper">
+    <!-- 装饰元素 -->
+    <div class="decoration-bubble bubble-1"></div>
+    <div class="decoration-bubble bubble-2"></div>
+    <div class="decoration-bubble bubble-3"></div>
+
+    <section id="discussion" class="community-section">
+        <div class="discussion-intro">
+            <h3>Join the Community Discussion</h3>
+            <p>Ask questions, share tips, or just chat with fellow cooking enthusiasts around the world.</p>
+            <p>Click on a bubble to see the questions and discussions of others — and if you want, leave your comment!</p>
         </div>
 
-    </div>
-</section>
+        <div class="discussion-visual">
+            <div class="canvas-container">
+                <canvas id="universe" style="width: 100%; height: 600px;"></canvas>
+            </div>
+            <button id="addPostBtn" class="btn btn-success mt-3">➕ Add My Own Post</button>
 
+            <div id="modal" class="hidden">
+                <h3 id="post-title"></h3>
+                <p id="post-body"></p>
+                <div id="comments" style="margin-top: 10px;"></div>
+                <input type="text" id="new-comment" placeholder="Write a comment..." style="width: 100%; margin-top: 10px;" />
+                <button onclick="addComment()" style="margin-top: 5px;">Post Comment</button>
+                <button onclick="closeModal()" style="margin-top: 5px; margin-left: 10px;">Close</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+</div>
 
 <!--recipe sharing section-->
 <section id="recipe" class="recipe-section">
     <div class="section-header text-center">
         <h2>Share Your Recipe</h2>
         <p class="lead">Submit your own creations and inspire others to cook! Got a dish you love? Share it with our community and inspire someone's next meal.</p>
-        <button class="btn btn-primary share-recipe-btn" data-bs-toggle="modal" data-bs-target="#recipeModal">
-            Share My Recipe
-        </button>
     </div>
 
     <div class="recipe-gallery container mt-5" id="recipeGallery">
-        <!-- Recipe cards will be dynamically added here -->
+        <!-- Featured Recipe Cards -->
+        <div class="recipe-card">
+            <div class="recipe-images">
+                <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Homemade Pasta">
+            </div>
+            <div class="recipe-content">
+                <h3 class="recipe-title">Classic Homemade Pasta</h3>
+                <p class="recipe-description">A traditional Italian recipe passed down through generations. Made with just flour, eggs, and a pinch of salt.</p>
+                <div class="recipe-meta">
+                    <span>By Maria</span>
+                    <span>⭐ 4.9 (128 reviews)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="recipe-card">
+            <div class="recipe-images">
+                <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Belgian Chocolate Cake">
+            </div>
+            <div class="recipe-content">
+                <h3 class="recipe-title">Belgian Chocolate Cake</h3>
+                <p class="recipe-description">Rich, moist chocolate cake made with premium Belgian chocolate. Perfect for special occasions!</p>
+                <div class="recipe-meta">
+                    <span>By Sophie</span>
+                    <span>⭐ 4.8 (95 reviews)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="recipe-card">
+            <div class="recipe-images">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Asian Stir Fry">
+            </div>
+            <div class="recipe-content">
+                <h3 class="recipe-title">Quick Asian Stir Fry</h3>
+                <p class="recipe-description">A healthy and quick weeknight dinner option. Loaded with colorful vegetables and your choice of protein.</p>
+                <div class="recipe-meta">
+                    <span>By Lin</span>
+                    <span>⭐ 4.7 (156 reviews)</span>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="text-center mt-4">
-        <button id="loadMoreBtn" class="btn btn-outline-primary" style="display: none;">Load More Recipes</button>
+
+    <div class="text-center mt-5">
+        <button class="btn btn-primary add-recipe-btn" data-bs-toggle="modal" data-bs-target="#recipeModal">
+            <i class="fas fa-plus-circle"></i> Add My Own Recipe
+        </button>
     </div>
 </section>
 
@@ -186,7 +240,7 @@
     <div class="container">
         <div class="events-header">
             <h2 class="section-title">Weekly Events</h2>
-            <p class="events-description">This week's events are designed for KU Leuven students to come together to explore new flavors, share their cultures, and make lasting memories.</p>
+            <p class="events-description">This week's events are specially curated for <strong>KU Leuven students</strong> to come together, explore new flavors, share their cultures, and make lasting memories.</p>
         </div>
         <div class="events-grid">
             <!-- Cooking Workshop Event -->
