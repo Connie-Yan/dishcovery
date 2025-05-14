@@ -11,35 +11,6 @@
 </head>
 
 <body>
-<!-- Header Section -->
-<header class="tstbite-header bg-white pt-3 pt-md-0">
-    <div class="container">
-        <div class="d-flex align-items-center py-1 py-md-4">
-            <a class="navbar-brand m-auto text-center px-2" href="#">
-                <h1 class="fw-bold">Anybody Can Cook</h1>
-            </a>
-        </div>
-        <nav class="navbar navbar-expand-md has-header-inner px-0">
-            <div class="collapse navbar-collapse" id="menu-4">
-                <ul class="navbar-nav m-auto pt-3 pt-lg-0">
-                    <li class="nav-item"><a class="nav-link active" href="#" onclick="setActive(this); loadAllRecipes()">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="../yutong_community/community.html">Community</a></li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Categories</a>
-                        <ul class="dropdown-menu dropdown-menu-dark">
-                            <li><a class="dropdown-item" href="#" onclick="loadCategoryRecipes('Meat Lover')">Meat Lover</a></li>
-                            <li><a class="dropdown-item" href="#" onclick="loadCategoryRecipes('Vegan')">Vegan</a></li>
-                            <li><a class="dropdown-item" href="#" onclick="loadCategoryRecipes('Sweet Tooth')">Sweet Tooth</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item"><a class="nav-link" href="#" onclick="setActive(this); loadAreas()">Cuisines</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#" onclick="setActive(this); loadIngredients()">Ingredients</a></li>
-                </ul>
-            </div>
-        </nav>
-    </div>
-</header>
-
 <!-- Hero Section -->
 <section class="tstbite-components tstbite-overlay mt-0 mt-md-4 mb-4">
     <div class="container">
@@ -56,8 +27,36 @@
     </div>
 </section>
 
+<!-- Header Section -->
+<header class="tstbite-header bg-white pt-3 pt-md-0">
+    <div class="container">
+        <nav class="navbar navbar-expand-lg">
+            <a class="navbar-brand" href="#">
+                <h1 class="mb-0">Dishcovery</h1>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Categories</a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            <li><a class="dropdown-item" href="#recipeSection" onclick="loadCategoryRecipes('Meat Lover')">Meat Lover</a></li>
+                            <li><a class="dropdown-item" href="#recipeSection" onclick="loadCategoryRecipes('Vegan')">Vegan</a></li>
+                            <li><a class="dropdown-item" href="#recipeSection" onclick="loadCategoryRecipes('Sweet Tooth')">Sweet Tooth</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#recipeSection" onclick="setActive(this); loadAreas()">Cuisines</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#recipeSection" onclick="setActive(this); loadIngredients()">Ingredients</a></li>
+                </ul>
+            </div>
+        </nav>
+    </div>
+</header>
+
 <!-- Recipe Grid Section -->
-<div class="container mt-4">
+<div class="container mt-4" id="recipeSection">
     <h2 class="recipe-section-title">Explore Popular Recipes</h2>
     <div class="recipe-grid" id="recipeList"></div>
 </div>
@@ -67,13 +66,10 @@
     <div class="container">
         <div class="row">
             <div class="col-xl-6 col-lg-8 offset-xl-3 offset-lg-2 text-center py-4 py-md-5">
-                <h2 class="mb-3 h1">Stay Updated</h2>
-                <p class="f-size-24 font-weight-regular">Get weekly recipe updates and cooking tips</p>
-                <div class="input-group custom-input-group mt-4">
-                    <input type="text" class="form-control" placeholder="Email Address">
-                    <div class="input-group-append">
-                        <button class="btn btn-primary" type="button">SUBSCRIBE</button>
-                    </div>
+                <h2 class="mb-3 h1">Why not join us?</h2>
+                <p class="f-size-24 font-weight-regular">Get recipe updates and register for our amazing events!</p>
+                <div class="mt-4">
+                    <a href="#" class="btn btn-primary btn-lg">Home + Join the Dishcovery Fam</a>
                 </div>
             </div>
         </div>
@@ -84,38 +80,19 @@
 <footer class="tstbite-footer pt-3 pt-md-5 bg-lightest-gray">
     <div class="container">
         <div class="row pt-4 pb-0 pb-md-5">
-            <div class="col-md-6">
+            <div class="col-12">
                 <div class="tastebite-footer-contnet pr-0 pr-lg-5 mr-0 mr-md-5">
-                    <h2 class="fw-bold">Anybody Can Cook</h2>
-                    <p class="mt-3 text-gray-300 pr-0 pr-lg-5 mr-0 mr-lg-4">Discover and share amazing recipes with our community of food lovers.</p>
+                    <h2 class="fw-bold">Dishcovery</h2>
+                    <p class="mt-3 text-gray-300 pr-0 pr-lg-5 mr-0 mr-lg-4">Welcome to Dishcovery – where every dish is a new adventure! Built by four foodie girls with big hearts and bigger appetites, our cozy corner of the internet is all about sharing bites, smiles, and stories from around the world.</p>
                 </div>
-            </div>
-            <div class="col-md-2">
-                <h6 class="caption font-weight-medium mb-2">Quick Links</h6>
-                <ul>
-                    <li><a href="#">About us</a></li>
-                    <li><a href="#">Contact</a></li>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms of Use</a></li>
-                </ul>
-            </div>
-            <div class="col-md-2">
-                <a href=#"recipe-section-title class="caption font-weight-medium mb-2">Categories</a>
-                <ul>
-                    <li><a href="#">Meat Lover</a></li>
-                    <li><a href="#">Vegan</a></li>
-                    <li><a href="#">Sweet Tooth</a></li>
-                    <li><a href="#">All Recipes</a></li>
-                </ul>
-            </div>
-            <div class="col-md-2">
-                <h6 class="caption font-weight-medium mb-2">Follow Us</h6>
-                <ul>
-                    <li><a href="#">Facebook</a></li>
-                    <li><a href="#">Twitter</a></li>
-                    <li><a href="#">Instagram</a></li>
-                    <li><a href="#">Pinterest</a></li>
-                </ul>
+                <div class="quick-links mt-4">
+                    <ul class="list-inline mb-0">
+                        <li class="list-inline-item"><a href="#">About us</a></li>
+                        <li class="list-inline-item"><a href="#">Contact</a></li>
+                        <li class="list-inline-item"><a href="#">Privacy Policy</a></li>
+                        <li class="list-inline-item"><a href="#">Terms of Use</a></li>
+                    </ul>
+                </div>
             </div>
         </div>
     </div>
@@ -123,7 +100,7 @@
         <hr>
         <div class="row pb-4 pt-2 align-items-center">
             <div class="col-md-6 order-2 order-md-0">
-                <p class="text-gray-300 small text-left mb-0">© 2024 Anybody Can Cook - All rights reserved</p>
+                <p class="text-gray-300 small text-left mb-0">© 2024 Dishcovery - All rights reserved</p>
             </div>
         </div>
     </div>

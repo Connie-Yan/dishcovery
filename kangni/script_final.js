@@ -4,6 +4,13 @@ function setActive(link) {
     link.classList.add('active');
 }
 
+function scrollToRecipes() {
+    const recipeSection = document.getElementById('recipeSection');
+    if (recipeSection) {
+        recipeSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+}
+
 function showSkeletonCards(count = 6) {
     const container = document.getElementById("recipeList");
     container.innerHTML = "";
@@ -39,11 +46,16 @@ function createRecipeCard(meal) {
 
 function displayRecipes(meals) {
     const container = document.getElementById("recipeList");
-    if (!meals || meals.length === 0) {
-        container.innerHTML = "<p class='text-center'>No recipes found.</p>";
-        return;
-    }
-    container.innerHTML = meals.map(meal => createRecipeCard(meal)).join('');
+    container.className = 'recipe-grid';  // Reset to default grid for recipes
+    container.innerHTML = meals?.length ? meals.map(meal => `
+        <div class="card">
+            <img src="${meal.strMealThumb}" class="card-img-top" alt="${meal.strMeal}">
+            <div class="card-body">
+                <h5 class="card-title">${meal.strMeal}</h5>
+                <a class="btn btn-info" href="https://www.themealdb.com/meal/${meal.idMeal}" target="_blank">View Recipe</a>
+            </div>
+        </div>
+    `).join('') : "<p class='text-center'>No recipes found.</p>";
 }
 
 // --- Recipe Functions ---
@@ -65,11 +77,30 @@ function searchRecipe() {
         .then(data => displayRecipes(data.meals));
 }
 
-function randomRecipe() {
-    showSkeletonCards(1);
-    fetch("https://www.themealdb.com/api/json/v1/1/random.php")
-        .then(response => response.json())
-        .then(data => displayRecipes([data.meals[0]]));
+async function randomRecipe() {
+    try {
+        const response = await fetch('https://www.themealdb.com/api/json/v1/1/random.php');
+        const data = await response.json();
+        const meal = data.meals[0];
+        
+        // Scroll to recipe section using the existing function
+        scrollToRecipes();
+        
+        // Display the random recipe
+        const recipeList = document.getElementById('recipeList');
+        recipeList.className = 'recipe-grid';
+        recipeList.innerHTML = `
+            <div class="card">
+                <img src="${meal.strMealThumb}" class="card-img-top" alt="${meal.strMeal}">
+                <div class="card-body">
+                    <h3 class="card-title">${meal.strMeal}</h3>
+                    <a href="${meal.strSource}" class="btn btn-outline-info" target="_blank">View Recipe</a>
+                </div>
+            </div>
+        `;
+    } catch (error) {
+        console.error('Error fetching random recipe:', error);
+    }
 }
 
 function loadCategoryRecipes(category) {
@@ -82,6 +113,7 @@ function loadCategoryRecipes(category) {
         )).then(results => {
             const allMeals = results.flatMap(result => result.meals || []);
             displayRecipes(allMeals);
+            document.getElementById('recipeSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
     } else if (category === 'Vegan') {
         Promise.all([
@@ -90,46 +122,51 @@ function loadCategoryRecipes(category) {
         ]).then(([vegan, vegetarian]) => {
             const allMeals = (vegan.meals || []).concat(vegetarian.meals || []);
             displayRecipes(allMeals);
+            document.getElementById('recipeSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
     } else if (category === 'Sweet Tooth') {
         fetch("https://www.themealdb.com/api/json/v1/1/filter.php?c=Dessert")
             .then(response => response.json())
-            .then(data => displayRecipes(data.meals));
+            .then(data => {
+                displayRecipes(data.meals);
+                document.getElementById('recipeSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
     }
 }
 
+function displayListAsButtons(list, key, loaderFn) {
+    const container = document.getElementById("recipeList");
+    const isArea = container.classList.contains('area-grid');
+    const cardClass = isArea ? 'area-card' : 'ingredient-card';
+    
+    container.innerHTML = list.map(item => `
+        <div class="${cardClass}">
+            <h3>${item[key]}</h3>
+            <button class="btn btn-primary" onclick="${loaderFn}('${item[key]}')">View Recipes</button>
+        </div>
+    `).join('');
+}
+
 function loadAreas() {
+    const recipeList = document.getElementById('recipeList');
+    recipeList.innerHTML = '';
+    recipeList.className = 'recipe-grid area-grid';
+    
     showSkeletonCards();
     fetch("https://www.themealdb.com/api/json/v1/1/list.php?a=list")
         .then(response => response.json())
-        .then(data => {
-            const container = document.getElementById("recipeList");
-            container.innerHTML = data.meals.map(area => `
-                <div class="recipe-card">
-                    <div class="recipe-card-content text-center">
-                        <h3>${area.strArea}</h3>
-                        <button class="btn btn-primary" onclick="loadAreaRecipes('${area.strArea}')">View Recipes</button>
-                    </div>
-                </div>
-            `).join('');
-        });
+        .then(data => displayListAsButtons(data.meals, "strArea", "loadAreaRecipes"));
 }
 
 function loadIngredients() {
+    const recipeList = document.getElementById('recipeList');
+    recipeList.innerHTML = '';
+    recipeList.className = 'recipe-grid ingredient-grid';
+    
     showSkeletonCards();
     fetch("https://www.themealdb.com/api/json/v1/1/list.php?i=list")
         .then(response => response.json())
-        .then(data => {
-            const container = document.getElementById("recipeList");
-            container.innerHTML = data.meals.map(ingredient => `
-                <div class="recipe-card">
-                    <div class="recipe-card-content text-center">
-                        <h3>${ingredient.strIngredient}</h3>
-                        <button class="btn btn-primary" onclick="loadIngredientRecipes('${ingredient.strIngredient}')">View Recipes</button>
-                    </div>
-                </div>
-            `).join('');
-        });
+        .then(data => displayListAsButtons(data.meals, "strIngredient", "loadIngredientRecipes"));
 }
 
 function loadAreaRecipes(area) {
