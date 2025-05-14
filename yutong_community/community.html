@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dishcovery</title>
+    <title>Community Recipes</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
@@ -13,6 +13,49 @@
     <link rel="stylesheet" href="community.css">
     <script src="community.js" defer></script>
     <script src="nav.js" defer></script>
+    <style>
+        .recipe-images {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .recipe-images img {
+            width: calc(50% - 0.5rem);
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .recipe-images img:hover {
+            transform: scale(1.05);
+        }
+
+        .recipe-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .recipe-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .recipe-description {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .recipe-meta {
+            color: #888;
+            font-size: 0.9rem;
+        }
+    </style>
 </head>
 
 
@@ -65,7 +108,7 @@
     <nav class="main-nav">
         <div class="nav-links">
             <a href="../yutong_community/community.html" class="nav-link">Homepage</a>
-            <a href="../kangni/index_final.html" class="nav-link">Discover Our Recipes</a>
+            <a href="../kangni/index_final.html" class="nav-link">Discover More Recipes</a>
             <a href="../yutong_community/about.html" class="nav-link">About Us</a>
         </div>
         <button class="mobile-menu-btn">
@@ -100,7 +143,7 @@
 
     <div style="position: relative; width: 100%; max-width: 1500px; height: 750px; margin: 0 auto;">
         <canvas id="universe" style="width: 100%; height: 650px; border: 1px solid #ccc; border-radius: 10px;"></canvas>
-        <button id="addPostBtn" class="btn btn-success mt-3">➕ Add My Own Post</button>
+        <button id="addPostBtn" class="btn mt-3" style="background: linear-gradient(135deg, #ff8c42, #d2691e); color: white; border: none; border-radius: 50px; padding: 0.75rem 2rem; font-weight: 700; box-shadow: 0 4px 15px rgba(210, 105, 30, 0.3); transition: all 0.3s ease;">➕ Add My Own Post</button>
         <div id="modal" class="hidden" style="position: fixed; top: 20%; left: 50%; transform: translateX(-50%); background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.2); z-index: 1000;">
             <h3 id="post-title"></h3>
             <p id="post-body"></p>
@@ -124,27 +167,27 @@
         <div class="recipe-card">
             <div class="recipe-images">
                 <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Homemade Pasta">
+                <img src="pasta_ingredients.jpg" alt="Pasta Ingredients">
             </div>
             <div class="recipe-content">
                 <h3 class="recipe-title">Classic Homemade Pasta</h3>
                 <p class="recipe-description">A traditional Italian recipe passed down through generations. Made with just flour, eggs, and a pinch of salt.</p>
                 <div class="recipe-meta">
-                    <span>By Maria</span>
-                    <span>⭐ 4.9 (128 reviews)</span>
+                    <span>By Yutong</span>
                 </div>
             </div>
         </div>
 
         <div class="recipe-card">
             <div class="recipe-images">
-                <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Belgian Chocolate Cake">
+                <img src="chocolate-cake-ingredients.jpg" alt="Belgian Chocolate Cake">
+                <img src="https://images.unsplash.com/photo-1606312619070-d48b4c652a52?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Chocolate and Baking Ingredients">
             </div>
             <div class="recipe-content">
                 <h3 class="recipe-title">Belgian Chocolate Cake</h3>
                 <p class="recipe-description">Rich, moist chocolate cake made with premium Belgian chocolate. Perfect for special occasions!</p>
                 <div class="recipe-meta">
-                    <span>By Sophie</span>
-                    <span>⭐ 4.8 (95 reviews)</span>
+                    <span>By Kangni</span>
                 </div>
             </div>
         </div>
@@ -152,20 +195,21 @@
         <div class="recipe-card">
             <div class="recipe-images">
                 <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Asian Stir Fry">
+                <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Fresh Stir Fry Ingredients">
             </div>
             <div class="recipe-content">
                 <h3 class="recipe-title">Quick Asian Stir Fry</h3>
                 <p class="recipe-description">A healthy and quick weeknight dinner option. Loaded with colorful vegetables and your choice of protein.</p>
                 <div class="recipe-meta">
-                    <span>By Lin</span>
-                    <span>⭐ 4.7 (156 reviews)</span>
+                    <span>By Robin</span>
                 </div>
             </div>
         </div>
     </div>
 
     <div class="text-center mt-5">
-        <a href="#" class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#recipeModal">Click here to check</a>
+        <a href="#" class="btn btn-lg me-3" style="background: linear-gradient(135deg, #ff8c42, #d2691e); color: white; border: none; border-radius: 50px; padding: 0.75rem 2rem; font-weight: 600; box-shadow: 0 4px 15px rgba(210, 105, 30, 0.3); transition: all 0.3s ease;" data-bs-toggle="modal" data-bs-target="#recipeModal">I Have a Recipe to Share</a>
+        <a href="../kangni/index_final.html" class="btn btn-lg" style="background: linear-gradient(135deg, #ff8c42, #d2691e); color: white; border: none; border-radius: 50px; padding: 0.75rem 2rem; font-weight: 600; box-shadow: 0 4px 15px rgba(210, 105, 30, 0.3); transition: all 0.3s ease;">Click Here to Check More Recipes</a>
     </div>
 </section>
 
@@ -324,7 +368,7 @@
                 </div>
                 <div class="event-content">
                     <h3>Asian Cuisine Masterclass</h3>
-                    <p class="event-description">Discover the secrets of authentic Asian cooking in this hands-on masterclass led by Chef Lin.</p>
+                    <p class="event-description">Discover the secrets of authentic Asian cooking in this hands-on masterclass led by Chef Yutong.</p>
                     <div class="expanded-content">
                         <p>In this intensive masterclass, you'll explore:</p>
                         <ul>
