@@ -4,133 +4,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dishcovery</title>
+    <title>Community Recipes</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="community.css">
-    <style>
-        /* 统一背景色和优雅过渡 */
-        .community-wrapper,
-        .recipe-section,
-        .challenge-section,
-        .weekly-events-section {
-            background-color: #fffaf0; /* 统一浅米色背景 */
-        }
-
-        /* 移除现有的渐变背景，保持一致的纯色 */
-        .community-wrapper {
-            background: #fffaf0; /* 替换之前的渐变 */
-            padding: 0;
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* 优雅的弧形过渡 */
-        .transition-container {
-            position: relative;
-            height: 80px;
-            margin-top: -80px;
-            z-index: 5;
-            overflow: hidden;
-        }
-
-        .transition-arc {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 160px;
-            background: #fffaf0; /* 与统一背景色匹配 */
-            border-radius: 50% 50% 0 0;
-            transform: scaleX(1.5);
-        }
-
-        /* 原有的样式 */
-        .section-divider {
-            height: 60px;
-            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 100" preserveAspectRatio="none"><path fill="%23ffffff" d="M0,0 C300,100 600,100 1440,0 L1440,100 L0,100 Z" /></svg>') no-repeat;
-            background-size: cover;
-            position: relative;
-            margin-top: -20px;
-            z-index: 1;
-        }
-
-        .community-section {
-            text-align: center;
-            padding: 4rem 2rem 2rem;
-            position: relative;
-            z-index: 2;
-            margin-top: 0;
-            background: transparent;
-        }
-
-        .discussion-visual {
-            background-color: white;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-            padding: 20px;
-            margin: 0 auto;
-            max-width: 1500px;
-            position: relative;
-        }
-
-        .canvas-container {
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid #eee;
-            background-color: white;
-        }
-
-        #addPostBtn {
-            background-color: #4CAF50;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 50px;
-            margin-top: 15px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        #addPostBtn:hover {
-            background-color: #3e8e41;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        /* 装饰元素 */
-        .decoration-bubble {
-            position: absolute;
-            border-radius: 50%;
-            background-color: rgba(210, 105, 30, 0.1);
-            z-index: 1;
-        }
-
-        .bubble-1 {
-            width: 150px;
-            height: 150px;
-            top: 10%;
-            left: 5%;
-        }
-
-        .bubble-2 {
-            width: 100px;
-            height: 100px;
-            top: 30%;
-            right: 8%;
-        }
-
-        .bubble-3 {
-            width: 80px;
-            height: 80px;
-            bottom: 15%;
-            left: 15%;
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
     <script src="community.js" defer></script>
     <script src="nav.js" defer></script>
+    <style>
+        .recipe-images {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .recipe-images img {
+            width: calc(50% - 0.5rem);
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .recipe-images img:hover {
+            transform: scale(1.05);
+        }
+
+        .recipe-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .recipe-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .recipe-description {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .recipe-meta {
+            color: #888;
+            font-size: 0.9rem;
+        }
+    </style>
 </head>
 
 
@@ -182,9 +107,9 @@
     <div class="site-title">Dishcovery</div>
     <nav class="main-nav">
         <div class="nav-links">
-            <a href="../yutong_community/community.html" class="nav-link">Homepage</a>
-            <a href="../kangni/index_final.html" class="nav-link">Discover Our Recipes</a>
-            <a href="../kangni" class="nav-link">About Us</a>
+            <a href="../homepage/homepage_index.html" class="nav-link">Homepage</a>
+            <a href="../recipes/index_final.html" class="nav-link">Discover More Recipes</a>
+            <a href="../about/about.html" class="nav-link">About Us</a>
         </div>
         <button class="mobile-menu-btn">
             <span class="menu-icon"></span>
@@ -196,10 +121,9 @@
         <h2 id="typewriter" class="typewriter"></h2>
         <div class="container py-5 button-group">
             <a href="#discussion" class="hero-button">Join the Discussion</a>
-            <a href="#recipe" class="hero-button" data-bs-toggle="modal" data-bs-target="#recipeModal">Share My Recipe</a>
+            <a href="#recipe" class="hero-button">Share My Recipe</a>
             <a href="#challenges" class="hero-button">Weekly Challenge</a>
             <a href="#events" class="hero-button">Weekly Events</a>
-            <p class="scroll-down text-white mt-4">↓ Explore more below</p>
         </div>
     </div>
 </div>
@@ -210,54 +134,82 @@
 </div>
 
 <!--community discussion section-->
-<div class="community-wrapper">
-    <!-- 装饰元素 -->
-    <div class="decoration-bubble bubble-1"></div>
-    <div class="decoration-bubble bubble-2"></div>
-    <div class="decoration-bubble bubble-3"></div>
+<section id="discussion" class="community-section">
+    <div class="discussion-intro">
+        <h3>Join the Community Discussion</h3>
+        <p>Ask questions, share tips, or just chat with fellow cooking enthusiasts around the world.</p>
+        <p>Click on a bubble to see the questions and discussions of others — and if you want, leave your comment!</p>
+    </div>
 
-    <section id="discussion" class="community-section">
-        <div class="discussion-intro">
-            <h3>Join the Community Discussion</h3>
-            <p>Ask questions, share tips, or just chat with fellow cooking enthusiasts around the world.</p>
-            <p>Click on a bubble to see the questions and discussions of others — and if you want, leave your comment!</p>
+    <div style="position: relative; width: 100%; max-width: 1500px; height: 750px; margin: 0 auto;">
+        <canvas id="universe" style="width: 100%; height: 650px; border: 1px solid #ccc; border-radius: 10px;"></canvas>
+        <button id="addPostBtn" class="btn mt-3" style="background: linear-gradient(135deg, #ff8c42, #d2691e); color: white; border: none; border-radius: 50px; padding: 0.75rem 2rem; font-weight: 700; box-shadow: 0 4px 15px rgba(210, 105, 30, 0.3); transition: all 0.3s ease;">➕ Add My Own Post</button>
+        <div id="modal" class="hidden" style="position: fixed; top: 20%; left: 50%; transform: translateX(-50%); background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.2); z-index: 1000;">
+            <h3 id="post-title"></h3>
+            <p id="post-body"></p>
+            <div id="comments" style="margin-top: 10px;"></div>
+            <input type="text" id="new-comment" placeholder="Write a comment..." style="width: 100%; margin-top: 10px;" />
+            <button onclick="addComment()" style="margin-top: 5px;">Post Comment</button>
+            <button onclick="closeModal()" style="margin-top: 5px; margin-left: 10px;">Close</button>
         </div>
-
-        <div class="discussion-visual">
-            <div class="canvas-container">
-                <canvas id="universe" style="width: 100%; height: 600px;"></canvas>
-            </div>
-            <button id="addPostBtn" class="btn btn-success mt-3">➕ Add My Own Post</button>
-
-            <div id="modal" class="hidden" style="position: fixed; top: 20%; left: 50%; transform: translateX(-50%); background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.2); z-index: 1000;">
-                <h3 id="post-title"></h3>
-                <p id="post-body"></p>
-                <div id="comments" style="margin-top: 10px;"></div>
-                <input type="text" id="new-comment" placeholder="Write a comment..." style="width: 100%; margin-top: 10px;" />
-                <button onclick="addComment()" style="margin-top: 5px;">Post Comment</button>
-                <button onclick="closeModal()" style="margin-top: 5px; margin-left: 10px;">Close</button>
-            </div>
-        </div>
-    </section>
-
-    <div class="section-divider"></div>
-</div>
+    </div>
+</section>
 
 <!--recipe sharing section-->
 <section id="recipe" class="recipe-section">
     <div class="section-header text-center">
         <h2>Share Your Recipe</h2>
         <p class="lead">Submit your own creations and inspire others to cook! Got a dish you love? Share it with our community and inspire someone's next meal.</p>
-        <button class="btn btn-primary share-recipe-btn" data-bs-toggle="modal" data-bs-target="#recipeModal">
-            Share My Recipe
-        </button>
     </div>
 
     <div class="recipe-gallery container mt-5" id="recipeGallery">
-        <!-- Recipe cards will be dynamically added here -->
+        <!-- Featured Recipe Cards -->
+        <div class="recipe-card">
+            <div class="recipe-images">
+                <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Homemade Pasta">
+                <img src="pasta_ingredients.jpg" alt="Pasta Ingredients">
+            </div>
+            <div class="recipe-content">
+                <h3 class="recipe-title">Classic Homemade Pasta</h3>
+                <p class="recipe-description">A traditional Italian recipe passed down through generations. Made with just flour, eggs, and a pinch of salt.</p>
+                <div class="recipe-meta">
+                    <span>By Yutong</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="recipe-card">
+            <div class="recipe-images">
+                <img src="chocolate-cake-ingredients.jpg" alt="Belgian Chocolate Cake">
+                <img src="https://images.unsplash.com/photo-1606312619070-d48b4c652a52?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Chocolate and Baking Ingredients">
+            </div>
+            <div class="recipe-content">
+                <h3 class="recipe-title">Belgian Chocolate Cake</h3>
+                <p class="recipe-description">Rich, moist chocolate cake made with premium Belgian chocolate. Perfect for special occasions!</p>
+                <div class="recipe-meta">
+                    <span>By Kangni</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="recipe-card">
+            <div class="recipe-images">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Asian Stir Fry">
+                <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Fresh Stir Fry Ingredients">
+            </div>
+            <div class="recipe-content">
+                <h3 class="recipe-title">Quick Asian Stir Fry</h3>
+                <p class="recipe-description">A healthy and quick weeknight dinner option. Loaded with colorful vegetables and your choice of protein.</p>
+                <div class="recipe-meta">
+                    <span>By Robin</span>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="d-flex justify-content-center mt-4">
-        <button id="loadMoreBtn" class="btn btn-outline-primary" style="display: none;">Load More Recipes</button>
+
+    <div class="text-center mt-5">
+        <a href="#" class="btn btn-lg me-3" style="background: linear-gradient(135deg, #ff8c42, #d2691e); color: white; border: none; border-radius: 50px; padding: 0.75rem 2rem; font-weight: 600; box-shadow: 0 4px 15px rgba(210, 105, 30, 0.3); transition: all 0.3s ease;" data-bs-toggle="modal" data-bs-target="#recipeModal">I Have a Recipe to Share</a>
+        <a href="../recipes/index_final.html" class="btn btn-lg" style="background: linear-gradient(135deg, #ff8c42, #d2691e); color: white; border: none; border-radius: 50px; padding: 0.75rem 2rem; font-weight: 600; box-shadow: 0 4px 15px rgba(210, 105, 30, 0.3); transition: all 0.3s ease;">Click Here to Check More Recipes</a>
     </div>
 </section>
 
@@ -269,7 +221,7 @@
             <div class="challenge-text">
                 <h3>Weekly Cooking Challenge</h3>
                 <p class="challenge-description">Push your culinary creativity to new heights with our weekly ingredient-based cooking challenges. Transform limited ingredients into extraordinary dishes!</p>
-
+                
                 <p class="challenge-subtitle">Join our challenge if you:</p>
                 <ul class="challenge-list">
                     <li>Love the thrill of creating dishes with limited ingredients</li>
@@ -318,7 +270,7 @@
     <div class="container">
         <div class="events-header">
             <h2 class="section-title">Weekly Events</h2>
-            <p class="events-description">This week's events are designed for KU Leuven students to come together to explore new flavors, share their cultures, and make lasting memories.</p>
+            <p class="events-description">This week's events are specially curated for <strong>KU Leuven students</strong> to come together, explore new flavors, share their cultures, and make lasting memories.</p>
         </div>
         <div class="events-grid">
             <!-- Cooking Workshop Event -->
@@ -416,7 +368,7 @@
                 </div>
                 <div class="event-content">
                     <h3>Asian Cuisine Masterclass</h3>
-                    <p class="event-description">Discover the secrets of authentic Asian cooking in this hands-on masterclass led by Chef Lin.</p>
+                    <p class="event-description">Discover the secrets of authentic Asian cooking in this hands-on masterclass led by Chef Yutong.</p>
                     <div class="expanded-content">
                         <p>In this intensive masterclass, you'll explore:</p>
                         <ul>
@@ -442,5 +394,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 
 </html>
