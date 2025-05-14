@@ -138,20 +138,25 @@ body {
 /* Recipe Grid - Base styles */
 .recipe-grid {
     display: grid;
-    gap: 1.5rem;
-    padding: 1.5rem 0;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
 }
 
-/* Center single recipe card */
+/* Style for single recipe display */
 .recipe-grid:has(.card:only-child) {
     display: flex;
     justify-content: center;
-    align-items: center;
+    max-width: 400px;
+    margin: 2rem auto;
 }
 
-.recipe-grid:has(.card:only-child) .card {
-    max-width: 400px;
-    width: 100%;
+.recipe-grid .card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
 }
 
 /* Categories Grid (Original) */
@@ -606,4 +611,28 @@ body {
     font-size: 1.5rem;
     font-weight: 500;
     margin-bottom: 1.5rem;
+}
+
+/* Back to Home Button */
+.back-home-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+}
+
+.back-home-btn .btn-outline-primary {
+    color: white;
+    border-color: white;
+    font-weight: 500;
+    padding: 0.5rem 1.2rem;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.back-home-btn .btn-outline-primary:hover {
+    background-color: white;
+    color: var(--primary-color);
+    transform: translateY(-2px);
 }

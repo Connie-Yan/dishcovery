@@ -13,6 +13,9 @@
 <body>
 <!-- Hero Section -->
 <section class="tstbite-components tstbite-overlay mt-0 mt-md-4 mb-4">
+    <div class="back-home-btn">
+        <a href="../yutong_community/community.html" class="btn btn-outline-primary">Back to Home</a>
+    </div>
     <div class="container">
         <div class="text-center py-5">
             <h1 class="display-4 mb-4">Find Your Favorite Recipe</h1>
@@ -20,7 +23,7 @@
                 <input type="text" id="searchInput" class="form-control" placeholder="Search by ingredient or name...">
                 <div class="input-group-append">
                     <button class="btn btn-primary" onclick="searchRecipe()">Search</button>
-                    <button class="btn btn-warning" onclick="randomRecipe()">Try Your Luck</button>
+                    <button class="btn btn-warning" href="#recipeSection" onclick="scrollToRecipes(); randomRecipe()">Try Your Luck</button>
                 </div>
             </div>
         </div>
@@ -66,10 +69,10 @@
     <div class="container">
         <div class="row">
             <div class="col-xl-6 col-lg-8 offset-xl-3 offset-lg-2 text-center py-4 py-md-5">
-                <h2 class="mb-3 h1">Why not join us?</h2>
-                <p class="f-size-24 font-weight-regular">Get recipe updates and register for our amazing events!</p>
+                <h2 class="mb-3 h1">Got any advice or a recipe to share?"</h2>
+                <p class="f-size-24 font-weight-regular">Join our community discussion, check unique recipes shared by the community members and share your own</p>
                 <div class="mt-4">
-                    <a href="#" class="btn btn-primary btn-lg">Home + Join the Dishcovery Fam</a>
+                    <a href="../yutong_community/community.html#recipeModal" class="btn btn-primary btn-lg">Click here to check</a>
                 </div>
             </div>
         </div>
@@ -88,11 +91,10 @@
                 <div class="quick-links mt-4">
                     <ul class="list-inline mb-0">
                         <li class="list-inline-item"><a href="#">About us</a></li>
-                        <li class="list-inline-item"><a href="#">Contact</a></li>
-                        <li class="list-inline-item"><a href="#">Privacy Policy</a></li>
-                        <li class="list-inline-item"><a href="#">Terms of Use</a></li>
-                    </ul>
-                </div>
+                        <li class="list-inline-item"><a href="tel:+3216324010">tel.+32 16 324010</a></li>
+                        <li class="list-inline-item"><a href="#">Address: Oude Markt 13 - bus 5005, 3000 Leuven, BELGIUM</a></li>
+                </ul>
+            </div>
             </div>
         </div>
     </div>
