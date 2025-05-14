@@ -91,38 +91,26 @@
 </div>
 
 <!--community discussion section-->
-<div class="community-wrapper">
-    <!-- 装饰元素 -->
-    <div class="decoration-bubble bubble-1"></div>
-    <div class="decoration-bubble bubble-2"></div>
-    <div class="decoration-bubble bubble-3"></div>
+<section id="discussion" class="community-section">
+    <div class="discussion-intro">
+        <h3>Join the Community Discussion</h3>
+        <p>Ask questions, share tips, or just chat with fellow cooking enthusiasts around the world.</p>
+        <p>Click on a bubble to see the questions and discussions of others — and if you want, leave your comment!</p>
+    </div>
 
-    <section id="discussion" class="community-section">
-        <div class="discussion-intro">
-            <h3>Join the Community Discussion</h3>
-            <p>Ask questions, share tips, or just chat with fellow cooking enthusiasts around the world.</p>
-            <p>Click on a bubble to see the questions and discussions of others — and if you want, leave your comment!</p>
+    <div style="position: relative; width: 100%; max-width: 1500px; height: 750px; margin: 0 auto;">
+        <canvas id="universe" style="width: 100%; height: 650px; border: 1px solid #ccc; border-radius: 10px;"></canvas>
+        <button id="addPostBtn" class="btn btn-success mt-3">➕ Add My Own Post</button>
+        <div id="modal" class="hidden" style="position: fixed; top: 20%; left: 50%; transform: translateX(-50%); background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.2); z-index: 1000;">
+            <h3 id="post-title"></h3>
+            <p id="post-body"></p>
+            <div id="comments" style="margin-top: 10px;"></div>
+            <input type="text" id="new-comment" placeholder="Write a comment..." style="width: 100%; margin-top: 10px;" />
+            <button onclick="addComment()" style="margin-top: 5px;">Post Comment</button>
+            <button onclick="closeModal()" style="margin-top: 5px; margin-left: 10px;">Close</button>
         </div>
-
-        <div class="discussion-visual">
-            <div class="canvas-container">
-                <canvas id="universe" style="width: 100%; height: 600px;"></canvas>
-            </div>
-            <button id="addPostBtn" class="btn btn-success mt-3">➕ Add My Own Post</button>
-
-            <div id="modal" class="hidden">
-                <h3 id="post-title"></h3>
-                <p id="post-body"></p>
-                <div id="comments" style="margin-top: 10px;"></div>
-                <input type="text" id="new-comment" placeholder="Write a comment..." style="width: 100%; margin-top: 10px;" />
-                <button onclick="addComment()" style="margin-top: 5px;">Post Comment</button>
-                <button onclick="closeModal()" style="margin-top: 5px; margin-left: 10px;">Close</button>
-            </div>
-        </div>
-    </section>
-
-    <div class="section-divider"></div>
-</div>
+    </div>
+</section>
 
 <!--recipe sharing section-->
 <section id="recipe" class="recipe-section">

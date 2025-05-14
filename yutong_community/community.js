@@ -157,15 +157,17 @@ function convertToBase64(file) {
 
 // Render recipes in the gallery
 function renderRecipes() {
+    if (!recipeGallery) return; // If recipeGallery doesn't exist, exit early
+    
     if (allRecipes.length === 0) {
         recipeGallery.innerHTML = '<p class="text-center text-muted">No recipes shared yet. Be the first to share!</p>';
-        loadMoreBtn.style.display = 'none';
+        if (loadMoreBtn) loadMoreBtn.style.display = 'none';
         return;
     }
 
     const recipesToShow = allRecipes.slice(0, currentIndex + BATCH_SIZE);
     
-    recipeGallery.innerHTML = recipesToShow.map(recipe => `
+    const newRecipes = recipesToShow.map(recipe => `
         <div class="recipe-card">
             <div class="recipe-images ${recipe.images.length === 1 ? 'single-image' : ''}">
                 ${recipe.images.map(img => `<img src="${img}" alt="${recipe.title}">`).join('')}
@@ -181,15 +183,29 @@ function renderRecipes() {
         </div>
     `).join('');
 
-    // Show/hide load more button
-    loadMoreBtn.style.display = currentIndex + BATCH_SIZE < allRecipes.length ? 'block' : 'none';
+    // Append new recipes after the featured recipes
+    const featuredRecipes = recipeGallery.querySelectorAll('.recipe-card');
+    if (currentIndex === 0 && featuredRecipes.length === 3) {
+        // If we're at the start and have featured recipes, append after them
+        recipeGallery.insertAdjacentHTML('beforeend', newRecipes);
+    } else {
+        // Otherwise, add the new recipes
+        recipeGallery.innerHTML = newRecipes;
+    }
+
+    // Show/hide load more button if it exists
+    if (loadMoreBtn) {
+        loadMoreBtn.style.display = currentIndex + BATCH_SIZE < allRecipes.length ? 'block' : 'none';
+    }
 }
 
 // Load more recipes
-loadMoreBtn.addEventListener('click', () => {
-    currentIndex += BATCH_SIZE;
-    renderRecipes();
-});
+if (loadMoreBtn) {
+    loadMoreBtn.addEventListener('click', () => {
+        currentIndex += BATCH_SIZE;
+        renderRecipes();
+    });
+}
 
 // Show toast message
 function showToast(message) {
