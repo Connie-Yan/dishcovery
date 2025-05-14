@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Discover more recipes</title>
+    <meta name="description" content="Discover and explore a variety of recipes from different cuisines and categories on Dishcovery">
+    <meta name="keywords" content="recipes, cooking, food search, cuisines, ingredients, meal ideas">
+    <meta name="author" content="Dishcovery Team">
+    <title>Discover More Recipes - Dishcovery</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style_final.css">
@@ -11,104 +14,128 @@
 </head>
 
 <body>
-<!-- Hero Section -->
-<section class="tstbite-components tstbite-overlay mt-0 mt-md-4 mb-4">
-    <div class="back-home-btn">
-        <a href="../homepage/homepage_index.html" class="btn btn-outline-primary">Back to Home</a>
-    </div>
-    <div class="container">
-        <div class="text-center py-5">
-            <h1 class="display-4 mb-4">Find Your Favorite Recipe</h1>
-            <div class="input-group search-box mx-auto" style="max-width: 600px;">
-                <input type="text" id="searchInput" class="form-control" placeholder="Search by ingredient or name...">
-                <div class="input-group-append">
-                    <button class="btn btn-primary" onclick="searchRecipe()">Search</button>
-                    <button class="btn btn-warning" href="#recipeSection" onclick="scrollToRecipes(); randomRecipe()">Try Your Luck</button>
+    <main>
+        <!-- Hero Section -->
+        <section class="tstbite-components tstbite-overlay mt-0 mt-md-4 mb-4" aria-labelledby="hero-title">
+            <nav class="back-home-btn" aria-label="Back navigation">
+                <a href="../homepage/homepage_index.html" class="btn btn-outline-primary">Back to Home</a>
+            </nav>
+            <div class="container">
+                <div class="text-center py-5">
+                    <h1 id="hero-title" class="display-4 mb-4">Find Your Favorite Recipe</h1>
+                    <form class="search-form" role="search">
+                        <div class="input-group search-box mx-auto" style="max-width: 600px;">
+                            <label for="searchInput" class="visually-hidden">Search recipes</label>
+                            <input type="text" 
+                                   id="searchInput" 
+                                   class="form-control" 
+                                   placeholder="Search by ingredient or name..."
+                                   aria-label="Search by ingredient or name">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-primary" onclick="searchRecipe()" aria-label="Search recipes">Search</button>
+                                <button type="button" class="btn btn-warning" onclick="scrollToRecipes(); randomRecipe()" aria-label="Get random recipe">Try Your Luck</button>
+                            </div>
+                        </div>
+                    </form>
                 </div>
             </div>
-        </div>
-    </div>
-</section>
+        </section>
 
-<!-- Header Section -->
-<header class="tstbite-header bg-white pt-3 pt-md-0">
-    <div class="container">
-        <nav class="navbar navbar-expand-lg">
-            <a class="navbar-brand" href="#">
-                <h1 class="mb-0">Dishcovery</h1>
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Categories</a>
-                        <ul class="dropdown-menu dropdown-menu-dark">
-                            <li><a class="dropdown-item" href="#recipeSection" onclick="loadCategoryRecipes('Meat Lover')">Meat Lover</a></li>
-                            <li><a class="dropdown-item" href="#recipeSection" onclick="loadCategoryRecipes('Vegan')">Vegan</a></li>
-                            <li><a class="dropdown-item" href="#recipeSection" onclick="loadCategoryRecipes('Sweet Tooth')">Sweet Tooth</a></li>
+        <!-- Header Section -->
+        <header class="tstbite-header bg-white pt-3 pt-md-0" role="banner">
+            <div class="container">
+                <nav class="navbar navbar-expand-lg" role="navigation" aria-label="Main navigation">
+                    <a class="navbar-brand" href="#">
+                        <h1 class="mb-0">Dishcovery</h1>
+                    </a>
+                    <button class="navbar-toggler" 
+                            type="button" 
+                            data-bs-toggle="collapse" 
+                            data-bs-target="#navbarNav" 
+                            aria-controls="navbarNav" 
+                            aria-expanded="false" 
+                            aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav ms-auto" role="menubar">
+                            <li class="nav-item dropdown" role="none">
+                                <a class="nav-link dropdown-toggle" 
+                                   href="#" 
+                                   data-bs-toggle="dropdown" 
+                                   role="menuitem" 
+                                   aria-haspopup="true" 
+                                   aria-expanded="false">Categories</a>
+                                <ul class="dropdown-menu dropdown-menu-dark" role="menu" aria-label="Recipe categories">
+                                    <li role="none"><a class="dropdown-item" href="#recipeSection" onclick="loadCategoryRecipes('Meat Lover')" role="menuitem">Meat Lover</a></li>
+                                    <li role="none"><a class="dropdown-item" href="#recipeSection" onclick="loadCategoryRecipes('Vegan')" role="menuitem">Vegan</a></li>
+                                    <li role="none"><a class="dropdown-item" href="#recipeSection" onclick="loadCategoryRecipes('Sweet Tooth')" role="menuitem">Sweet Tooth</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item" role="none">
+                                <a class="nav-link" href="#recipeSection" onclick="setActive(this); loadAreas()" role="menuitem">Cuisines</a>
+                            </li>
+                            <li class="nav-item" role="none">
+                                <a class="nav-link" href="#recipeSection" onclick="setActive(this); loadIngredients()" role="menuitem">Ingredients</a>
+                            </li>
                         </ul>
-                    </li>
-                    <li class="nav-item"><a class="nav-link" href="#recipeSection" onclick="setActive(this); loadAreas()">Cuisines</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#recipeSection" onclick="setActive(this); loadIngredients()">Ingredients</a></li>
-                </ul>
+                    </div>
+                </nav>
             </div>
-        </nav>
-    </div>
-</header>
+        </header>
 
-<!-- Recipe Grid Section -->
-<div class="container mt-4" id="recipeSection">
-    <h2 class="recipe-section-title">Explore Popular Recipes</h2>
-    <div class="recipe-grid" id="recipeList"></div>
-</div>
+        <!-- Recipe Grid Section -->
+        <section class="container mt-4" id="recipeSection" aria-labelledby="recipe-section-title">
+            <h2 id="recipe-section-title" class="recipe-section-title">Explore Popular Recipes</h2>
+            <div class="recipe-grid" id="recipeList" role="list" aria-label="Recipe list"></div>
+        </section>
 
-<!-- Newsletter Section -->
-<section class="tstbite-components bg-primary-light mt-5 py-5">
-    <div class="container">
-        <div class="row">
-            <div class="col-xl-6 col-lg-8 offset-xl-3 offset-lg-2 text-center py-4 py-md-5">
-                <h2 class="mb-3 h1">Got any advice or a recipe to share?"</h2>
-                <p class="f-size-24 font-weight-regular">Join our community discussion, check unique recipes shared by the community members and share your own</p>
-                <div class="mt-4">
-                    <a href="../homepage/homepage_index.html#recipeModal" class="btn btn-primary btn-lg">Click here to check</a>
+        <!-- Newsletter Section -->
+        <section class="tstbite-components bg-primary-light mt-5 py-5" aria-labelledby="newsletter-title">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-6 col-lg-8 offset-xl-3 offset-lg-2 text-center py-4 py-md-5">
+                        <h2 id="newsletter-title" class="mb-3 h1">Got any advice or a recipe to share?</h2>
+                        <p class="f-size-24 font-weight-regular">Join our community discussion, check unique recipes shared by the community members and share your own</p>
+                        <div class="mt-4">
+                            <a href="../homepage/homepage_index.html#recipeModal" class="btn btn-primary btn-lg">Click here to check</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="tstbite-footer pt-3 pt-md-5 bg-lightest-gray" role="contentinfo">
+        <div class="container">
+            <div class="row pt-4 pb-0 pb-md-5">
+                <div class="col-12">
+                    <article class="tastebite-footer-contnet pr-0 pr-lg-5 mr-0 mr-md-5">
+                        <h2 class="fw-bold">Dishcovery</h2>
+                        <p class="mt-3 text-gray-300 pr-0 pr-lg-5 mr-0 mr-lg-4">Welcome to Dishcovery – where every dish is a new adventure! Built by four foodie girls with big hearts and bigger appetites, our cozy corner of the internet is all about sharing bites, smiles, and stories from around the world.</p>
+                    </article>
+                    <nav class="quick-links mt-4" aria-label="Footer navigation">
+                        <ul class="list-inline mb-0" role="list">
+                            <li class="list-inline-item"><a href="#">About us</a></li>
+                            <li class="list-inline-item"><a href="tel:+3216324010">tel.+32 16 324010</a></li>
+                            <li class="list-inline-item"><address><a href="#">Address: Oude Markt 13 - bus 5005, 3000 Leuven, BELGIUM</a></address></li>
+                        </ul>
+                    </nav>
                 </div>
             </div>
         </div>
-    </div>
-</section>
-
-<!-- Footer Section -->
-<footer class="tstbite-footer pt-3 pt-md-5 bg-lightest-gray">
-    <div class="container">
-        <div class="row pt-4 pb-0 pb-md-5">
-            <div class="col-12">
-                <div class="tastebite-footer-contnet pr-0 pr-lg-5 mr-0 mr-md-5">
-                    <h2 class="fw-bold">Dishcovery</h2>
-                    <p class="mt-3 text-gray-300 pr-0 pr-lg-5 mr-0 mr-lg-4">Welcome to Dishcovery – where every dish is a new adventure! Built by four foodie girls with big hearts and bigger appetites, our cozy corner of the internet is all about sharing bites, smiles, and stories from around the world.</p>
+        <div class="container">
+            <hr>
+            <div class="row pb-4 pt-2 align-items-center">
+                <div class="col-md-6 order-2 order-md-0">
+                    <p class="text-gray-300 small text-left mb-0">&copy; <time datetime="2024">2024</time> Dishcovery - All rights reserved</p>
                 </div>
-                <div class="quick-links mt-4">
-                    <ul class="list-inline mb-0">
-                        <li class="list-inline-item"><a href="#">About us</a></li>
-                        <li class="list-inline-item"><a href="tel:+3216324010">tel.+32 16 324010</a></li>
-                        <li class="list-inline-item"><a href="#">Address: Oude Markt 13 - bus 5005, 3000 Leuven, BELGIUM</a></li>
-                </ul>
-            </div>
             </div>
         </div>
-    </div>
-    <div class="container">
-        <hr>
-        <div class="row pb-4 pt-2 align-items-center">
-            <div class="col-md-6 order-2 order-md-0">
-                <p class="text-gray-300 small text-left mb-0">© 2024 Dishcovery - All rights reserved</p>
-            </div>
-        </div>
-    </div>
-</footer>
+    </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="script_final.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script_final.js" defer></script>
 </body>
 </html>
