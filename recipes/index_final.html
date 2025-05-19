@@ -63,11 +63,11 @@
 <section class="hero-girls-bg d-flex flex-column align-items-center justify-content-center text-center">
     <h1 class="hero-title display-4 fw-bold text-white mb-4">Find Your Favorite Recipe</h1>
 
-    <form class="search-form w-100" style="max-width: 700px;">
+    <form id="searchFormDirect" class="search-form w-100" style="max-width: 700px;" onsubmit="return false;">
         <div class="input-group shadow-sm rounded-pill overflow-hidden">
             <span class="input-group-text bg-white border-0 px-3"><span class="search-icon">🔍</span></span>
-            <input type="text" class="form-control border-0" placeholder="Search by ingredient or name...">
-            <button class="btn btn-primary px-4 rounded-end-pill" type="submit">Search</button>
+            <input id="searchInputDirect" type="text" class="form-control border-0" placeholder="Search by ingredient or name...">
+            <button id="searchButtonDirect" class="btn btn-primary px-4 rounded-end-pill" type="button">Search</button>
         </div>
     </form>
 

@@ -66,32 +66,71 @@ function loadAllRecipes() {
         .then(data => displayRecipes(data.meals));
 }
 
-function searchRecipe() {
-    const searchInput = document.getElementById('searchInput');
+// Modified search function with fixed selectors
+function performSearch(e) {
+    // Prevent default form submission behavior
+    if (e) e.preventDefault();
+
+    // Get the search input using ID selector
+    const searchInput = document.getElementById('searchInputDirect');
+    if (!searchInput) {
+        console.error('Search input not found');
+        return;
+    }
+
     const query = searchInput.value.trim();
     if (!query) return;
 
+    console.log('Searching for:', query);
+
+    // Show loading state
     showSkeletonCards();
-    fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${query}`)
-        .then(response => response.json())
-        .then(data => displayRecipes(data.meals));
+
+    // Make API request
+    fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(query)}`)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`API responded with status ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log('Search results:', data);
+            // Display results
+            document.querySelector('.recipe-section-title').textContent = `Search Results for "${query}"`;
+            document.querySelector('.section-subtitle').textContent = data.meals && data.meals.length > 0
+                ? `Found ${data.meals.length} recipes matching your search`
+                : 'No recipes found matching your search. Try different keywords.';
+
+            // Scroll to results area
+            scrollToRecipes();
+
+            // Display results
+            displayRecipes(data.meals);
+        })
+        .catch(error => {
+            console.error('Search error:', error);
+            const container = document.getElementById("recipeList");
+            container.innerHTML = `<p class='text-center'>Error searching recipes. Please try again.</p>`;
+        });
 }
+
 async function randomRecipe() {
     try {
         const response = await fetch('https://www.themealdb.com/api/json/v1/1/random.php');
         const data = await response.json();
         const meal = data.meals[0];
 
-        // ✅ 替换标题内容
+        // Replace title content
         document.querySelector('.recipe-section-title').textContent = 'Your Lucky Pick 🎲';
-        document.querySelector('.section-subtitle').textContent = 'Here’s what fate picked for you';
+        document.querySelector('.section-subtitle').textContent = "Here's what fate picked for you";
 
-        // 滚动到展示区域
+        // Scroll to display area
         scrollToRecipes();
 
-        // ✅ 显示单个随机菜谱卡片
+        // Display single random recipe card
         const recipeList = document.getElementById('recipeList');
-        recipeList.className = 'recipe-grid';
+        recipeList.className = 'recipe-grid single-recipe-display';
         recipeList.innerHTML = `
             <div class="card">
                 <img src="${meal.strMealThumb}" class="card-img-top" alt="${meal.strMeal}">
@@ -105,7 +144,6 @@ async function randomRecipe() {
         console.error('Error fetching random recipe:', error);
     }
 }
-
 
 function loadCategoryRecipes(category) {
     showSkeletonCards();
@@ -156,6 +194,10 @@ function loadAreas() {
     recipeList.innerHTML = '';
     recipeList.className = 'recipe-grid area-grid';
 
+    // Reset page title, unrelated to search results
+    document.querySelector('.recipe-section-title').textContent = 'Explore Cuisines';
+    document.querySelector('.section-subtitle').textContent = 'Discover recipes from around the world';
+
     showSkeletonCards();
     fetch("https://www.themealdb.com/api/json/v1/1/list.php?a=list")
         .then(response => response.json())
@@ -167,6 +209,10 @@ function loadIngredients() {
     recipeList.innerHTML = '';
     recipeList.className = 'recipe-grid ingredient-grid';
 
+    // Reset page title, unrelated to search results
+    document.querySelector('.recipe-section-title').textContent = 'Browse By Ingredients';
+    document.querySelector('.section-subtitle').textContent = 'Find recipes based on your favorite ingredients';
+
     showSkeletonCards();
     fetch("https://www.themealdb.com/api/json/v1/1/list.php?i=list")
         .then(response => response.json())
@@ -177,41 +223,92 @@ function loadAreaRecipes(area) {
     showSkeletonCards();
     fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?a=${area}`)
         .then(response => response.json())
-        .then(data => displayRecipes(data.meals));
+        .then(data => {
+            // Update title with area name
+            document.querySelector('.recipe-section-title').textContent = `${area} Cuisine`;
+            document.querySelector('.section-subtitle').textContent =
+                data.meals && data.meals.length > 0
+                    ? `Explore ${data.meals.length} recipes from ${area}`
+                    : `No recipes found for ${area} cuisine`;
+
+            displayRecipes(data.meals);
+        });
 }
 
 function loadIngredientRecipes(ingredient) {
     showSkeletonCards();
     fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?i=${ingredient}`)
         .then(response => response.json())
-        .then(data => displayRecipes(data.meals));
+        .then(data => {
+            // Update title with ingredient name
+            document.querySelector('.recipe-section-title').textContent = `Recipes with ${ingredient}`;
+            document.querySelector('.section-subtitle').textContent =
+                data.meals && data.meals.length > 0
+                    ? `Found ${data.meals.length} recipes containing ${ingredient}`
+                    : `No recipes found with ${ingredient}`;
+
+            displayRecipes(data.meals);
+        });
 }
 
 // Load all recipes when page loads
 document.addEventListener('DOMContentLoaded', () => {
+    // Initialize and load all recipes
     loadAllRecipes();
 
+    // Set title
     document.querySelector('.recipe-section-title').textContent = 'Explore Popular Recipes';
     document.querySelector('.section-subtitle').textContent = 'From comforting classics to bold global bites, dive in!';
 
-    const searchInput = document.getElementById('searchInput');
+    // Add event listener for search form
+    const searchForm = document.getElementById('searchFormDirect');
+    if (searchForm) {
+        searchForm.addEventListener('submit', performSearch);
+    }
+
+    // Add Enter key event for search input
+    const searchInput = document.getElementById('searchInputDirect');
     if (searchInput) {
         searchInput.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') {
-                searchRecipe();
+                performSearch();
             }
         });
     }
 
-    const tryYourLuckBtn = document.querySelector('.try-luck-card .btn');
-    if (tryYourLuckBtn) {
-        tryYourLuckBtn.addEventListener('click', randomRecipe);
+    // Add click event for search button
+    const searchButton = document.getElementById('searchButtonDirect');
+    if (searchButton) {
+        searchButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            performSearch();
+        });
     }
+
+    // Random recipe button
+    const surpriseButton = document.querySelector('.surprise-button');
+    if (surpriseButton) {
+        surpriseButton.addEventListener('click', randomRecipe);
+    }
+
+    // Add single recipe style
+    const style = document.createElement('style');
+    style.textContent = `
+        .recipe-grid.single-recipe-display {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .recipe-grid.single-recipe-display .card {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+    `;
+    document.head.appendChild(style);
 });
 
-document.querySelector('.recipe-section-title').textContent = 'Your Lucky Pick 🎲';
-document.querySelector('.section-subtitle').textContent = 'Here’s what fate picked for you!';
-
+// Listen for scroll event, add navbar style
 window.addEventListener("scroll", function() {
     const header = document.querySelector(".tstbite-header");
     if (window.scrollY > 10) {
