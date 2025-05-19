@@ -1804,3 +1804,57 @@ body.loaded .weekly-events-section { transition-delay: 0.8s; }
     height: auto;
     border-radius: 50%;
 }
+
+
+@media (max-width: 768px) {
+
+    .hero-buttons-container {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 20px;
+    }
+
+    .hero-buttons-grid {
+        grid-template-columns: 1fr;
+        max-width: 280px;
+        margin: 0 auto;
+    }
+
+
+    .hero-button {
+        width: 100%;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 15px 20px;
+        margin: 5px 0;
+    }
+
+    .btn-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 10px;
+    }
+
+    .fa-comment-dots,
+    .fa-utensils,
+    .fa-trophy,
+    .fa-calendar-alt {
+        font-size: 1.2rem;
+        width: 20px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 375px) {
+    .hero-buttons-grid {
+        max-width: 250px;
+    }
+
+    .hero-button {
+        padding: 12px 16px;
+        font-size: 0.9rem;
+    }
+}

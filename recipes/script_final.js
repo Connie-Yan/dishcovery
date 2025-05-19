@@ -317,3 +317,66 @@ window.addEventListener("scroll", function() {
         header.classList.remove("scrolled");
     }
 });
+
+// 修复汉堡菜单点击问题
+document.addEventListener('DOMContentLoaded', function() {
+    // 检查并添加Bootstrap JS
+    if (typeof bootstrap === 'undefined') {
+        console.log('Bootstrap JS not loaded, adding it now...');
+        loadBootstrapJS();
+    } else {
+        // Bootstrap已加载，手动初始化导航栏折叠功能
+        initializeNavbar();
+    }
+
+    // 添加手动处理汉堡菜单点击事件（作为备份）
+    const navbarToggler = document.querySelector('.navbar-toggler');
+    const navbarCollapse = document.querySelector('.navbar-collapse');
+
+    if (navbarToggler && navbarCollapse) {
+        navbarToggler.addEventListener('click', function() {
+            console.log('Navbar toggler clicked');
+            // 切换collapse类
+            navbarCollapse.classList.toggle('show');
+
+            // 切换aria-expanded属性
+            const expanded = navbarToggler.getAttribute('aria-expanded') === 'true' || false;
+            navbarToggler.setAttribute('aria-expanded', !expanded);
+        });
+    }
+});
+
+// 函数：加载Bootstrap JS
+function loadBootstrapJS() {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js';
+    script.integrity = 'sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz';
+    script.crossOrigin = 'anonymous';
+    script.onload = function() {
+        console.log('Bootstrap JS loaded successfully');
+        // 初始化导航栏
+        initializeNavbar();
+    };
+    document.body.appendChild(script);
+}
+
+// 函数：初始化导航栏
+function initializeNavbar() {
+    // 尝试使用Bootstrap的API初始化导航栏
+    try {
+        const dropdownElementList = document.querySelectorAll('.dropdown-toggle');
+        if (dropdownElementList.length > 0) {
+            const dropdownList = [...dropdownElementList].map(dropdownToggleEl => new bootstrap.Dropdown(dropdownToggleEl));
+        }
+
+        // 确保汉堡菜单正常工作
+        const navbarToggler = document.querySelector('.navbar-toggler');
+        if (navbarToggler) {
+            new bootstrap.Collapse(document.querySelector('.navbar-collapse'), {
+                toggle: false
+            });
+        }
+    } catch (err) {
+        console.error('Error initializing Bootstrap components:', err);
+    }
+}

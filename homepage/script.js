@@ -731,6 +731,7 @@ window.addComment = function() {
     ensureModalVisibility(modal);
 };
 
+
 function ensureModalVisibility(modal) {
     setTimeout(() => {
         const modalRect = modal.getBoundingClientRect();
@@ -905,4 +906,52 @@ function setupBotSpeech() {
         const line = catLines[Math.floor(Math.random() * catLines.length)];
         speech.innerHTML = `<p>${line}</p>`;
     }, 7000);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    // 找到汉堡菜单按钮和导航链接容器
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const navLinks = document.querySelector('.nav-links');
+
+    // 检查元素是否存在
+    if (mobileMenuBtn && navLinks) {
+        // 添加点击事件处理
+        mobileMenuBtn.addEventListener('click', function() {
+            // 切换active类
+            mobileMenuBtn.classList.toggle('active');
+            navLinks.classList.toggle('active');
+
+            // 更新无障碍属性
+            const expanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true' || false;
+            mobileMenuBtn.setAttribute('aria-expanded', !expanded);
+        });
+
+        // 为所有导航链接添加点击事件，以便在点击链接后关闭菜单
+        const links = navLinks.querySelectorAll('.nav-link');
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenuBtn.classList.remove('active');
+                navLinks.classList.remove('active');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+    }
+
+    // 检查Bootstrap是否已加载
+    if (typeof bootstrap === 'undefined') {
+        console.log('Bootstrap JS not loaded, adding it now...');
+        loadBootstrapJS();
+    }
+});
+
+// 加载Bootstrap JS
+function loadBootstrapJS() {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js';
+    script.integrity = 'sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz';
+    script.crossOrigin = 'anonymous';
+    script.onload = function() {
+        console.log('Bootstrap JS loaded successfully');
+    };
+    document.body.appendChild(script);
 }
