@@ -174,6 +174,70 @@ function loadSavedRecipes() {
     renderRecipes();
 }
 
+// Convert file to base64 with compression
+function convertToBase64(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => {
+            // 压缩图片
+            const img = new Image();
+            img.src = reader.result;
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                const MAX_WIDTH = 800;
+                const MAX_HEIGHT = 600;
+                let width = img.width;
+                let height = img.height;
+
+                if (width > height) {
+                    if (width > MAX_WIDTH) {
+                        height *= MAX_WIDTH / width;
+                        width = MAX_WIDTH;
+                    }
+                } else {
+                    if (height > MAX_HEIGHT) {
+                        width *= MAX_HEIGHT / height;
+                        height = MAX_HEIGHT;
+                    }
+                }
+
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, width, height);
+                
+                // 使用较低的图片质量
+                resolve(canvas.toDataURL('image/jpeg', 0.6));
+            };
+            img.onerror = reject;
+        };
+        reader.onerror = reject;
+    });
+}
+
+// 清理旧的食谱数据
+function cleanupOldRecipes() {
+    try {
+        const savedRecipes = localStorage.getItem('communityRecipes');
+        if (savedRecipes) {
+            const recipes = JSON.parse(savedRecipes);
+            // 只保留最近的10个食谱
+            if (recipes.length > 10) {
+                const recentRecipes = recipes.slice(0, 10);
+                localStorage.setItem('communityRecipes', JSON.stringify(recentRecipes));
+                return recentRecipes;
+            }
+        }
+    } catch (error) {
+        console.error('Error cleaning up recipes:', error);
+        // 如果出错，清空所有食谱
+        localStorage.removeItem('communityRecipes');
+        return [];
+    }
+    return [];
+}
+
 // Handle recipe form submission
 if (recipeForm) {
     recipeForm.addEventListener('submit', async (e) => {
@@ -190,51 +254,66 @@ if (recipeForm) {
             return;
         }
 
-        // Convert images to base64
-        const images = [];
-        for (let i = 0; i < imageFiles.length; i++) {
-            const base64 = await convertToBase64(imageFiles[i]);
-            images.push(base64);
+        try {
+            // Convert images to base64 with compression
+            const images = [];
+            for (let i = 0; i < imageFiles.length; i++) {
+                const base64 = await convertToBase64(imageFiles[i]);
+                images.push(base64);
+            }
+
+            // Create new recipe object
+            const newRecipe = {
+                id: Date.now(),
+                title,
+                description,
+                instructions,
+                images,
+                date: new Date().toLocaleDateString(),
+                author: 'Community Member'
+            };
+
+            // 清理旧数据并添加新食谱
+            allRecipes = cleanupOldRecipes();
+            allRecipes.unshift(newRecipe);
+            
+            try {
+                localStorage.setItem('communityRecipes', JSON.stringify(allRecipes));
+            } catch (storageError) {
+                console.error('Storage error:', storageError);
+                // 如果存储失败，尝试清理更多数据
+                allRecipes = allRecipes.slice(0, 5); // 只保留最近的5个
+                localStorage.setItem('communityRecipes', JSON.stringify(allRecipes));
+            }
+
+            // Reset form and close modal
+            recipeForm.reset();
+            const recipeModal = document.getElementById('recipeModal');
+            if (recipeModal) {
+                const modal = bootstrap.Modal.getInstance(recipeModal);
+                if (modal) {
+                    modal.hide();
+                } else {
+                    recipeModal.style.display = 'none';
+                    recipeModal.classList.remove('show');
+                    document.body.classList.remove('modal-open');
+                    const modalBackdrop = document.querySelector('.modal-backdrop');
+                    if (modalBackdrop) {
+                        modalBackdrop.remove();
+                    }
+                }
+            }
+
+            // Re-render recipes
+            currentIndex = 0;
+            renderRecipes();
+
+            // Show success message
+            showToast('Recipe shared successfully!');
+        } catch (error) {
+            console.error('Error sharing recipe:', error);
+            alert('There was an error sharing your recipe. Please try again with smaller images.');
         }
-
-        // Create new recipe object
-        const newRecipe = {
-            id: Date.now(),
-            title,
-            description,
-            instructions,
-            images,
-            date: new Date().toLocaleDateString(),
-            author: 'Community Member' // You can add user authentication later
-        };
-
-        // Add to recipes array and save to localStorage
-        allRecipes.unshift(newRecipe);
-        localStorage.setItem('communityRecipes', JSON.stringify(allRecipes));
-
-        // Reset form and close modal
-        recipeForm.reset();
-        const recipeModal = document.getElementById('recipeModal');
-        if (recipeModal) {
-            bootstrap.Modal.getInstance(recipeModal).hide();
-        }
-
-        // Re-render recipes
-        currentIndex = 0;
-        renderRecipes();
-
-        // Show success message
-        showToast('Recipe shared successfully!');
-    });
-}
-
-// Convert file to base64
-function convertToBase64(file) {
-    return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.readAsDataURL(file);
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = error => reject(error);
     });
 }
 
@@ -835,22 +914,11 @@ window.toggleChallengeStatus = function(button) {
         toast.style.transition = 'opacity 0.3s ease';
         setTimeout(() => toast.remove(), 300);
     }, 3000);
-
-    // 保存挑战状态
-    localStorage.setItem('challengeStatus', 'accepted');
 };
 
 // 检查挑战是否已接受
 document.addEventListener('DOMContentLoaded', function() {
     setupBotSpeech();
-    const challengeStatus = localStorage.getItem('challengeStatus');
-    const challengeButton = document.querySelector('.accept-challenge-btn');
-
-    if (challengeStatus === 'accepted' && challengeButton) {
-        challengeButton.classList.add('accepted');
-        challengeButton.querySelector('.btn-text').textContent = 'Challenge Accepted!';
-        challengeButton.setAttribute('aria-pressed', 'true');
-    }
 });
 
 // 性能优化：节流滚动事件
@@ -896,7 +964,7 @@ function setupBotSpeech() {
         "Meow there, hungry human! 🐾",
         "Tap a convo bubble to sneak a peek 👀",
         "Whiskers tingling... smells like curry! 🍛",
-        "Join us, let’s stir some trouble! 🐱‍👩‍🍳"
+        "Join us, let's stir some trouble! 🐱‍👩‍🍳"
     ];
 
     const speech = document.querySelector(".bot-speech");
