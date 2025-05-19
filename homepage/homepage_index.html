@@ -9,60 +9,84 @@
     <meta name="author" content="Dishcovery Team">
     <title>Dishcovery - Community Recipes</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+
+
+
+    <!-- Font Awesome 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <!-- 预加载关键图片 -->
+    <link rel="preload" as="image" href="cook.jpg">
     <script src="script.js" defer></script>
     <script src="nav.js" defer></script>
+
     <style>
-        .recipe-images {
+        .section-helper {
             display: flex;
-            gap: 1rem;
-            margin-bottom: 1rem;
+            gap: 1.5rem;
+            align-items: flex-start;
+            justify-content: center;
+            margin: 2rem auto;
+            max-width: 900px;
+        }
+        .bot-avatar {
+            width: 80px;
+            height: auto;
+        }
+        .bot-speech {
+            background: #fff8f0;
+            padding: 1rem 1.5rem;
+            border-radius: 1.2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            font-size: 1.05rem;
+            font-family: var(--font-body);
+            max-width: 500px;
+            color: var(--text-color);
         }
 
-        .recipe-images img {
-            width: calc(50% - 0.5rem);
-            height: 200px;
-            object-fit: cover;
-            border-radius: 8px;
-            transition: transform 0.3s ease;
+        html {
+            scroll-behavior: smooth;
+        }
+        .bot-name {
+            margin-top: 0.3rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        .bot-speech {
+            background: #fff7ed;
+            padding: 1.2rem 1.5rem;
+            border-radius: 20px;
+            font-family: var(--font-body);
+            font-size: 1.05rem;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+            position: relative;
+            margin-top: 0.8rem;
+        }
+        .bot-speech::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 0 10px 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent #fff7ed transparent;
         }
 
-        .recipe-images img:hover {
-            transform: scale(1.05);
-        }
-
-        .recipe-card {
-            background: white;
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        .recipe-title {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-            color: #333;
-        }
-
-        .recipe-description {
-            color: #666;
-            margin-bottom: 1rem;
-        }
-
-        .recipe-meta {
-            color: #888;
-            font-size: 0.9rem;
-        }
     </style>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
 </head>
 
-
-<body>
+<body class="loading" class=\"loaded\">
+<!-- 加载指示器 -->
+<div class="page-loader">
+    <div class="loader-spinner"></div>
+    <p>Loading Dishcovery...</p>
+</div>
 
 <!-- Recipe Submission Modal -->
 <div class="modal fade" id="recipeModal" tabindex="-1" aria-labelledby="recipeModalLabel" aria-hidden="true" role="dialog" aria-modal="true">
@@ -95,16 +119,17 @@
                 </div>
 
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="submit" class="btn btn-primary">Share Recipe</button>
+                    <button type="button" class="btn-dishcovery-light" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn-dishcovery">
+                        <i class="fas fa-share"></i> Share Recipe
+                    </button>
                 </div>
             </form>
         </div>
     </div>
 </div>
 
-
-<!-- Primary Navigation -->
+<!-- Hero Section -->
 <header class="hero" role="banner">
     <div class="overlay" aria-hidden="true"></div>
     <h1 class="site-title">Dishcovery</h1>
@@ -122,33 +147,61 @@
     <div class="hero-content container text-center">
         <p class="welcome-sentence h1">Welcome to Dishcovery</p>
         <p id="typewriter" class="typewriter h2" aria-live="polite"></p>
-        <nav class="container py-5 button-group" aria-label="Quick navigation">
-            <a href="#discussion" class="hero-button">Join the Discussion</a>
-            <a href="#recipe" class="hero-button">Share My Recipe</a>
-            <a href="#challenges" class="hero-button">Weekly Challenge</a>
-            <a href="#events" class="hero-button">Weekly Events</a>
-        </nav>
+
+        <!-- 改进的按钮布局：使用网格而非列布局 -->
+        <div class="hero-buttons-container">
+            <div class="hero-buttons-grid">
+                <a href="#discussion" class="hero-button">
+                    <i class="fas fa-comment-dots btn-icon"></i> Join the Discussion
+                </a>
+                <a href="#recipe" class="hero-button">
+                    <i class="fas fa-utensils btn-icon"></i> Share My Recipe
+                </a>
+                <a href="#challenges" class="hero-button">
+                    <i class="fas fa-trophy btn-icon"></i> Weekly Challenge
+                </a>
+                <a href="#events" class="hero-button">
+                    <i class="fas fa-calendar-alt btn-icon"></i> Weekly Events
+                </a>
+            </div>
+        </div>
+
+        <!-- 添加滚动指示器 -->
+        <div class="scroll-indicator" aria-hidden="true">↓</div>
     </div>
 </header>
 
-<!-- 添加的优雅弧形过渡 -->
+<!-- 优雅的弧形过渡 -->
 <div class="transition-container" role="presentation" aria-hidden="true">
     <div class="transition-arc"></div>
 </div>
 
 <main id="main-content">
     <!-- Community Discussion Section -->
-    <section id="discussion" class="community-section" aria-labelledby="discussion-title">
+    <section id="discussion" class="section-container section-fade-in community-section section-fade-in" aria-labelledby="discussion-title">
         <div class="discussion-intro">
             <h2 id="discussion-title">Join the Community Discussion</h2>
+
+            <div class="section-helper">
+                <div class="bot-avatar-wrapper">
+                    <img src="../recipes/image/mascot-chef.png" alt="Dish Bot" class="bot-avatar" />
+                </div>
+                <div class="bot-speech">
+                    <p>Hi foodie! Want to join the chat? 🍲</p>
+                    <p>Click any bubble to peek into our kitchen convos 👀</p>
+                </div>
+            </div>
+
             <p>Ask questions, share tips, or just chat with fellow cooking enthusiasts around the world.</p>
             <p>Click on a bubble to see the questions and discussions of others — and if you want, leave your comment!</p>
         </div>
 
         <div class="discussion-canvas-container">
             <canvas id="universe" aria-label="Interactive discussion bubbles" role="img"></canvas>
-            <button id="addPostBtn" class="btn mt-3" aria-label="Add new post">➕ Add My Own Post</button>
-            
+            <button id="addPostBtn" class="btn-dishcovery">
+                <i class="fas fa-plus-circle"></i> Add My Own Post
+            </button>
+
             <div id="modal" class="hidden" role="dialog" aria-labelledby="post-title" aria-hidden="true">
                 <article>
                     <h3 id="post-title"></h3>
@@ -157,8 +210,12 @@
                     <form class="comment-form">
                         <label for="new-comment" class="visually-hidden">Add a comment</label>
                         <input type="text" id="new-comment" placeholder="Write a comment..." aria-label="Add a comment" />
-                        <button type="button" onclick="addComment()" aria-label="Post comment">Post Comment</button>
-                        <button type="button" onclick="closeModal()" aria-label="Close modal">Close</button>
+                        <button type="button" onclick="addComment()" aria-label="Post comment">
+                            <i class="fas fa-paper-plane"></i> Post Comment
+                        </button>
+                        <button type="button" onclick="closeModal()" aria-label="Close modal">
+                            <i class="fas fa-times"></i> Close
+                        </button>
                     </form>
                 </article>
             </div>
@@ -166,7 +223,7 @@
     </section>
 
     <!-- Recipe Sharing Section -->
-    <section id="recipe" class="recipe-section" aria-labelledby="recipe-section-title">
+    <section id="recipe" class="section-container section-fade-in recipe-section section-fade-in" aria-labelledby="recipe-section-title">
         <header class="section-header text-center">
             <h2 id="recipe-section-title">Share Your Recipe</h2>
             <p class="lead">Submit your own creations and inspire others to cook! Got a dish you love? Share it with our community and inspire someone's next meal.</p>
@@ -176,13 +233,17 @@
             <!-- Featured Recipe Cards -->
             <article class="recipe-card" itemscope itemtype="http://schema.org/Recipe">
                 <figure class="recipe-images">
-                    <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                         alt="Homemade Pasta - Final Dish" 
+                    <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                         alt="Homemade Pasta - Final Dish"
                          loading="lazy"
+                         width="400"
+                         height="300"
                          itemprop="image">
-                    <img src="pasta_ingredients.jpg" 
-                         alt="Pasta Ingredients and Preparation" 
-                         loading="lazy">
+                    <img src="pasta_ingredients.jpg"
+                         alt="Pasta Ingredients and Preparation"
+                         loading="lazy"
+                         width="400"
+                         height="300">
                 </figure>
                 <div class="recipe-content">
                     <h3 class="recipe-title" itemprop="name">Classic Homemade Pasta</h3>
@@ -195,12 +256,16 @@
 
             <article class="recipe-card" itemscope itemtype="http://schema.org/Recipe">
                 <figure class="recipe-images">
-                    <img src="chocolate-cake-ingredients.jpg" 
-                         alt="Belgian Chocolate Cake" 
-                         loading="lazy">
-                    <img src="https://images.unsplash.com/photo-1606312619070-d48b4c652a52?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                         alt="Chocolate and Baking Ingredients" 
-                         loading="lazy">
+                    <img src="chocolate-cake-ingredients.jpg"
+                         alt="Belgian Chocolate Cake"
+                         loading="lazy"
+                         width="400"
+                         height="300">
+                    <img src="https://images.unsplash.com/photo-1606312619070-d48b4c652a52?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                         alt="Chocolate and Baking Ingredients"
+                         loading="lazy"
+                         width="400"
+                         height="300">
                 </figure>
                 <div class="recipe-content">
                     <h3 class="recipe-title" itemprop="name">Belgian Chocolate Cake</h3>
@@ -213,12 +278,16 @@
 
             <article class="recipe-card" itemscope itemtype="http://schema.org/Recipe">
                 <figure class="recipe-images">
-                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                         alt="Asian Stir Fry" 
-                         loading="lazy">
-                    <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                         alt="Fresh Stir Fry Ingredients" 
-                         loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                         alt="Asian Stir Fry"
+                         loading="lazy"
+                         width="400"
+                         height="300">
+                    <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                         alt="Fresh Stir Fry Ingredients"
+                         loading="lazy"
+                         width="400"
+                         height="300">
                 </figure>
                 <div class="recipe-content">
                     <h3 class="recipe-title" itemprop="name">Quick Asian Stir Fry</h3>
@@ -230,21 +299,26 @@
             </article>
         </div>
 
-        <footer class="text-center mt-5">
-            <a href="#" class="btn btn-lg me-3" data-bs-toggle="modal" data-bs-target="#recipeModal" aria-label="Share your recipe">I Have a Recipe to Share</a>
-            <a href="../recipes/index_final.html" class="btn btn-lg" aria-label="View more recipes">Click Here to Check More Recipes</a>
-        </footer>
+        <!-- 改进的按钮样式和布局 -->
+        <div class="recipe-actions text-center mt-5">
+            <a href="#" class="btn-dishcovery" data-bs-toggle="modal" data-bs-target="#recipeModal">
+                <i class="fas fa-plus-circle"></i> I Have a Recipe to Share
+            </a>
+            <a href="../recipes/index_final.html" class="btn-dishcovery-light">
+                <i class="fas fa-book"></i> Click Here to Check More Recipes
+            </a>
+        </div>
     </section>
 
     <!-- Weekly Challenge Section -->
-    <section id="challenges" class="challenge-section" aria-labelledby="challenge-section-title">
+    <section id="challenges" class="section-container section-fade-in challenge-section section-fade-in" aria-labelledby="challenge-section-title">
         <header class="challenge-intro">
             <h2 id="challenge-section-title" class="challenge-title">Introducing</h2>
             <div class="challenge-content">
                 <div class="challenge-text">
                     <h3>Weekly Cooking Challenge</h3>
                     <p class="challenge-description">Push your culinary creativity to new heights with our weekly ingredient-based cooking challenges. Transform limited ingredients into extraordinary dishes!</p>
-                    
+
                     <p class="challenge-subtitle">Join our challenge if you:</p>
                     <ul class="challenge-list" role="list">
                         <li>Love the thrill of creating dishes with limited ingredients</li>
@@ -255,9 +329,11 @@
                     </ul>
                 </div>
                 <figure class="challenge-image">
-                    <img src="https://images.unsplash.com/photo-1556911261-6bd341186b2f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                         alt="Weekly Challenge Cooking Ingredients" 
-                         loading="lazy">
+                    <img src="https://images.unsplash.com/photo-1556911261-6bd341186b2f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                         alt="Weekly Challenge Cooking Ingredients"
+                         loading="lazy"
+                         width="500"
+                         height="380">
                 </figure>
             </div>
         </header>
@@ -286,26 +362,28 @@
                 <p class="prize-info" role="note">🏆 Winner gets featured on our homepage and receives a premium cookware set!</p>
             </div>
             <button class="accept-challenge-btn" onclick="toggleChallengeStatus(this)" aria-pressed="false">
-                <span class="btn-text">Accept Challenge</span>
+                <span class="btn-text"><i class="fas fa-flag-checkered"></i> Accept Challenge</span>
             </button>
         </article>
     </section>
 
     <!-- Weekly Events Section -->
-    <section id="events" class="weekly-events-section" aria-labelledby="events-section-title">
+    <section id="events" class="section-container section-fade-in weekly-events-section section-fade-in" aria-labelledby="events-section-title">
         <div class="container">
             <header class="events-header">
                 <h2 id="events-section-title" class="section-title">Weekly Events</h2>
                 <p class="events-description">This week's events are specially curated for <strong>KU Leuven students</strong> to come together, explore new flavors, share their cultures, and make lasting memories.</p>
             </header>
-            
+
             <div class="events-grid">
                 <!-- Event Cards -->
                 <article class="event-card" itemscope itemtype="http://schema.org/Event">
                     <figure class="event-image">
-                        <img src="https://images.unsplash.com/photo-1516824711718-9c1e683412ac?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                             alt="Italian Pasta Making Workshop" 
+                        <img src="https://images.unsplash.com/photo-1516824711718-9c1e683412ac?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                             alt="Italian Pasta Making Workshop"
                              loading="lazy"
+                             width="380"
+                             height="250"
                              itemprop="image">
                         <span class="event-tag">WORKSHOP</span>
                     </figure>
@@ -334,9 +412,11 @@
 
                 <article class="event-card" itemscope itemtype="http://schema.org/Event">
                     <figure class="event-image">
-                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                             alt="Wine Tasting" 
-                             loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                             alt="Wine Tasting"
+                             loading="lazy"
+                             width="380"
+                             height="250">
                         <span class="event-tag">TASTING</span>
                     </figure>
                     <div class="event-content">
@@ -364,9 +444,11 @@
 
                 <article class="event-card" itemscope itemtype="http://schema.org/Event">
                     <figure class="event-image">
-                        <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                             alt="Community Dinner" 
-                             loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                             alt="Community Dinner"
+                             loading="lazy"
+                             width="380"
+                             height="250">
                         <span class="event-tag">COMMUNITY</span>
                     </figure>
                     <div class="event-content">
@@ -394,9 +476,11 @@
 
                 <article class="event-card" itemscope itemtype="http://schema.org/Event">
                     <figure class="event-image">
-                        <img src="https://images.unsplash.com/photo-1512003867696-6d5ce6835040?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
-                             alt="Asian Cuisine Workshop" 
-                             loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1512003867696-6d5ce6835040?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                             alt="Asian Cuisine Workshop"
+                             loading="lazy"
+                             width="380"
+                             height="250">
                         <span class="event-tag">MASTERCLASS</span>
                     </figure>
                     <div class="event-content">
@@ -426,8 +510,12 @@
     </section>
 </main>
 
+<!-- 回到顶部按钮 -->
+<button id="back-to-top" class="back-to-top" aria-label="Back to top">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+</button>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
-
 
 </html>

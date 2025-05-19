@@ -70,23 +70,26 @@ function searchRecipe() {
     const searchInput = document.getElementById('searchInput');
     const query = searchInput.value.trim();
     if (!query) return;
-    
+
     showSkeletonCards();
     fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${query}`)
         .then(response => response.json())
         .then(data => displayRecipes(data.meals));
 }
-
 async function randomRecipe() {
     try {
         const response = await fetch('https://www.themealdb.com/api/json/v1/1/random.php');
         const data = await response.json();
         const meal = data.meals[0];
-        
-        // Scroll to recipe section using the existing function
+
+        // ✅ 替换标题内容
+        document.querySelector('.recipe-section-title').textContent = 'Your Lucky Pick 🎲';
+        document.querySelector('.section-subtitle').textContent = 'Here’s what fate picked for you';
+
+        // 滚动到展示区域
         scrollToRecipes();
-        
-        // Display the random recipe
+
+        // ✅ 显示单个随机菜谱卡片
         const recipeList = document.getElementById('recipeList');
         recipeList.className = 'recipe-grid';
         recipeList.innerHTML = `
@@ -94,7 +97,7 @@ async function randomRecipe() {
                 <img src="${meal.strMealThumb}" class="card-img-top" alt="${meal.strMeal}">
                 <div class="card-body">
                     <h3 class="card-title">${meal.strMeal}</h3>
-                    <a href="${meal.strSource}" class="btn btn-outline-info" target="_blank">View Recipe</a>
+                    <a href="${meal.strSource || 'https://www.themealdb.com/meal/' + meal.idMeal}" class="btn btn-outline-info" target="_blank">View Recipe</a>
                 </div>
             </div>
         `;
@@ -102,6 +105,7 @@ async function randomRecipe() {
         console.error('Error fetching random recipe:', error);
     }
 }
+
 
 function loadCategoryRecipes(category) {
     showSkeletonCards();
@@ -138,7 +142,7 @@ function displayListAsButtons(list, key, loaderFn) {
     const container = document.getElementById("recipeList");
     const isArea = container.classList.contains('area-grid');
     const cardClass = isArea ? 'area-card' : 'ingredient-card';
-    
+
     container.innerHTML = list.map(item => `
         <div class="${cardClass}">
             <h3>${item[key]}</h3>
@@ -151,7 +155,7 @@ function loadAreas() {
     const recipeList = document.getElementById('recipeList');
     recipeList.innerHTML = '';
     recipeList.className = 'recipe-grid area-grid';
-    
+
     showSkeletonCards();
     fetch("https://www.themealdb.com/api/json/v1/1/list.php?a=list")
         .then(response => response.json())
@@ -162,7 +166,7 @@ function loadIngredients() {
     const recipeList = document.getElementById('recipeList');
     recipeList.innerHTML = '';
     recipeList.className = 'recipe-grid ingredient-grid';
-    
+
     showSkeletonCards();
     fetch("https://www.themealdb.com/api/json/v1/1/list.php?i=list")
         .then(response => response.json())
@@ -186,13 +190,33 @@ function loadIngredientRecipes(ingredient) {
 // Load all recipes when page loads
 document.addEventListener('DOMContentLoaded', () => {
     loadAllRecipes();
-    
-    // Add event listener for search input
+
+    document.querySelector('.recipe-section-title').textContent = 'Explore Popular Recipes';
+    document.querySelector('.section-subtitle').textContent = 'From comforting classics to bold global bites, dive in!';
+
     const searchInput = document.getElementById('searchInput');
-    searchInput.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') {
-            searchRecipe();
-        }
-    });
+    if (searchInput) {
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                searchRecipe();
+            }
+        });
+    }
+
+    const tryYourLuckBtn = document.querySelector('.try-luck-card .btn');
+    if (tryYourLuckBtn) {
+        tryYourLuckBtn.addEventListener('click', randomRecipe);
+    }
 });
 
+document.querySelector('.recipe-section-title').textContent = 'Your Lucky Pick 🎲';
+document.querySelector('.section-subtitle').textContent = 'Here’s what fate picked for you!';
+
+window.addEventListener("scroll", function() {
+    const header = document.querySelector(".tstbite-header");
+    if (window.scrollY > 10) {
+        header.classList.add("scrolled");
+    } else {
+        header.classList.remove("scrolled");
+    }
+});
