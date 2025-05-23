@@ -509,6 +509,16 @@
     </section>
 </main>
 
+<div id="time" class="time-display"></div>
+<script>
+    fetch("https://worldtimeapi.org/api/timezone/Europe/Brussels")
+        .then(res => res.json())
+        .then(data => {
+            const time = new Date(data.datetime);
+            document.getElementById("time").innerText = "Current time in Brussels: " + time.toLocaleString();
+        });
+</script>
+
 <!-- 回到顶部按钮 -->
 <button id="back-to-top" class="back-to-top" aria-label="Back to top">
     <i class="fas fa-arrow-up" aria-hidden="true"></i>

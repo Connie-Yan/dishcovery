@@ -1805,6 +1805,19 @@ body.loaded .weekly-events-section { transition-delay: 0.8s; }
     border-radius: 50%;
 }
 
+.time-display {
+    font-family: var(--font-body);
+    font-size: var(--font-size-medium);
+    color: var(--text-light);
+    background-color: white;
+    padding: 1rem 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    margin: 2rem auto;
+    max-width: 600px;
+    transition: var(--transition);
+}
 
 @media (max-width: 768px) {
 
