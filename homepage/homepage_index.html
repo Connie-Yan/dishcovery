@@ -514,8 +514,32 @@
     fetch("https://worldtimeapi.org/api/timezone/Europe/Brussels")
         .then(res => res.json())
         .then(data => {
-            const time = new Date(data.datetime);
-            document.getElementById("time").innerText = "Current time in Brussels: " + time.toLocaleString();
+            const initialTime = new Date(data.datetime);
+            const offset = data.utc_offset; // 格式例如 "+02:00"
+
+            // 转换 offset 为分钟数
+            const offsetParts = offset.split(':');
+            const offsetMinutes = parseInt(offsetParts[0]) * 60 + parseInt(offsetParts[1]);
+
+            // 将本地时间和布鲁塞尔时间做差
+            let localNow = new Date();
+            let brusselsNow = new Date(localNow.getTime() + offsetMinutes * 60 * 1000 - localNow.getTimezoneOffset() * 60 * 1000);
+
+            function updateTime() {
+                brusselsNow.setSeconds(brusselsNow.getSeconds() + 1); // 本地每秒+1秒
+                document.getElementById("time").innerText =
+                    "Current time in Brussels: " + brusselsNow.toLocaleString('en-GB', {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit',
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    });
+            }
+
+            updateTime(); // 初始显示
+            setInterval(updateTime, 1000); // 每秒更新
         });
 </script>
 
