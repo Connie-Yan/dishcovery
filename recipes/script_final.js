@@ -346,6 +346,52 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
+async function searchCocktail() {
+    const query = document.getElementById('cocktail-input').value.trim();
+    const resultContainer = document.getElementById('cocktail-result');
+
+    if (!query) {
+        resultContainer.innerHTML = '<p>Please enter a cocktail name.</p>';
+        return;
+    }
+
+    const apiUrl = `https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${encodeURIComponent(query)}`;
+
+    try {
+        const response = await fetch(apiUrl);
+        const data = await response.json();
+
+        if (!data.drinks) {
+            resultContainer.innerHTML = `<p>No cocktail found matching "${query}".</p>`;
+            return;
+        }
+
+        const drink = data.drinks[0];
+        const name = drink.strDrink;
+        const image = drink.strDrinkThumb;
+        const instructions = drink.strInstructions;
+
+        // Build ingredients list
+        const ingredients = [];
+        for (let i = 1; i <= 6; i++) {
+            const ing = drink[`strIngredient${i}`];
+            const meas = drink[`strMeasure${i}`];
+            if (ing) ingredients.push(`${meas || ''} ${ing}`.trim());
+        }
+
+        resultContainer.innerHTML = `
+        <img src="${image}" alt="${name}" class="product-image" style="max-width: 300px; margin-bottom: 1rem; border-radius: 12px;">
+        <h3 class="luck-label">${name}</h3>
+        <p><strong>Ingredients:</strong><br>${ingredients.join('<br>')}</p>
+        <p><strong>Instructions:</strong><br>${instructions}</p>
+      `;
+    } catch (err) {
+        console.error('Cocktail API error:', err);
+        resultContainer.innerHTML = `<p>Failed to load cocktail data. Please try again later.</p>`;
+    }
+}
+
+
 // 函数：加载Bootstrap JS
 function loadBootstrapJS() {
     const script = document.createElement('script');
@@ -380,3 +426,4 @@ function initializeNavbar() {
         console.error('Error initializing Bootstrap components:', err);
     }
 }
+

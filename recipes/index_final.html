@@ -109,6 +109,26 @@
     <div class="recipe-grid" id="recipeList" role="list" aria-label="Recipe list"></div>
 </section>
 
+<!-- ✅ Cocktails -->
+<section id="cocktailSection" class="popular-recipes-section">
+    <div class="section-header text-center">
+        <h2 class="recipe-section-title">Find Your Favorite Cocktail</h2>
+        <p class="section-subtitle">Shake things up with a delicious drink recipe!</p>
+    </div>
+
+    <!-- Search Form -->
+    <div class="search-form">
+        <div class="input-group">
+            <input type="text" id="cocktail-input" class="form-control" placeholder="Enter cocktail name e.g. mojito, margarita">
+            <button class="btn btn-primary" onclick="searchCocktail()">Search</button>
+        </div>
+    </div>
+
+    <!-- Result Display -->
+    <div id="cocktail-result" class="try-luck-card"></div>
+</section>
+
+
 <!-- ✅ Newsletter CTA -->
 <section class="tstbite-components bg-primary-light mt-5 py-5" aria-labelledby="newsletter-title">
     <div class="container">
