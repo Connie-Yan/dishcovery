@@ -35,7 +35,7 @@ ul {
     margin-left: -15px;
 }
 
-/* 颜色变量 */
+/* Color Variants */
 :root {
     --primary: #e67e22;
     --primary-light: #f39c12;
@@ -49,7 +49,7 @@ ul {
     --gray-dark: #7f8c8d;
 }
 
-/* 头部和导航 */
+/* Header and navigation */
 .tstbite-header {
     position: fixed;
     top: 0;
@@ -175,13 +175,12 @@ ul {
     box-shadow: 0 5px 15px rgba(230, 126, 34, 0.3);
 }
 
-/* 英雄区域 */
+/* Hero section */
 .hero-girls-bg {
     background: linear-gradient(45deg, rgba(211, 105, 30, 0.4), rgba(230, 126, 34, 0.4)),
     url('image/hero-cooking-illustration.png') no-repeat center center;
     background-size: cover;
-    min-height: 720px; /* 增加高度 */
-    padding: 8rem 1rem 8rem; /* 调整内边距 */
+    padding: 8rem 1rem 8rem;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -200,7 +199,7 @@ ul {
     max-width: 800px;
 }
 
-/* 搜索表单 */
+/* Search form */
 .search-form {
     max-width: 700px;
     width: 90%;
@@ -252,7 +251,7 @@ ul {
     transform: translateX(3px);
 }
 
-/* 随机食谱卡片 */
+/* Random recipe card */
 .try-luck-card {
     width: 90%;
     max-width: 450px;
@@ -315,7 +314,7 @@ ul {
     text-align: center;
 }
 
-/* 食谱卡片网格 */
+/* Recipe card grid */
 .recipe-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -395,7 +394,7 @@ ul {
     color: var(--white);
 }
 
-/* 区域和配料卡片 */
+/* Area and ingredient cards */
 .area-card,
 .ingredient-card {
     background-color: var(--white);
@@ -439,7 +438,7 @@ ul {
     box-shadow: 0 5px 15px rgba(230, 126, 34, 0.3);
 }
 
-/* 骨架加载样式 */
+/* Skeleton loading style */
 .skeleton-image {
     height: 200px;
     background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
@@ -486,7 +485,7 @@ ul {
     }
 }
 
-/* 通讯区域 */
+/* communications zone */
 .tstbite-components {
     padding: 5rem 1rem;
     text-align: center;
@@ -536,7 +535,7 @@ ul {
     font-size: 1.1rem;
 }
 
-/* 响应式调整 */
+/* Responsive adjustment */
 @media (max-width: 991.98px) {
     .hero-girls-bg {
         min-height: 640px;
@@ -554,7 +553,6 @@ ul {
         box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
         margin-top: 1rem;
     }
-
 
 
     .tstbite-components .h1 {
@@ -644,7 +642,7 @@ ul {
     }
 }
 
-/* ✅ Surprise Box 样式 */
+/* Surprise Box style */
 .surprise-box-card {
     width: 90%;
     max-width: 460px;
@@ -701,7 +699,7 @@ ul {
     50% { transform: translateY(-6px); }
 }
 
-/* 为随机菜谱卡片添加居中样式 */
+/* Add a centered style to the random recipe card */
 #recipeList .card:only-child {
     margin: 0 auto;
     max-width: 350px;
@@ -719,15 +717,15 @@ ul {
     text-align: center;
 }
 
-/* 增强版页脚样式 */
+/*  footer style */
 .enhanced-footer {
-    background-color: #fef5ec; /* 保持与网站主题一致的浅橙色背景 */
+    background-color: #fef5ec; /* Keep the light orange background consistent with the theme of the website */
     color: #555;
     position: relative;
     font-family: 'Poppins', sans-serif;
 }
 
-/* 品牌区样式 */
+/* brand style */
 .footer-brand {
     display: flex;
     align-items: center;
@@ -742,7 +740,7 @@ ul {
 .footer-title {
     font-size: 1.8rem;
     font-weight: 700;
-    color: #e67e22; /* 主题色 */
+    color: #e67e22; /* theme color */
     margin: 0;
 }
 
@@ -752,7 +750,7 @@ ul {
     color: #666;
 }
 
-/* 社交媒体图标 */
+/* social media icon */
 .social-icons {
     display: flex;
     gap: 15px;
@@ -778,7 +776,7 @@ ul {
     box-shadow: 0 5px 15px rgba(230, 126, 34, 0.3);
 }
 
-/* 页脚标题 */
+/* footer title */
 .footer-heading {
     font-size: 1.2rem;
     font-weight: 600;
@@ -799,7 +797,7 @@ ul {
     border-radius: 3px;
 }
 
-/* 链接列表 */
+/* List of Links */
 .footer-links {
     list-style: none;
     padding: 0;
@@ -831,7 +829,7 @@ ul {
     padding-left: 18px;
 }
 
-/* 联系信息 */
+/* contact info */
 .footer-contact {
     list-style: none;
     padding: 0;
@@ -870,7 +868,7 @@ ul {
     color: #e67e22;
 }
 
-/* 订阅表单 */
+/* Subscribers From */
 .footer-subscribe {
     margin-top: 1.5rem;
 }
@@ -909,20 +907,20 @@ ul {
     border-color: #d35400;
 }
 
-/* 分隔线 */
+/* line between */
 .footer-divider {
     border-color: rgba(0, 0, 0, 0.06);
     margin: 2rem 0;
 }
 
-/* 版权文字 */
+/* copyright style */
 .copyright {
     color: #888;
     font-size: 0.9rem;
     margin: 0;
 }
 
-/* 政策链接 */
+/* policy link */
 .policy-links {
     display: flex;
     list-style: none;
@@ -946,7 +944,7 @@ ul {
     color: #e67e22;
 }
 
-/* 返回顶部按钮 */
+/* Return to the top button */
 #back-to-top {
     position: fixed;
     bottom: 30px;
@@ -981,7 +979,7 @@ ul {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
-/* 响应式调整 */
+/* Responsive adjustment */
 @media (max-width: 991.98px) {
     .policy-links {
         justify-content: flex-start;

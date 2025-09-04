@@ -1,18 +1,18 @@
-// === 主要功能和增强 ===
+
 document.addEventListener('DOMContentLoaded', function() {
     setupBotSpeech();
-    // 加载状态处理
+    // Loading status processing
     setTimeout(() => {
         document.body.classList.add('loaded');
         document.body.classList.remove('loading');
     }, 500);
 
 
-    // === 2. 回到顶部按钮 ===
+    // === 2. Back to the top button ===
     const backToTopButton = document.getElementById('back-to-top');
 
     if (backToTopButton) {
-        // 监听滚动显示/隐藏按钮
+        // Listen for the scrolling display/hide button
         window.addEventListener('scroll', function() {
             if (window.scrollY > 300) {
                 backToTopButton.classList.add('visible');
@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
 
-        // 点击回到顶部
+        // Click to return to the top
         backToTopButton.addEventListener('click', function() {
             window.scrollTo({
                 top: 0,
@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // === 3. 交叉观察器动画 ===
+    // === 3. Cross-viewer animation ===
     if ('IntersectionObserver' in window) {
         const sections = document.querySelectorAll('.section-fade-in');
 
@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // === 4. 提高响应性 ===
+    // === 4. Improve responsiveness ===
     const heroButtons = document.querySelectorAll('.hero-button');
     heroButtons.forEach(button => {
         button.addEventListener('mouseenter', function() {
@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // 原有功能整合和优化
+    //
     setupTypewriterEffect();
     loadSavedRecipes();
     setupEventCardExpansion();
@@ -102,7 +102,7 @@ const BATCH_SIZE = 3;
 
 // Load initial recipes from localStorage or set default empty array
 function loadSavedRecipes() {
-    if (!recipeGallery) return; // 如果recipeGallery不存在，提前退出
+    if (!recipeGallery) return; // If recipeGallery does not exist，drop out
 
     const savedRecipes = localStorage.getItem('communityRecipes');
     if (savedRecipes) {
@@ -180,7 +180,7 @@ function convertToBase64(file) {
         const reader = new FileReader();
         reader.readAsDataURL(file);
         reader.onload = () => {
-            // 压缩图片
+            // Compress the image
             const img = new Image();
             img.src = reader.result;
             img.onload = () => {
@@ -206,8 +206,8 @@ function convertToBase64(file) {
                 canvas.height = height;
                 const ctx = canvas.getContext('2d');
                 ctx.drawImage(img, 0, 0, width, height);
-                
-                // 使用较低的图片质量
+
+                // Use lower image quality
                 resolve(canvas.toDataURL('image/jpeg', 0.6));
             };
             img.onerror = reject;
@@ -216,13 +216,13 @@ function convertToBase64(file) {
     });
 }
 
-// 清理旧的食谱数据
+// Clean up old recipe data
 function cleanupOldRecipes() {
     try {
         const savedRecipes = localStorage.getItem('communityRecipes');
         if (savedRecipes) {
             const recipes = JSON.parse(savedRecipes);
-            // 只保留最近的10个食谱
+            // Only keep the 10 most recent recipes
             if (recipes.length > 10) {
                 const recentRecipes = recipes.slice(0, 10);
                 localStorage.setItem('communityRecipes', JSON.stringify(recentRecipes));
@@ -231,7 +231,7 @@ function cleanupOldRecipes() {
         }
     } catch (error) {
         console.error('Error cleaning up recipes:', error);
-        // 如果出错，清空所有食谱
+        // If there's an error, clear all recipes
         localStorage.removeItem('communityRecipes');
         return [];
     }
@@ -273,16 +273,16 @@ if (recipeForm) {
                 author: 'Community Member'
             };
 
-            // 清理旧数据并添加新食谱
+            // Clean up old data and add new recipe
             allRecipes = cleanupOldRecipes();
             allRecipes.unshift(newRecipe);
-            
+
             try {
                 localStorage.setItem('communityRecipes', JSON.stringify(allRecipes));
             } catch (storageError) {
                 console.error('Storage error:', storageError);
-                // 如果存储失败，尝试清理更多数据
-                allRecipes = allRecipes.slice(0, 5); // 只保留最近的5个
+                // If storage fails, try to clean up more data
+                allRecipes = allRecipes.slice(0, 5); // Keep only the latest 5
                 localStorage.setItem('communityRecipes', JSON.stringify(allRecipes));
             }
 
@@ -540,13 +540,13 @@ logoImg.src = 'dish.png';
 function isOverlapping(p1, p2) {
     const width1 = getPostWidth(p1);
     const width2 = getPostWidth(p2);
-    const height = 40; // 每个泡泡的高度近似值
+    const height = 40; // Approximate height of each bubble
 
     return !(
-        p1.x + width1 < p2.x || // p1 在 p2 左边
-        p1.x > p2.x + width2 || // p1 在 p2 右边
-        p1.y + height < p2.y || // p1 在 p2 上面
-        p1.y > p2.y + height    // p1 在 p2 下面
+        p1.x + width1 < p2.x || // p1 is to the left of p2
+        p1.x > p2.x + width2 || // p1 is to the right of p2
+        p1.y + height < p2.y || // p1 is above p2
+        p1.y > p2.y + height    // p1 is below p2
     );
 }
 
@@ -603,14 +603,14 @@ function initializeCanvas() {
     generateNonOverlappingPositions(posts, canvas.width / (window.devicePixelRatio || 1), canvas.height / (window.devicePixelRatio || 1));
     drawUniverse();
 
-    // 添加交互事件
+    // Add interactive events
     canvas.addEventListener("click", handleCanvasTap);
     canvas.addEventListener("touchstart", handleCanvasTap);
 }
 
-// 初始化画布和事件绑定
+//Initialize the canvas and event bindings
 if (canvas && ctx) {
-    // 如果logo图像已加载
+    // If the logo image has been loaded
     if (logoImg.complete) {
         initializeCanvas();
     } else {
@@ -624,10 +624,10 @@ document.addEventListener('DOMContentLoaded', function() {
     if (addPostBtn) {
         addPostBtn.addEventListener("click", function() {
             const title = prompt("Enter your post title:");
-            if (!title) return; // 如果用户取消，则退出
+            if (!title) return; // If the user cancels, exit
 
             const body = prompt("Enter your post content:");
-            if (!body) return; // 如果用户取消，则退出
+            if (!body) return; //same
 
             const newPost = {
                 id: posts.length + 1,
@@ -645,7 +645,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 generateNonOverlappingPositions([newPost], rect.width, rect.height);
             }
 
-            // 显示成功消息
+            // Display the success message
             alert("Your post has been added successfully!");
         });
     }
@@ -663,16 +663,16 @@ function drawUniverse() {
         post.x += Math.sin(Date.now() / 600 + post.id) * 0.15;
         post.y += Math.cos(Date.now() / 700 + post.id) * 0.15;
 
-        const bgWidth = getPostWidth(post) - 35; // 减去 logo 部分宽度
+        const bgWidth = getPostWidth(post) - 35;
 
-        // 边界限制也要同步
+        // Boundary restrictions should also be synchronized
         const dpr = window.devicePixelRatio || 1;
         post.x = Math.max(10, Math.min(post.x, (canvas.width / dpr) - bgWidth - 35));
         post.y = Math.max(10, Math.min(post.y, (canvas.height / dpr) - 30));
 
         ctx.drawImage(logoImg, post.x, post.y, 30, 30);
 
-        // 绘制底框带有阴影效果
+        // Draw the bottom frame with a shadow effect
         ctx.save();
         ctx.shadowColor = 'rgba(0,0,0,0.1)';
         ctx.shadowBlur = 5;
@@ -701,7 +701,7 @@ function handleCanvasTap(e) {
     posts.forEach(post => {
         if (
             clickX >= post.x &&
-            clickX <= post.x + 150 && // 放宽范围
+            clickX <= post.x + 150 &&
             clickY >= post.y &&
             clickY <= post.y + 40
         ) {
@@ -747,14 +747,14 @@ function openModal(post) {
     modal.style.transform = "translate(-50%, -50%)";
     modal.classList.remove("hidden");
 
-    // 设置模态框内容
+    // Set the content of the modal box
     const titleEl = document.getElementById("post-title");
     const bodyEl = document.getElementById("post-body");
 
     if (titleEl) titleEl.textContent = post.title;
     if (bodyEl) bodyEl.textContent = post.body;
 
-    // 渲染评论
+    // Render comments
     if (typeof renderComments === 'function') {
         renderComments(post);
     } else {
@@ -764,14 +764,14 @@ function openModal(post) {
         }
     }
 
-    // 存储当前帖子
+    // Store the current post
     window.currentPost = post;
 
-    // 确保模态框可见
+    // Ensure that the modal box is visible
     modal.style.display = "block";
     modal.classList.remove("hidden");
 
-    // 调整视口位置
+    // Adjust the viewport position
     setTimeout(() => {
         const modalRect = modal.getBoundingClientRect();
         const viewportHeight = window.innerHeight;
@@ -795,7 +795,7 @@ window.addComment = function() {
         renderComments(window.currentPost);
         input.value = "";
 
-        // 显示成功提示
+        // Display a success prompt
         const commentForm = input.closest('.comment-form');
         const successMsg = document.createElement('div');
         successMsg.className = 'text-success mb-2';
@@ -816,14 +816,14 @@ function ensureModalVisibility(modal) {
         const modalRect = modal.getBoundingClientRect();
         const viewportHeight = window.innerHeight;
 
-        // 检查模态框是否超出视口
+        // Check whether the modal box is out of the viewport
         if (modalRect.height > viewportHeight) {
-            // 如果模态框高度超过视口，调整最大高度
+            // If the height of the modal box exceeds the viewport, adjust the maximum height
             modal.style.maxHeight = (viewportHeight * 0.85) + "px";
             modal.style.overflowY = "auto";
         }
 
-        // 确保模态框居中
+        // Make sure the modal box is centered
         modal.style.top = "50%";
         modal.style.left = "50%";
         modal.style.transform = "translate(-50%, -50%)";
@@ -834,14 +834,14 @@ window.closeModal = function() {
     const modal = document.getElementById("modal");
     if (!modal) return;
 
-    // 先添加hidden类
+    // add hidden class
     modal.classList.add("hidden");
 
-    // 然后重置样式
+    // Then reset the style
     setTimeout(() => {
-        modal.style.opacity = "1"; // 重置透明度
-        modal.style.transform = "translate(-50%, 0)"; // 重置位置
-        modal.style.display = "none"; // 确保完全隐藏
+        modal.style.opacity = "1"; // Reset the transparency
+        modal.style.transform = "translate(-50%, 0)"; // reset location
+        modal.style.display = "none"; // Make sure to hide completely
     }, 300);
 };
 
@@ -853,7 +853,7 @@ window.deleteComment = function(index) {
     renderComments(window.currentPost);
 };
 
-// 设置活动卡片展开功能
+//Set the activity card expansion function
 function setupEventCardExpansion() {
     const readMoreButtons = document.querySelectorAll('.read-more');
 
@@ -862,7 +862,7 @@ function setupEventCardExpansion() {
             const card = this.closest('.event-card');
             const isExpanded = card.classList.contains('expanded');
 
-            // 关闭所有其他展开的卡片
+            // Close all other expanded cards
             document.querySelectorAll('.event-card.expanded').forEach(expandedCard => {
                 if (expandedCard !== card) {
                     expandedCard.classList.remove('expanded');
@@ -872,12 +872,12 @@ function setupEventCardExpansion() {
                 }
             });
 
-            // 切换当前卡片
+            // Switch the current card
             card.classList.toggle('expanded');
             this.textContent = isExpanded ? 'READ MORE »' : 'BACK';
             this.setAttribute('aria-expanded', !isExpanded);
 
-            // 平滑滚动到卡片
+            // Scroll smoothly to the card
             if (!isExpanded) {
                 const cardRect = card.getBoundingClientRect();
                 const isFullyVisible = (cardRect.top >= 0) && (cardRect.bottom <= window.innerHeight);
@@ -897,7 +897,7 @@ window.toggleChallengeStatus = function(button) {
     const btnText = button.querySelector('.btn-text') || button;
     btnText.textContent = 'Challenge Accepted!';
 
-    // 显示确认消息
+    // Display the confirmation message
     const toast = document.createElement('div');
     toast.className = 'challenge-toast';
     toast.innerHTML = `
@@ -908,7 +908,7 @@ window.toggleChallengeStatus = function(button) {
     `;
     document.body.appendChild(toast);
 
-    // 3秒后移除提示
+    //Remove the prompt after 3 seconds
     setTimeout(() => {
         toast.style.opacity = '0';
         toast.style.transition = 'opacity 0.3s ease';
@@ -916,12 +916,12 @@ window.toggleChallengeStatus = function(button) {
     }, 3000);
 };
 
-// 检查挑战是否已接受
+// Check whether the challenge has been accepted
 document.addEventListener('DOMContentLoaded', function() {
     setupBotSpeech();
 });
 
-// 性能优化：节流滚动事件
+// Throttling rolling events
 function throttle(func, delay) {
     let lastCall = 0;
     return function(...args) {
@@ -934,9 +934,9 @@ function throttle(func, delay) {
     }
 }
 
-// 优化滚动监听
+// rolling listening
 window.addEventListener('scroll', throttle(function() {
-    // 回到顶部按钮显示/隐藏
+    // Go back to the top button to show/hide
     const backToTopButton = document.getElementById('back-to-top');
     if (backToTopButton) {
         if (window.scrollY > 300) {
@@ -946,7 +946,7 @@ window.addEventListener('scroll', throttle(function() {
         }
     }
 
-    // 延迟加载图片
+    // Lazy loading of images
     document.querySelectorAll('img[loading="lazy"]').forEach(img => {
         const rect = img.getBoundingClientRect();
         if (rect.top < window.innerHeight + 500) {
@@ -955,7 +955,7 @@ window.addEventListener('scroll', throttle(function() {
     });
 }, 100));
 
-// 控制台输出
+// console output
 console.log("🌟 Dishcovery | Better Cooking, One Dish at a Time");
 
 // === Dish Bot Talking Lines ===
@@ -977,15 +977,15 @@ function setupBotSpeech() {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-    // 找到汉堡菜单按钮和导航链接容器
+    // Find the menu button and the navigation link container
     const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
     const navLinks = document.querySelector('.nav-links');
 
-    // 检查元素是否存在
+    // Check whether the element exists
     if (mobileMenuBtn && navLinks) {
-        // 添加点击事件处理
+        // Add click event handling
         mobileMenuBtn.addEventListener('click', function() {
-            // 切换active类
+            // switch to active
             mobileMenuBtn.classList.toggle('active');
             navLinks.classList.toggle('active');
 
@@ -994,7 +994,7 @@ document.addEventListener('DOMContentLoaded', function() {
             mobileMenuBtn.setAttribute('aria-expanded', !expanded);
         });
 
-        // 为所有导航链接添加点击事件，以便在点击链接后关闭菜单
+        // Add click events to all navigation links to close the menu after clicking the links
         const links = navLinks.querySelectorAll('.nav-link');
         links.forEach(link => {
             link.addEventListener('click', () => {
@@ -1005,14 +1005,14 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // 检查Bootstrap是否已加载
+    // Check if Bootstrap is loaded
     if (typeof bootstrap === 'undefined') {
         console.log('Bootstrap JS not loaded, adding it now...');
         loadBootstrapJS();
     }
 });
 
-// 加载Bootstrap JS
+// Bootstrap JS
 function loadBootstrapJS() {
     const script = document.createElement('script');
     script.src = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js';

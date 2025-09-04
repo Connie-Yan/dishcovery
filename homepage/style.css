@@ -1,10 +1,9 @@
-/* === 基础变量和重置样式 === */
+/* === Our Website's Basic variables and customized styles === */
 :root {
-    /* 字体优化 */
     --font-heading: 'Quicksand', sans-serif;
     --font-body: 'DM Sans', sans-serif;
 
-    /* 现代字号建议 */
+    /* Modern font style */
     --font-size-small: 0.9rem;
     --font-size-normal: 1rem;
     --font-size-medium: 1.2rem;
@@ -12,7 +11,7 @@
     --font-size-xlarge: 2.2rem;
     --font-size-xxlarge: 3rem;
 
-    /* 温暖配色 */
+    /* Warm color style */
     --primary-color: #FF7043;
     --secondary-color: #FFA726;
     --accent-color: #66BB6A;
@@ -20,7 +19,7 @@
     --text-color: #333;
     --text-light: #666;
 
-    /* 颜色变量 */
+    /* color variant */
     --primary-color: #d2691e;
     --secondary-color: #E67E22;
     --accent-color: #4CAF50;
@@ -33,7 +32,7 @@
     --border-radius: 12px;
     --button-radius: 30px;
 
-    /* 字体变量 */
+    /* font-variant */
     --font-heading: 'Playfair Display', serif;
     --font-body: 'Quicksand', sans-serif;
     --font-accent: 'Great Vibes', cursive;
@@ -60,7 +59,7 @@ body, html {
     background-color: var(--bg-color);
 }
 
-/* === 统一的按钮样式 === */
+/* === unified button style === */
 
 .btn-dishcovery {
     background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
@@ -107,7 +106,7 @@ body, html {
     box-shadow: 0 0 0 3px rgba(210, 105, 30, 0.3);
 }
 
-/* 次要按钮样式 */
+/* Secondary button style */
 
 .btn-dishcovery-light {
     background: white;
@@ -134,7 +133,7 @@ body, html {
     display: inline-block;
 }
 
-/* 全局按钮容器样式 */
+/* Global button container style */
 .btn-container {
     display: flex;
     gap: 15px;
@@ -143,7 +142,7 @@ body, html {
     margin: 20px 0;
 }
 
-/* === 加载状态样式 === */
+/* === Loading status style === */
 body.loading {
     overflow: hidden;
 }
@@ -196,7 +195,7 @@ body.loaded .page-loader {
     100% { transform: rotate(360deg); }
 }
 
-/* === 内容淡入效果 === */
+/* === Content fading effect === */
 .section-fade-in {
     opacity: 0;
     transform: translateY(30px);
@@ -213,7 +212,7 @@ body.loaded .recipe-section { transition-delay: 0.3s; }
 body.loaded .challenge-section { transition-delay: 0.5s; }
 body.loaded .weekly-events-section { transition-delay: 0.7s; }
 
-/* === 统一字体样式 === */
+/* === Font Style Unified=== */
 h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
     color: var(--text-color);
@@ -260,7 +259,7 @@ p {
     color: var(--text-light);
 }
 
-/* === 主页部分样式 === */
+/* === The style of the homepage section === */
 .hero {
     background: url('cook.jpg') no-repeat center center/cover;
     min-height: 100vh;
@@ -301,7 +300,7 @@ p {
     font-family: var(--font-heading);
 }
 
-/* === 改进的按钮布局 === */
+/* === BUTTON LAYOUT === */
 .hero-buttons-container {
     width: 100%;
     max-width: 650px;
@@ -352,7 +351,7 @@ p {
     left: 100%;
 }
 
-/* === 滚动指示器 === */
+/* === Rolling indicator === */
 .scroll-indicator {
     position: absolute;
     bottom: 40px;
@@ -414,7 +413,7 @@ p {
     100% { opacity: 1; transform: translateY(0); }
 }
 
-/* === 主导航样式 === */
+/* ===Main navigation style=== */
 .main-nav {
     position: absolute;
     top: 30px;
@@ -485,7 +484,7 @@ p {
     bottom: -8px;
 }
 
-/* === 优雅的弧形过渡 === */
+/* === Elegant arc-shaped transition=== */
 .transition-container {
     position: relative;
     height: 80px;
@@ -505,7 +504,7 @@ p {
     transform: scaleX(1.2) scaleY(0.8);
 }
 
-/* === 通用部分样式 === */
+/* === General partial style === */
 .community-wrapper,
 .recipe-section,
 .challenge-section,
@@ -514,7 +513,7 @@ p {
     padding: 4rem 2rem;
 }
 
-/* === 社区讨论部分 === */
+/* === Community discussion section === */
 .community-wrapper {
     padding: 0;
     position: relative;
@@ -579,7 +578,7 @@ p {
     cursor: pointer;
 }
 
-/* === 按钮统一风格 === */
+/* === Uniform style of buttons === */
 #addPostBtn {
     background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
     color: white;
@@ -725,7 +724,7 @@ p {
     font-family: var(--font-body);
 }
 
-/* 统一模态框按钮样式 */
+/* Unify the button style of the modal box */
 #modal button {
     background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
     color: #fff;
@@ -744,13 +743,13 @@ p {
     box-shadow: 0 4px 10px rgba(210, 105, 30, 0.3);
 }
 
-/* === 食谱部分样式 === */
+/* === Recipe Section === */
 .recipe-section {
     background-color: var(--bg-color);
     padding: 4rem 0;
 }
 
-/* 食谱操作按钮容器 */
+/* Recipe operation button container */
 .recipe-actions {
     display: flex;
     justify-content: center;
@@ -877,7 +876,7 @@ p {
     font-family: var(--font-body);
 }
 
-/* === 挑战部分样式 === */
+/* === Challenge section style === */
 .challenge-section {
     padding: 4rem 2rem;
     margin: 2rem auto;
@@ -1189,7 +1188,7 @@ p {
     }
 }
 
-/* === 活动部分样式 === */
+/* === Activity part style === */
 .weekly-events-section {
     padding: 60px 0;
     background-color: var(--bg-color);
@@ -1448,7 +1447,7 @@ p {
     font-family: var(--font-body);
 }
 
-/* === 回到顶部按钮 === */
+/* === Back to the top button === */
 .back-to-top {
     position: fixed;
     bottom: 30px;
@@ -1481,7 +1480,7 @@ p {
     transform: translateY(-3px);
 }
 
-/* === 可访问性改进 === */
+/* === Accessibility === */
 .visually-hidden {
     position: absolute;
     width: 1px;
@@ -1498,7 +1497,7 @@ a:focus, button:focus, input:focus, textarea:focus, select:focus {
     outline-offset: 2px;
 }
 
-/* === 响应式调整 === */
+/* === Responsive adjustment === */
 @media (max-width: 992px) {
     .challenge-content {
         grid-template-columns: 1fr;

@@ -1,4 +1,4 @@
-// --- Utility Functions ---
+// --- Our Website's Utility Functions ---
 function setActive(link) {
     document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
     link.classList.add('active');
@@ -318,25 +318,25 @@ window.addEventListener("scroll", function() {
     }
 });
 
-// 修复汉堡菜单点击问题
+// Fixed the clicking issue of the menu
 document.addEventListener('DOMContentLoaded', function() {
-    // 检查并添加Bootstrap JS
+    // check and add Bootstrap JS
     if (typeof bootstrap === 'undefined') {
         console.log('Bootstrap JS not loaded, adding it now...');
         loadBootstrapJS();
     } else {
-        // Bootstrap已加载，手动初始化导航栏折叠功能
+        // Bootstrap has been loaded. Manually initialize the navigation bar folding function
         initializeNavbar();
     }
 
-    // 添加手动处理汉堡菜单点击事件（作为备份）
+    // Add manual processing of the menu click event (as a backup)
     const navbarToggler = document.querySelector('.navbar-toggler');
     const navbarCollapse = document.querySelector('.navbar-collapse');
 
     if (navbarToggler && navbarCollapse) {
         navbarToggler.addEventListener('click', function() {
             console.log('Navbar toggler clicked');
-            // 切换collapse类
+            // Switch collapse class
             navbarCollapse.classList.toggle('show');
 
             // 切换aria-expanded属性
@@ -392,7 +392,7 @@ async function searchCocktail() {
 }
 
 
-// 函数：加载Bootstrap JS
+// Function: Loading Bootstrap JS
 function loadBootstrapJS() {
     const script = document.createElement('script');
     script.src = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js';
@@ -400,22 +400,22 @@ function loadBootstrapJS() {
     script.crossOrigin = 'anonymous';
     script.onload = function() {
         console.log('Bootstrap JS loaded successfully');
-        // 初始化导航栏
+        // Initialize the navigation bar
         initializeNavbar();
     };
     document.body.appendChild(script);
 }
 
-// 函数：初始化导航栏
+// Function: Initialize the navigation bar
 function initializeNavbar() {
-    // 尝试使用Bootstrap的API初始化导航栏
+    // Try to initialize the navigation bar using the API of Bootstrap
     try {
         const dropdownElementList = document.querySelectorAll('.dropdown-toggle');
         if (dropdownElementList.length > 0) {
             const dropdownList = [...dropdownElementList].map(dropdownToggleEl => new bootstrap.Dropdown(dropdownToggleEl));
         }
 
-        // 确保汉堡菜单正常工作
+        //Make sure the menu works properly
         const navbarToggler = document.querySelector('.navbar-toggler');
         if (navbarToggler) {
             new bootstrap.Collapse(document.querySelector('.navbar-collapse'), {
